@@ -10,7 +10,9 @@ a free obsidian vault for making roblox games with ai. its a second brain you po
 
 this repo has the notes only so you can read them right here on github. the 3d models, textures, skies, sounds and icons (about 460 mb) are only in the release zip.
 
-join the free vault on whop to get update pings and the community: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vault/
+join the discord for help, updates and the community: https://discord.gg/Y9DvQZGekg
+
+or grab the free vault on whop: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vault/
 
 ## start here
 
@@ -44,6 +46,6 @@ full details in [LICENSE.md](LICENSE.md) and [Credits and Licenses](00%20Start%2
 ## links
 
 - youtube, tiktok, instagram: @adamdoesroblox
-- questions: the help channel in the adam does roblox discord (join through whop)
+- discord: https://discord.gg/Y9DvQZGekg (ask in the help channel)
 
 not affiliated with or endorsed by roblox corporation or anthropic.
