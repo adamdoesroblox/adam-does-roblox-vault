@@ -45,7 +45,15 @@ full details in [LICENSE.md](LICENSE.md) and [Credits and Licenses](00%20Start%2
 
 ## links
 
-- youtube, tiktok, instagram: @adamdoesroblox
+- website: https://adamroblox.com
 - discord: https://discord.gg/Y9DvQZGekg (ask in the help channel)
+- youtube: https://www.youtube.com/@adamdoesroblox
+- tiktok: https://www.tiktok.com/@adamdoesroblox
+- instagram: https://www.instagram.com/adamdoesrobloxx
+- x: https://x.com/adamdoesrblx
+- free vault on whop: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vault/
+- vip: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vip/
+- free templates and more: https://bloxbase.net
+- portfolio: https://roport.lol/adamdoesroblx
 
 not affiliated with or endorsed by roblox corporation or anthropic.
