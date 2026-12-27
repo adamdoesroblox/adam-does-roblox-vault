@@ -46,7 +46,7 @@ Every folder, what's in it, and where to start. Each folder has short **main not
 - **15 Business and Community:** Community, Business and Careers, Teamwork
 - **16 Library:** Resource Library, Field Notes
 
-The deep dives come from LihFolk Vault V2. See [[Credits and Licenses]].
+Credits: [[Credits and Licenses]].
 
 ## Finding things fast
 - **Search:** `Ctrl+Shift+F` (`Cmd+Shift+F` on Mac) searches every note.

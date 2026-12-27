@@ -7,7 +7,7 @@ What you get for free, what VIP adds, and who should get which.
 
 ## Yes, start with free
 The free vault is a full working reference on its own. You get:
-- About 1,330 deep-dive notes (LihFolk Vault V2) across scripting, engine services, systems, UI, maps, animation, game design, monetization, launching and debugging.
+- About 1,320 deep-dive notes across scripting, engine services, systems, UI, maps, animation, game design, monetization, launching and debugging.
 - The Luau basics and engine reference folders, fully open.
 - The 6 free guides in `18 Free Guides` (prompts, connecting AI to Studio, monetizing, thumbnails, trending ideas, free tools).
 - Everything in `19 Resources`: free tools, Studio plugins, open-source modules, skills, asset sites, all with licenses.
