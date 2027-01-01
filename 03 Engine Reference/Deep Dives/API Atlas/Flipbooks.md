@@ -48,6 +48,3 @@ Flipbooks are 1024 x 1024 frames with a 2x2, 4x4 or 8x8 grid, one clipped frame 
 ### 62 Engine Reference Cards
 [[ParticleEmitter - Engine Reference Card]]
 
-### Root notes
-Open Questions - Whole Vault
-

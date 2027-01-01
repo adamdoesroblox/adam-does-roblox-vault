@@ -209,7 +209,7 @@ Do not toggle `CanTouch` to hide a pickup: Roblox docs say setting it to `false`
 - [ ] `Touched` handlers map the part to a player, ignore non-characters, and debounce per player or per object.
 - [ ] Prompt keys do not clash with ability binds on keyboard or gamepad.
 - [ ] Prompts sit on an `Attachment` where the player looks; line of sight checked in play.
-- [ ] Tested on PC, phone (emulator) and gamepad.
+- [ ] Tested on PC, phone (Device Simulator) and gamepad.
 - [ ] Doors tween `CFrame`; pickups hide and respawn cleanly.
 
 ## Related

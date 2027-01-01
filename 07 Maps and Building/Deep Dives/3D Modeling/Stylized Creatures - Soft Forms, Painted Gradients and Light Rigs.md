@@ -14,7 +14,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 A cute stylised creature (pet, critter, ambient fish, mount companion) reads on three things: one soft fused body with a clear outline, a painted texture that does the shading work, and a small rig that keeps it alive in an idle loop. This note gives the numbers for that look on Roblox: proportions, triangle and texture budgets, the bake recipe, the bone count, the import settings and the animation loop. It extends [[Low-Poly and Stylized Modeling]] (shape language, flat vs smooth shading), [[Hand-Painted and Stylized Texturing]] (painting by hand), [[Modeling Characters for R15 and Custom Rigs]] (route C custom rigs), [[Exporting and Validating Models for Roblox]] (export and import checks) and [[Mesh Optimization for Mobile]] (budgets). The construction lessons behind it are in [[Procedural Creatures - Fused Shells, Quad Cages and Faceting]]; read that first if you build creatures by script.
 
-The numbers marked **Measured** come from one demo build in this project: a pufferfish ("Puffling", 3,650 tris, 12 bones) made with the plugin's `lihfolk_creature.py` helper and scored by three blind reviewers per round over four rounds. The model passed (median 8.67 / 10); the swim clip did not (5.33). Everything else is a rule of thumb.
+The numbers marked **Measured** come from one demo build in this project: a pufferfish ("Puffling", 3,650 tris, 12 bones) made with LihFolk's [`lihfolk_creature.py`](https://github.com/lihfolk-cy/v2-vault/blob/main/skills/roblox-blender-modeling/scripts/lihfolk_creature.py) helper (not in this vault) and scored by three blind reviewers per round over four rounds. The model passed (median 8.67 / 10); the swim clip did not (5.33). Everything else is a rule of thumb.
 
 ## 1. Proportions: design the shape before the mesh
 
@@ -103,7 +103,7 @@ Roughness is a second EMIT bake: body 0.55, fins 0.45, lips 0.4, eyes 0.06. That
 | Step | Setting |
 |---|---|
 | Format | GLB (+Y up, 1 unit = 1 stud, Apply Modifiers, skins and the action). Keep an FBX copy (`FBX_SCALE_UNITS`, no leaf bones) in case the importer does not take the glTF animation |
-| 3D Importer | Scale Unit studs, import as a rigged model; one animation per file ([[3D Importer Settings Reference]], [[Importing Models and Rigs]]) |
+| Importer (File > Import) | Scale Unit studs, import as a rigged model; one animation per file ([[3D Importer Settings Reference]], [[Importing Models and Rigs]]) |
 | Look | `SurfaceAppearance` with `ColorMap` + `RoughnessMap` gives glossy eyes on a soft body. `MeshPart.TextureID` alone gives the colour map with uniform plastic shading, which is fine for distant ambient creatures |
 | Animator | An `AnimationController` with an `Animator` under the model; Bones drive the skinned MeshPart |
 | Physics | Collision follows the rest shape only. Use `CanCollide` off, `CanQuery` on for click or touch, `CollisionFidelity` Box; use separate hitbox parts for gameplay |

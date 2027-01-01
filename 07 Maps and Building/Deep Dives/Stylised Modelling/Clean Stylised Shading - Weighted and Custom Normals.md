@@ -93,7 +93,7 @@ For a handful of hero assets, set normals directly: Mesh > Normals > **Point to 
 - **FBX**: Smoothing set to **Normals Only** writes the custom split normals (Blender manual). **Face** or **Edge** smoothing modes write smoothing groups instead; some importers rebuild normals from those, losing weighted normals. glTF writes normals when its Normals option is on (the default).
 - **Triangulate before export** if the mesh has non-planar quads, so the triangle split is the one the normals were computed for. A different split in the importer shifts shading slightly.
 - **Do not merge by distance after normal editing.** Merging vertices recomputes or loses split normals. Clean geometry first, normals last.
-- **Roblox side.** Roblox renders imported normals (rule of thumb; the 3D Importer docs do not describe normal handling as of October 2026). Meshes with `RenderFidelity = Automatic` get simplified versions at distance; whether those keep custom normals exactly is not documented. In practice far LODs are small on screen, so artefacts there rarely matter, but if a hero prop's shading changes as you walk away, test `RenderFidelity = Precise` on it (and pay its cost; see [[Level of Detail and Model Streaming]]).
+- **Roblox side.** Roblox renders imported normals (rule of thumb; the Importer docs do not describe normal handling as of October 2026). Meshes with `RenderFidelity = Automatic` get simplified versions at distance; whether those keep custom normals exactly is not documented. In practice far LODs are small on screen, so artefacts there rarely matter, but if a hero prop's shading changes as you walk away, test `RenderFidelity = Precise` on it (and pay its cost; see [[Level of Detail and Model Streaming]]).
 
 ## How Roblox lighting exposes bad normals
 
@@ -116,7 +116,7 @@ Target: a 3-stud stylised crate, flat colour, seen from 10 to 25 studs, about 30
 5. **Weighted Normal modifier** last: Face Area, Weight 50, Threshold 0.01, Keep Sharp on. Compare on and off; with Harden Normals already on, the difference should be small. If the recessed panels show gradients, raise Weight to 70.
 6. **Triangulate**, apply all modifiers on export, FBX Smoothing Normals Only.
 7. **Colour**: two flat colours via a palette atlas (wood light for planks, wood dark for recesses), or two MeshParts with flat `Color` if the crate appears rarely.
-8. **Studio check** next to a white cube and sphere under the zone's lighting, at 10 and 25 studs, in the phone emulator.
+8. **Studio check** next to a white cube and sphere under the zone's lighting, at 10 and 25 studs, with a phone in the Device Simulator.
 
 Triangle count: about 250 to 350 with 1-segment bevels. A 2-segment bevel roughly doubles the bevelled-edge cost; only do it if the crate is a hero object seen up close.
 

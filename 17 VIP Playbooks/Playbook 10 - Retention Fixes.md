@@ -1,13 +1,15 @@
 ---
 tags: [roblox, vip-locked]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # Playbook 10 - Retention Fixes
 
-> [!important] 🔒 VIP note
-> How to find the exact moment players leave your game, and the fixes that keep them, stage by stage.
+> [!important] VIP note
+> How to find where players leave your game, and the fixes to try, stage by stage.
 >
 > The full note is in **Adam Does Roblox VIP**, along with every system with full code, the AI workflow, the prompts and the playbooks.
-> Get it here: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vip/
+> Get it here: https://adamroblox.com/vip
 
 ## What's in the full note
 - Why retention comes first
@@ -16,7 +18,7 @@ tags: [roblox, vip-locked]
 - Stage 2: day 1
 - Stage 3: week 1
 - Common holes and how to spot them
-- Personalise by player segment
+- Personalize by player segment
 - The weekly retention review
 
 ## Related

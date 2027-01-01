@@ -72,5 +72,5 @@ API snapshot: class, inherits `Instance`.
 ### 62 Engine Reference Cards
 [[SoundService - Engine Reference Card]]
 
-Also mentioned in (not linked): Horror Monster Chase AI End to End · Multiplayer Cutscene Sync - Server Clock, Late Joiners and Skip Votes · Open Questions - Whole Vault · Scale and Animation · Terrain Deep Dive - Materials Water and Performance · Zone Detection - Area Enter and Exit for Music, Lighting and Ambience
+Also mentioned in (not linked): Horror Monster Chase AI End to End · Multiplayer Cutscene Sync - Server Clock, Late Joiners and Skip Votes · Scale and Animation · Terrain Deep Dive - Materials Water and Performance · Zone Detection - Area Enter and Exit for Music, Lighting and Ambience
 

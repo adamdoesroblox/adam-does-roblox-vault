@@ -77,5 +77,5 @@ API snapshot: class, inherits `BaseRemoteEvent`.
 ### 62 Engine Reference Cards
 [[RemoteEvent - Engine Reference Card]]
 
-Also mentioned in (not linked): Glossary · Interest Management and Per-Player Replication · Luau Cookbook Start Here · Notification and Toast Systems · Official Docs - Scripting and Luau · Open Questions - Whole Vault · Projectiles and Ballistics · Rate Limiting and Abuse Prevention · Replicating VFX - Server Validates, Clients Render · Replication Boundary · Replication and Ownership · Serialization Formats for Saves and Networking · Testing Modes - Play Run and Multi-Client · Threat Modeling a Roblox Game
+Also mentioned in (not linked): Glossary · Interest Management and Per-Player Replication · Luau Cookbook Start Here · Notification and Toast Systems · Official Docs - Scripting and Luau · Projectiles and Ballistics · Rate Limiting and Abuse Prevention · Replicating VFX - Server Validates, Clients Render · Replication Boundary · Replication and Ownership · Serialization Formats for Saves and Networking · Testing Modes - Play Run and Multi-Client · Threat Modeling a Roblox Game
 

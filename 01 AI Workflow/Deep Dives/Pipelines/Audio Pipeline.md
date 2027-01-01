@@ -34,7 +34,7 @@ The craft of sound design is in [[Sound Design for Games]], the engine in [[Soun
 | Source | Pros | Cons | Notes |
 |---|---|---|---|
 | Roblox's licensed library (sound effects and music distributed through the Creator Store) | free to use in experiences, huge, already uploaded | loudness varies a lot; some categories missing | the reference project used it for ambience beds, UI, impacts and its music |
-| Your own uploads | exactly what you want | upload quotas, moderation, your responsibility for rights | Audio: `.mp3`, `.ogg`, `.wav`, `.flac`, up to 7 minutes; 100 uploads per month if ID-verified, 10 if not (Roblox docs, as of October 2026) |
+| Your own uploads | exactly what you want | upload quotas, moderation, your responsibility for rights | Audio: `.mp3`, `.ogg`, `.wav`, `.flac`, up to 7 minutes and under 20 MB. By hand in Studio or the Creator Hub: 2,000 free imports per 30 days if ID-verified, 100 if not ([docs](https://create.roblox.com/docs/audio/assets)). With Open Cloud: 100 per month if ID-verified, 10 if not ([docs](https://create.roblox.com/docs/cloud/guides/usage-assets)). Checked December 29, 2026 |
 | Synthesised in code | unlimited variations, consistent style, no rights questions | sounds synthetic unless done well | the reference project synthesised whole per-weapon banks in Python (one bank of 83 takes for 10 weapons, another of 11 takes for one weapon) |
 | AI-generated | fast ideation | policy and quality questions | see [[AI Audio - Voice Music and SFX]] and [[Roblox Policies on AI-Generated Content]] |
 
@@ -292,3 +292,5 @@ Numbers make sounds consistent; only ears make them right. Listen on phone speak
 
 ## Related
 [[Sound Design Pitfalls - Reused Ids Onsets and Layered Loops]] · [[Icon and Thumbnail Rendering Pipeline]] · [[Build Test and Release Pipeline]] · [[Art Pipeline - Concept to In-Game Asset]] · [[UI Asset Pipeline]] · [[Blender Automation with Python]] · [[Character and Creature Pipeline]] · [[Environment and Level Pipeline]] · [[Code Pipeline - Rojo Git and CI]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: audio limits for Studio and for Open Cloud.*

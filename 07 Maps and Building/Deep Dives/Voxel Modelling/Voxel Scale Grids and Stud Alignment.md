@@ -98,7 +98,7 @@ Each tool has its own idea of a unit. The safe workflow is to fix the scale once
 - **MagicaVoxel** writes one voxel as one unit in its OBJ export (tool docs and community documentation; see [[Other Modeling Tools - Maya Max ZBrush MagicaVoxel]]). Its view is Z-up.
 - **Blender** works best for Roblox with 1 Blender unit = 1 stud (vault convention; see [[Blender Workflow for Roblox Creators]]). Importing a MagicaVoxel OBJ, scale it by the cell size (0.25 for 0.25-stud voxels) and apply the scale.
 - **[[Blockbench]]** models in 16 units per block in many formats (tool docs); test its glTF output with a reference cube before trusting any scale.
-- **The Roblox 3D Importer** has a Scale Unit option that defaults to Studs, plus World Forward and World Up options for axis fixes (Roblox docs, as of October 2026).
+- **The Roblox Importer (File > Import)** has a Scale Unit option that defaults to Studs, plus World Forward and World Up options for axis fixes (Roblox docs, as of October 2026).
 
 **Reference cube test.** Before building anything, make a cube of exactly 16 x 16 x 16 cells in your voxel tool. At 0.25-stud cells it must import as 4 x 4 x 4 studs. Put it next to a 4 x 4 x 4 Part in Studio and look along an edge: any gap or overlap means the pipeline scale is wrong. Keep this cube in every project's Blender file and re-run the test whenever you change exporter version or settings.
 

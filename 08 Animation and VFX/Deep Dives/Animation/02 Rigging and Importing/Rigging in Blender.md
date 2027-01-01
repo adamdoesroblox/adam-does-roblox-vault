@@ -119,7 +119,7 @@ Weights, influence limits and corrective tricks are in [[Weight Painting and Ski
 | Step | Note |
 |---|---|
 | Export format | glTF/GLB for part rigs and static kits; FBX when you need Roblox's documented skinned-avatar path or Animation Editor FBX import. See [[Exporting FBX vs GLB]]. |
-| Import | Studio 3D Importer, settings in [[3D Importer Settings Reference]]. The importer cannot be driven from a plugin for a local file; someone clicks through it (or you upload from Blender with an Open Cloud add-on, then insert by asset id). |
+| Import | Studio Importer, settings in [[3D Importer Settings Reference]]. The importer cannot be driven from a plugin for a local file; someone clicks through it (or you upload from Blender with an Open Cloud add-on, then insert by asset id). |
 | Prepare | One idempotent Studio function that adds the root part, joints, Animator, markers, attributes and moves things into storage. See [[Importing Models and Rigs]]. |
 | Clips | Either let the importer bring animations (they land in `ServerStorage.RBX_ANIMSAVES`) or export per-bone transforms yourself and build KeyframeSequences. See [[Animation Data from Blender to Roblox]]. |
 

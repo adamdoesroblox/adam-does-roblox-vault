@@ -172,6 +172,8 @@ A popular pattern for deaths: on each client, clone the character's visible part
 
 ## Physically simulated joints: `AnimationConstraint` with `IsKinematic = false`
 
+Added December 29, 2026: from February 18, 2027 every R15 player character has these joints ([[Avatar Joint Upgrade - Fix Your Game Before February 18]]). Two points for ragdolls. Each upgraded joint already comes with its own `BallSocketConstraint` with human-like limits, so a script that adds its own sockets ends up with two per joint, and the two sets of limits can fight (our reading, not in the post). Test the result (https://devforum.roblox.com/t/5011479). And in games using Consistent Gameplay or Single Collider, the Humanoid keeps limbs and torso non-colliding, so a scripted ragdoll can fall through the floor: set `Humanoid.EvaluateStateMachine = false` while the body is limp (https://devforum.roblox.com/t/5022403).
+
 The Avatar Joint Upgrade made R15 joints `AnimationConstraint`s. Per the docs, with `IsKinematic = true` (default) they behave like `Motor6D`; with `IsKinematic = false` the parts follow the `Transform` target **with forces and torques** instead of exactly:
 
 | Property | Meaning (docs) |

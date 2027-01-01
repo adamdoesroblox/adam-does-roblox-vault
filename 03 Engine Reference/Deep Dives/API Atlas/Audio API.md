@@ -62,7 +62,7 @@ Audio API: The newer audio graph: AudioPlayer, AudioEmitter, AudioListener, Wire
 [[SoundService - Engine Reference Card]]
 
 ### Root notes
-[[Vault Map]] · [[Glossary]] · Open Questions - Whole Vault
+[[Vault Map]] · [[Glossary]]
 
 Also mentioned in (not linked): Community and Moderation Start Here
 

@@ -1,5 +1,7 @@
 ---
 tags: [roblox, luau-basics, client-server, replication]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # Client vs Server

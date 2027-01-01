@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, tween]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # TweenService
@@ -51,12 +53,15 @@ local function closePopup()
 end
 ```
 
-Tweening a whole Model (models have no tweenable CFrame property):
+Tweening a whole Model (models have no tweenable CFrame property). `Script` in `ServerScriptService`, for a Model named `Elevator` with anchored parts:
 
 ```lua
+local TweenService = game:GetService("TweenService")
+
 local model = workspace:WaitForChild("Elevator") :: Model
 local cframeValue = Instance.new("CFrameValue")
 cframeValue.Value = model:GetPivot()
+cframeValue.Parent = model -- without a parent, Roblox can delete it before the move is done
 cframeValue.Changed:Connect(function(newCFrame)
 	model:PivotTo(newCFrame)
 end)

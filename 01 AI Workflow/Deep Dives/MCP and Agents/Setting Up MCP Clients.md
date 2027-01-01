@@ -30,12 +30,14 @@ Nearly every host uses the same JSON idea: a map of server names to "how to star
       "args": ["/c", "%LOCALAPPDATA%\\Roblox\\mcp.bat"]
     },
     "Blender": {
-      "command": "path-to-blender-mcp-launcher",
-      "args": []
+      "command": "uvx",
+      "args": ["mcp-for-blender"]
     }
   }
 }
 ```
+
+The Blender entry is for the community server **MCP for Blender** (it was called `blender-mcp` before September 2026) and needs `uv` installed. Blender's own server uses a different launcher. Both are explained in [[Blender MCP]].
 
 - **The key** (`Roblox_Studio`) is your name for the server. Hosts use it to prefix tool names, which is why Claude Code shows `mcp__Roblox_Studio__execute_luau`. Pick a short, stable name; renaming it breaks any allowlists that mention it.
 - **`command` + `args`** start a **stdio** server: the host launches this process and talks to it over stdin and stdout ([[What Is MCP]]).
@@ -49,6 +51,8 @@ The Studio entry above is the one the Roblox docs give for Windows. On macOS the
 ## 2. Roblox Quick connect (easiest)
 
 Studio can write the client configuration for you (Roblox docs): **Assistant > ... > Manage MCP Servers**, turn on **Enable Studio as MCP server**, then in **Assistant Settings > MCP Servers > Quick connect** switch on your client. Listed clients include Antigravity, Codex CLI, Claude Code, Claude Desktop, Cursor, Gemini CLI and Visual Studio Code. If your client is not listed, install it and restart Studio. Restart the client after connecting.
+
+For Claude Code and Claude Desktop there is also a free plugin made by Roblox. Search **Roblox Studio** in the plugin list, install it, and ask Claude to set you up ([Roblox/roblox-studio-agent-plugin](https://github.com/Roblox/roblox-studio-agent-plugin), checked December 29, 2026).
 
 Use Quick connect when you can. Use manual configuration when your client is not listed, when you need the same config on several machines, or when you want the config committed to a repository.
 

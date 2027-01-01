@@ -35,5 +35,5 @@ MagicaVoxel is the fastest tool for hand-built voxel art: box, voxel, face and l
 [[Keeping a Mixed Asset Library Consistent]]
 
 ### Root notes
-[[Vault Map]] · Open Questions - Whole Vault
+[[Vault Map]]
 

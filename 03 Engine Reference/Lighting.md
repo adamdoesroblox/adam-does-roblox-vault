@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, lighting]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # Lighting
@@ -27,7 +29,7 @@ Reference card for the `Lighting` service: time of day, brightness, ambient colo
 | `GeographicLatitude` | Changes the sun's path across the sky. |
 | `FogColor` / `FogStart` / `FogEnd` | Simple distance fog (ignored when an `Atmosphere` exists). |
 | `LightingStyle` | Overall style of lighting, `Enum.LightingStyle.Realistic` or `Soft`. Pick in Studio. |
-| `PrioritizeLightingQuality` | Newer quality setting. Check the Creator Docs for how it trades quality and speed. |
+| `PrioritizeLightingQuality` | What a device gives up first when it lowers its graphics. `true` keeps good light and shadows close to the player, `false` keeps the view distance. |
 
 Methods: `GetMinutesAfterMidnight()`, `SetMinutesAfterMidnight(minutes)`, `GetSunDirection()`, `GetMoonDirection()`.
 
@@ -36,7 +38,7 @@ Methods: `GetMinutesAfterMidnight()`, `SetMinutesAfterMidnight(minutes)`, `GetSu
 | Object | What it does |
 |---|---|
 | `Sky` | Skybox images, sun and moon size, star count. |
-| `Atmosphere` | Realistic air: haze, glare, density, color. Replaces old fog. |
+| `Atmosphere` | Realistic air: haze, glare, density, color. Replaces old fog. `StartDistance` (new December 9, 2026, default 0) keeps the air clear for that many studs from the camera, so near things stay sharp and only far things get hazy. Source: https://devforum.roblox.com/t/5025106 |
 | `BloomEffect` | Glow around bright things. |
 | `ColorCorrectionEffect` | Brightness, contrast, saturation, tint for the whole screen. |
 | `SunRaysEffect` | Light shafts from the sun. |
@@ -85,7 +87,7 @@ blur.Parent = Lighting -- this LocalScript's change is only seen by this player
 - **Night is too dark** on many phones. Keep `Ambient`/`OutdoorAmbient` high enough that players can still see at night.
 - **Too many effects** (strong bloom, high blur, heavy depth of field) look bad on small screens and cost performance. Keep it subtle.
 - **Shadows and lots of lights** (PointLight, SpotLight) cost performance, especially on mobile. Turn off `Shadows` on small decorative lights.
-- **Deprecated:** `Lighting.Technology`, `Outlines`, `ShadowColor`. Lighting quality is now controlled by `LightingStyle` and `PrioritizeLightingQuality`; check the Creator Docs for exact behavior.
+- **Deprecated:** `Lighting.Technology`, `Outlines`, `ShadowColor`. Use `LightingStyle` and `PrioritizeLightingQuality` instead. Which one to pick for which map: [[Lighting Presets]].
 
 ## Related
 - [[Lighting Presets]]

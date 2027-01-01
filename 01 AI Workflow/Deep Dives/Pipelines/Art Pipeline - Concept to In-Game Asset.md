@@ -23,7 +23,7 @@ This is the end-to-end recipe for a static 3D asset (a prop, a weapon mesh, a st
 | 3 | Source build | blockout | `.blend` from a build script | Blender + Python | builds from scratch with one command |
 | 4 | Budget and validation | `.blend` | report | Blender script | tris, materials, names, scale |
 | 5 | Export | `.blend` | `.glb` or `.fbx` | Blender exporter | file opens, axis and scale right |
-| 6 | Upload / import | export | MeshPart(s) and asset ids | 3D Importer, Blender add-on or Open Cloud | id map written |
+| 6 | Upload / import | export | MeshPart(s) and asset ids | File > Import, Blender add-on or Open Cloud | id map written |
 | 7 | Install | id map | placed, configured instances | idempotent Luau installer | probe passes |
 | 8 | Look pass | installed asset | materials, lighting fit | Studio | screenshot review |
 | 9 | Record | everything | changelog, notes, id map committed | text | done |
@@ -136,7 +136,7 @@ There are three routes, and the choice decides how automatable the pipeline is.
 
 | Route | How | Automatable | Result | Use when |
 |---|---|---|---|---|
-| **3D Importer** | File > Import 3D in Studio | no (manual file pick) | Model of MeshParts in Workspace, assets uploaded on publish/save | one-off assets, rigs, anything that needs importer options |
+| **Importer** | File > Import in Studio | no (manual file pick) | Model of MeshParts in Workspace, assets uploaded on publish/save | one-off assets, rigs, anything that needs importer options |
 | **Blender add-on upload** | Roblox's Blender add-on uploads meshes from an open Blender session after you sign in | partly (drive it with a queue script) | asset ids per object | many meshes, ids needed before install |
 | **Open Cloud Assets API** | `POST /assets/v1/assets` with an API key | fully | asset id per file, after an async operation | CI, batch uploads, no Studio needed ([[Asset Upload Automation with Open Cloud]]) |
 

@@ -39,7 +39,7 @@ In bmesh, `create_icosphere(subdivisions=1)` is the bare 20-face icosahedron. Th
 
 ## Using them in Roblox
 
-- Import with File > Import 3D at stud scale; set `CollisionFidelity` to Box or Hull on the trunk only, and make the canopy non-collidable.
+- Import with File > Import at stud scale; set `CollisionFidelity` to Box or Hull on the trunk only, and make the canopy non-collidable.
 - Five variants of each tree with random yaw, scale 0.6 to 1.5 and small tilts read as a forest.
 - At 126-578 triangles each, hundreds fit in a scene; use streaming for very large forests.
 
@@ -48,7 +48,7 @@ Related: [[Foliage Props and Scatter]], [[Procedural Blender Assets Start Here]]
 ## Nuances and edge cases
 
 1. **Triangle count is not the real cost; instance count is.** A 126-triangle pine is nearly free to draw, but 2,000 separate pine MeshParts are 2,000 instances the engine has to stream, cull and track. Past a few hundred trees, the instance count and the number of distinct meshes matter more than triangles. Reuse the same five mesh assets everywhere so the renderer can batch identical meshes, and resist making "one more variant" for every grove (rule of thumb).
-2. **One material slot per palette colour is fine in Blender, costly in Roblox.** A Roblox MeshPart carries one texture set, and the 3D importer generally splits a mesh with several materials into several MeshParts (observed behaviour, not confirmed in the docs), so a five-colour tree can arrive as five parts. The cheaper path is to keep the colours as vertex colours or a tiny palette texture on one UV atlas, so each tree imports as one or two MeshParts (trunk and canopy). Decide this before you scatter, not after.
+2. **One material slot per palette colour is fine in Blender, costly in Roblox.** A Roblox MeshPart carries one texture set, and the Importer generally splits a mesh with several materials into several MeshParts (observed behaviour, not confirmed in the docs), so a five-colour tree can arrive as five parts. The cheaper path is to keep the colours as vertex colours or a tiny palette texture on one UV atlas, so each tree imports as one or two MeshParts (trunk and canopy). Decide this before you scatter, not after.
 3. **Trunk and canopy as separate meshes is a deliberate trade.** Splitting them lets the trunk collide and the canopy not, and lets you swap canopy colour per season. Merging them halves the instance count. For decorative background forests, merge; for trees players walk between, split.
 4. **Flat shading and the 4-influence limit do not interact, but normals do.** Flat shading duplicates vertices along every hard edge. A 578-triangle oak can carry well over 578 vertices after export. This rarely matters for static trees but explains why the vertex count in the importer is higher than Blender's viewport suggests.
 5. **"Fake light by height" breaks under strong coloured lighting.** The baked dark, mid and light greens assume a neutral sky. Under a red sunset or a purple night zone, the painted gradient fights the real light and the trees look flat or muddy. Either keep the gradient subtle (two steps of value, not hue) or bake a variant set per zone mood.

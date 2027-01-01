@@ -12,7 +12,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Text meets the contrast column above; bright slabs keep the ink stroke.
 > - Tap targets are at least 52 units (44 px drawn) with at least 8 px between them.
 
-The numbers behind [[UI Design System]]. The source of truth is `skills/lihfolk-ui/src/VaultUITheme.luau`. If this note and the module ever disagree, the module wins, and this note should be fixed.
+The numbers behind [[UI Design System]]. They come from `VaultUITheme.luau` in LihFolk's own plugin, which is not in this vault: https://github.com/lihfolk-cy/v2-vault
 
 All sizes are **design units**: pixels at a UIScale of 1. The controller scales them per device (section 6).
 

@@ -77,5 +77,5 @@ API snapshot: service, inherits `Instance`.
 ### 62 Engine Reference Cards
 [[DataStoreService - Engine Reference Card]] · [[MessagingService - Engine Reference Card]]
 
-Also mentioned in (not linked): Engine Reference Cards Start Here · Glossary · Multiplayer Services Start Here · Open Questions - Whole Vault · Refunds Chargebacks and Purchase Support · Resetting One Player's Data Safely · Server Shutdowns Soft Updates and Migration · Viral Game Anatomy - Hooks, Loops and Timing · Working with Contractors and Revenue Splits
+Also mentioned in (not linked): Engine Reference Cards Start Here · Glossary · Multiplayer Services Start Here · Refunds Chargebacks and Purchase Support · Resetting One Player's Data Safely · Server Shutdowns Soft Updates and Migration · Viral Game Anatomy - Hooks, Loops and Timing · Working with Contractors and Revenue Splits
 

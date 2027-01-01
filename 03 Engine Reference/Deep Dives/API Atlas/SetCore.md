@@ -42,6 +42,3 @@ API snapshot: member of `StarterGui`.
 ### 58 Player QoL and Game Tweaks
 [[Block and Mute Respecting Platform Rules]]
 
-### Root notes
-Open Questions - Whole Vault
-

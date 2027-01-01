@@ -389,7 +389,7 @@ end
 - [ ] All buttons use `Activated` and work with gamepad selection.
 - [ ] Panels open and close through one manager.
 - [ ] Labels bind to server-owned values, not local guesses.
-- [ ] Tested on a phone-sized emulator, a 4:3 tablet and a gamepad ([[Multi-Client and Device Playtesting Protocols]]).
+- [ ] Tested in the Device Simulator on a phone and a 4:3 tablet, and with a gamepad ([[Multi-Client and Device Playtesting Protocols]]).
 
 ## See also
 

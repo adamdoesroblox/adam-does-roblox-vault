@@ -4,6 +4,8 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 ---
 # Offline Earnings
 
+Ready to build it? The full system with code: [[Offline Earnings System]].
+
 > [!tldr] TL;DR
 > - Offline earnings ("your vault filled while you were away") turn absence into a reward and create a strong reason to rejoin.
 > - Leave and rejoin: base rebuilt in one frame, offline earnings shown, cash and pending intact.

@@ -75,7 +75,7 @@ StarterPlayer
 
 Dropper models carry three things the client needs: an attribute `DropRate` (drops per second, visual only), an `Attachment` named `DropPoint`, and a folder `Path` of attachments named `1`, `2`, `3`... that trace the conveyor to the collector. The server never reads them.
 
-Set **Game Settings, Places, Max Players** to the plot count (8 here) plus at most two (Roblox docs (as of October 2026): the server size is a place setting). A visitor slot or two is fine because a player without a plot is handled; twenty visitors on eight plots is not.
+Set the place's **Maximum Visitor Count** (Creator Dashboard > your game > Configurations > Places > your place > Access) to the plot count (8 here) plus at most two (Roblox docs, December 29, 2026: the server size is a place setting on the Creator Dashboard). A visitor slot or two is fine because a player without a plot is handled; twenty visitors on eight plots is not.
 
 ---
 
@@ -791,10 +791,10 @@ end)
 - [ ] Solo Play: plot assigned, character moved, first pad free, buy it, income starts, collector pays.
 - [ ] Two clients: each gets a different plot; neither can collect or buy on the other's plot.
 - [ ] Leave and rejoin: base rebuilt in one frame, offline earnings shown, cash and pending intact.
-- [ ] Set `Max Players` above plot count in a local server test with more clients than plots: extra player is a visitor, nothing errors.
+- [ ] Set `Max Players` above plot count in a **Server & Clients** test with more clients than plots: extra player is a visitor, nothing errors.
 - [ ] Rename an id and add it to `Renamed`; load an old save: the purchase survives. Remove an id: refund applied.
 - [ ] Fire `TycoonBuy` with a number, a 10 KB string, an unknown id and a locked id from the command bar of a client: nothing happens, no errors in the server output ([[Testing Your Own Remotes - Fuzzing and Abuse Tests]]).
-- [ ] MicroProfiler on a full server at max chain: no physics spikes from drops; client frame time stable on a phone emulator.
+- [ ] MicroProfiler on a full server at max chain: no physics spikes from drops; client frame time stable on a real phone (the Device Simulator does not show phone speed).
 - [ ] Shutdown test: `BindToClose` saves `Pending` written by the last tick.
 
 ## See also
@@ -804,4 +804,6 @@ end)
 
 
 ## Related
-[[Tower Defense Waves and Placement End to End]] · [[Genre QA Passes - Test Checklists per Game Type]] · [[Obby Checkpoints and Stage Saves End to End]] · [[Arena Rounds with Teams and Spectating End to End]] · [[Weekend Build - Survival Gather, Craft and Place]] · [[Horror Monster Chase AI End to End]] · [[Racing Laps and Checkpoints End to End]]
+[[Tycoon Plots and Buttons]] · [[Tower Defense Waves and Placement End to End]] · [[Genre QA Passes - Test Checklists per Game Type]] · [[Obby Checkpoints and Stage Saves End to End]] · [[Arena Rounds with Teams and Spectating End to End]] · [[Weekend Build - Survival Gather, Craft and Place]] · [[Horror Monster Chase AI End to End]] · [[Racing Laps and Checkpoints End to End]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: where to set the maximum number of players.*

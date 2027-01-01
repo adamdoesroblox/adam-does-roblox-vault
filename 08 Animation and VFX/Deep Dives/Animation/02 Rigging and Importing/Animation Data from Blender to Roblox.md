@@ -9,13 +9,13 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Avoid: Root travel keyed on the top pose -> Key the first child
 > - Avoid: Axis map applied twice, or not at all -> Calibration clip; one conversion in one place
 
-There are three ways to get motion authored in Blender into a Roblox clip: let the 3D Importer bring the animations, import a file in the Animation Editor, or export the transforms yourself and build the KeyframeSequence (or a compact buffer) in Studio. The first two are quick and come with quirks you cannot control. The third is more work once and then gives you exact markers, names, partial clips, thinning, easing and root handling for every clip after. This note covers all three, with a complete exporter and builder, the maths that makes them correct, and the measured pitfalls from one production game.
+There are three ways to get motion authored in Blender into a Roblox clip: let the Importer bring the animations, import a file in the Animation Editor, or export the transforms yourself and build the KeyframeSequence (or a compact buffer) in Studio. The first two are quick and come with quirks you cannot control. The third is more work once and then gives you exact markers, names, partial clips, thinning, easing and root handling for every clip after. This note covers all three, with a complete exporter and builder, the maths that makes them correct, and the measured pitfalls from one production game.
 
 ## 1. The three routes
 
 | Route | Steps | Gives you | Costs you |
 |---|---|---|---|
-| **3D Importer** | Export GLB/FBX with animations; import the model | Clips as KeyframeSequences in `ServerStorage.RBX_ANIMSAVES.<model>` (and, since 2026, saved to AnimSaves automatically) | Measured on GLB: root pose at the keyframe top level (never applied) and a 180 degree conjugation, so bodies played turned around; clips named after the file or `Scene`; no markers; dense keys on every bone |
+| **Importer** | Export GLB/FBX with animations; import the model | Clips as KeyframeSequences in `ServerStorage.RBX_ANIMSAVES.<model>` (and, since 2026, saved to AnimSaves automatically) | Measured on GLB: root pose at the keyframe top level (never applied) and a 180 degree conjugation, so bodies played turned around; clips named after the file or `Scene`; no markers; dense keys on every bone |
 | **Animation Editor file import** | Select the rig in the editor; import from a file | One clip loaded onto a rig you already have; 2026 options for Rig Scale, Rest Pose Source, Rig Type and track selection | One take at a time; matching rests and names is on you; markers and thinning by hand |
 | **Custom export** | Blender Python samples each bone per frame to JSON; Studio Luau builds the clip | Exact control: names, markers, partial clips, root on the right joint, axis conventions explicit, thinning, easing, deterministic rebuilds | You write and maintain two scripts (below) |
 

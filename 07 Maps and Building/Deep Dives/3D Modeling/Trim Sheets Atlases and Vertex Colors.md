@@ -126,7 +126,7 @@ The atlas logic is the same as for props: tile size, padding, white or grayscale
 
 Vertex colours store an RGB (and optionally alpha) value per face corner on the mesh. The GPU interpolates them across triangles. On Roblox:
 
-- The 3D Importer supports vertex colours in FBX and glTF, and has an option to ignore them per child (docs, see [[3D Importer Settings Reference]]).
+- The Importer (File > Import) supports vertex colours in FBX and glTF, and has an option to ignore them per child (docs, see [[3D Importer Settings Reference]]).
 - **They multiply with the part's `Color`** (measured). A vertex-coloured mesh with `Color` white shows exactly the vertex colours; any other `Color` darkens or tints them.
 - They cost no texture memory and no download beyond a few bytes per vertex.
 - Marketplace accessories must have `VertexColor` 1, 1, 1 (docs, rigid and layered specs), so vertex colours are not a way to colour UGC.

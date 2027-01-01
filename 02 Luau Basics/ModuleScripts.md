@@ -1,5 +1,7 @@
 ---
 tags: [roblox, luau-basics, modulescripts]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # ModuleScripts
@@ -20,9 +22,9 @@ local MathUtil = {}
 
 function MathUtil.formatNumber(n: number): string
 	if n >= 1e6 then
-		return string.format("%.1fM", n / 1e6)
+		return string.format("%.1fM", math.floor(n / 1e5) / 10)
 	elseif n >= 1e3 then
-		return string.format("%.1fK", n / 1e3)
+		return string.format("%.1fK", math.floor(n / 100) / 10) -- rounds down, so 999,999 shows as 999.9K
 	end
 	return tostring(n)
 end
@@ -43,6 +45,7 @@ print(MathUtil.formatNumber(12500)) -- 12.5K
 - This means a module can hold shared state, like a table of player data that every server script uses.
 - **Server and client each get their own copy.** A module required on the server and on a client are two separate tables. Changing one does not change the other. Use remotes to sync.
 - `require` waits until the module finishes running. If the module yields forever (a `WaitForChild` that never resolves), the script that required it hangs too.
+- **Short names (new December 7, 2026).** You can give a folder a nickname and write `require("@Shared/MathUtil")` instead of a long path. It is optional, and the way shown above keeps working. How to set it up: [[Module Scripts and Requiring]].
 
 ## Where to put modules
 

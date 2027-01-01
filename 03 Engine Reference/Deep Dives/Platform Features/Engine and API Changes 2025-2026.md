@@ -47,7 +47,7 @@ local info = MarketplaceService:GetProductInfo(id, Enum.InfoType.Product)
 local ok, info = pcall(MarketplaceService.GetProductInfoAsync, MarketplaceService, id, Enum.InfoType.Product)
 ```
 
-`DataStoreService:GetRequestBudgetForRequestType` and `TextService:FilterStringAsync` were not on the list. The full map is in `_data/roblox_facts_2026.json`; later deprecations (teleports, subscriptions, chat, input) are collected in [[API Renames and Deprecations 2025-2026]].
+`DataStoreService:GetRequestBudgetForRequestType` and `TextService:FilterStringAsync` were not on the list. The full map is in [`roblox_facts_2026.json`](https://github.com/lihfolk-cy/v2-vault/blob/main/LihFolk%20Vault%20V2/_data/roblox_facts_2026.json) (in LihFolk's repo, not in this vault); later deprecations (teleports, subscriptions, chat, input) are collected in [[API Renames and Deprecations 2025-2026]].
 
 ## 2. Mesh streaming and cloud LoDs replace `RenderFidelity`
 
@@ -139,9 +139,25 @@ Impact: code that assumes `Humanoid.WalkSpeed`, `Humanoid.Jump` or `Humanoid:Cha
 | `AvatarUnificationMode` deprecated | Dec 1, 2026 | Roblox docs, weekly recap Oct 19-23, 2026 |
 | Server error stack traces deep-link to the script and place version in Studio | Oct 2026 | Roblox docs, https://devforum.roblox.com/t/announcing-studio-deep-links-on-stack-traces-for-server-logs/4953062 |
 | `SignalBehavior.Default` still equals `Immediate`; will become `Deferred` (no date) | docs updated Oct 19, 2026 | Roblox docs, SignalBehavior enum page |
-| Script Sync (Studio scripts mirrored to local `.luau` files) still Studio Beta; up to 10,000 scripts per synced root, 128 roots | docs updated June 19, 2026 | Roblox docs, https://create.roblox.com/docs/scripting/sync |
+| Script Sync (Studio scripts mirrored to local `.luau` files) is **fully released**; right-click a folder and pick "Sync to…"; up to 10,000 scripts per synced root, 128 roots | June 17, 2026 (corrected December 29, 2026) | Roblox docs, https://devforum.roblox.com/t/4688454 and https://create.roblox.com/docs/scripting/sync |
 | EditableMesh and EditableImage creation can return `nil` when the device budget is exhausted | 2025 | Reported (staff replies in the DevForum beta threads) |
 | Avatar body validation: Custom Height defaults to 3.6-6.5 studs for some templates | Oct 2026 update | Roblox docs, https://devforum.roblox.com/t/update-to-avatar-body-validation-ensuring-consistent-scaling-for-avatars/4817186/63 |
+
+### Added December 29, 2026
+
+| Change | Date | Source |
+|---|---|---|
+| Avatar Joint Upgrade forced on for all R15 games, `StarterPlayer.AvatarJointUpgrade` removed. See [[Avatar Joint Upgrade - Fix Your Game Before February 18]] | February 18, 2027 | https://devforum.roblox.com/t/5011479 |
+| `Workspace.RejectCharacterDeletions` always on: the server ignores character deletions from a client | January 12, 2027 | https://devforum.roblox.com/t/2196175 |
+| Players and old characters are always destroyed; `Workspace.PlayerCharacterDestroyBehavior` removed | default since November 11, 2026, removed end of February 2027 | https://devforum.roblox.com/t/4975616 |
+| Asset versions: `rbxassetid://1234&version=3`, `AssetService:GetLatestVersionUriAsync()` | meshes and images January 19, audio and video February 17, animations March 31, 2027 (earliest dates) | https://devforum.roblox.com/t/4977769 |
+| Cloud place saves use the `.rbx` archive format by default; models follow in January and February | mid January 2027 | https://devforum.roblox.com/t/5027517 |
+| `Player.Presence` tells the server when a player can really see the game (loading and pre-roll ads). See [[Players Service]] | December 14, 2026 | https://devforum.roblox.com/t/5032249 |
+| Your own require names such as `@Shared`, set in a `.config` ModuleScript. See [[Module Scripts and Requiring]] | December 7, 2026 | https://devforum.roblox.com/t/5022154 |
+| `ParticleEmitter2D` (UI particles) fully released; `UIBlur` still a Studio beta. See [[UI Particles and Blur]] | December 9, 2026 | https://devforum.roblox.com/t/4996850, https://devforum.roblox.com/t/5025072 |
+| `SerializationService:SerializeValue` and `DeserializeValue` turn values with Roblox types into a buffer and back | December 16, 2026 | https://devforum.roblox.com/t/5035493 |
+| `TeleportAsync` can be tested in Studio | November 5, 2026 | https://devforum.roblox.com/t/4977640 |
+| Consistent Gameplay and Single Collider: limbs stay non-colliding, `HumanoidRootPart` no longer fires `Touched` | December 7, 2026 | https://devforum.roblox.com/t/5022403 |
 
 ## Common mistakes
 
@@ -150,7 +166,7 @@ Impact: code that assumes `Humanoid.WalkSpeed`, `Humanoid.Jump` or `Humanoid:Cha
 - Assuming UI images can be 4K because 3D textures can.
 - Choosing `Enum.Font.Gotham*` and expecting Gotham.
 - Driving movement through Humanoid properties in a game that opted into the Character Controller Library.
-- Treating Script Sync or StyleQuery as stable features in a team workflow (both betas as of 2026-10-28).
+- Treating StyleQuery as a stable feature in a team workflow (a beta as of 2026-10-28).
 
 ## Checklist
 

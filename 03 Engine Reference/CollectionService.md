@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, tags]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # CollectionService

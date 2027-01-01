@@ -26,6 +26,8 @@ API snapshot: class, inherits `Constraint`.
 - Works on an R6/old rig, does nothing on new avatars: code searches for `Motor6D` -> accept `AnimationConstraint` too. ([[Procedural Animation]])
 - Joint lookup accepts `Motor6D`, `AnimationConstraint` and `Bone`. ([[Procedural Animation]])
 
+- On February 18, 2027 every R15 game gets these joints with no opt-out (https://devforum.roblox.com/t/5011479). Steps: [[Avatar Joint Upgrade - Fix Your Game Before February 18]]. (added December 29, 2026)
+
 ## Mentioned in
 
 48 notes in 5 sections. The 25 most relevant are linked:
@@ -41,3 +43,5 @@ API snapshot: class, inherits `Constraint`.
 
 Also mentioned in (not linked): 00 Start Here · Accessories and Armor That Follow Animation · Animation Data from Blender to Roblox · Animation Editor Advanced · Animation LOD · Animation Start Here · Bones and Skinned Meshes · Custom Characters and StarterCharacter · Foot Placement and Ground IK · How the Animator Really Behaves · IKControl Reference · Inverse Kinematics · Lua Keyframe Player · Moon Animator and Third-Party Tools · Multi-Bone IK - FABRIK and CCD · Organic and Creature Modeling · Physics Assemblies and Constraints · Pipeline - Arm IK Baking and QA · Procedural Gait and Footstep Planning · Replication and Ownership · Rigging in Blender · Springs Damping and Smoothing · Troubleshooting Table
 
+## Related
+[[AnimationConstraint and Physically Simulated Characters]] · [[Procedural Animation]] · [[Characters and Humanoids]]

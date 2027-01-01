@@ -51,6 +51,17 @@ Many other free mocap libraries exist (vendor freebies, marketplace samples, aca
 
 Roblox's own **Animation Capture** (from video, in Studio) produces your own animation data; see [[Animation Capture and Mocap]] and [[AI Animation and Motion from Video]] for its quality and limits.
 
+### CC0 animation packs (added December 29, 2026)
+
+CC0 means the maker gives up their rights: free for games with paid items, no credit needed. Two packs whose pages said CC0 when we checked on December 29, 2026:
+
+| Pack | What is in it | Know before you use it |
+|---|---|---|
+| [Universal Animation Library 2](https://quaternius.itch.io/universal-animation-library-2) | 130+ humanoid clips: combat, parkour, farming | Made for Unreal, Godot and Unity |
+| [KayKit Character Animations](https://kaylousberg.itch.io/kaykit-character-animations) | 161 humanoid clips: movement, melee, ranged, emotes, tools | Made for KayKit characters. The maker asks people not to resell unchanged copies |
+
+Neither pack is made for R15 or R6, so every clip needs the retarget steps in section 5. We did not test them in Roblox. Read the license on the page again on the day you download, and only download from these pages.
+
 ---
 
 ## 4. Mapping the terms onto Roblox uses

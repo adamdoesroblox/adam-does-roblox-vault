@@ -39,7 +39,7 @@ For coloured icons (coin, gem, star), keep the same recipe: base hue on the lit 
 ## See also
 
 - [[UI Design System]]
-- `lihfolk-ui` skill, section "Icon art style"
+- `lihfolk-ui` skill, section "Icon art style" (LihFolk's own plugin, not in this vault: https://github.com/lihfolk-cy/v2-vault)
 
 ## Related
 [[VFX Readability and Value - Lessons from Blind Reviews]] · [[Bevels Chamfers and Edge Highlights Without Textures]] · [[Hand-Painted and Stylized Texturing]] · [[UI Style Directions - A Visual Vocabulary for Briefs]] · [[Designing VFX Textures and Flipbooks in Figma]] · [[UI Spec]]

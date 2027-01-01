@@ -24,6 +24,16 @@ DataStore limits moved from per-server to per-experience, then merged with Open 
 | April 9, 2026 | Storage limits enforced | Reported (rblx.news daily, April 16, 2026) |
 | **July 29, 2026** | In-game and Open Cloud DataStore requests **share one per-experience budget** per request type; base raised to **300**; storage baseline raised to **500 MB + 1 MB per lifetime player**; Extended Services covers Open Cloud DataStores; Open Cloud usage visible in the Creator Dashboard | Roblox docs, https://devforum.roblox.com/t/unifying-data-stores-open-cloud-and-game-apis-and-increasing-storage-limits/4739240 (posted July 15, live July 29) |
 
+Added December 29, 2026:
+
+| Date | Change | Source |
+|---|---|---|
+| December 9, 2026 | Open Cloud can read and write **memory store hash maps** (scopes `memory-store.hash-map:read` and `:write`), so an outside tool can look at or fix live state without joining a server | https://devforum.roblox.com/t/5025268 |
+| December 16, 2026 | `SerializationService:SerializeValue` turns tables with Roblox types into a buffer you can save in a data store | https://devforum.roblox.com/t/5035493 |
+| December 17, 2026 | Open Cloud got more than 350 new endpoints since October (assets, groups, analytics, badges and more), all with API keys | https://devforum.roblox.com/t/5035761 |
+| December 17, 2026 | **Game Server API** (beta): start a Team Test or Team Create server without Studio, run Luau on it and read the output. It stops after three idle minutes | https://devforum.roblox.com/t/5035788 |
+| January 6 to 15, 2027 | More web endpoints change, see section 3 | https://devforum.roblox.com/t/62889 |
+
 ## 2. Numbers to use now
 
 Per-experience, per minute (Roblox docs limits page as recorded in [[DataStore Fundamentals]], October 2026; CCU = concurrent users):
@@ -66,6 +76,21 @@ For Open Cloud jobs, throttle on the HTTP side and watch the Data Stores Observa
 Deprecated: `apis.roblox.com/game-passes/v1/...` (creator listing, details, create, regional-pricing preview) and `apis.roblox.com/developer-products/v1|v2/...` (image upload, creator details, create, update, list, get, regional-pricing preview). Replacements: Open Cloud **Game Passes** and **Developer Products** APIs (https://create.roblox.com/docs/cloud/reference/features/game-passes, https://create.roblox.com/docs/cloud/reference/features/developer-products), which accept API keys, OAuth 2.0 and cookies.
 
 Impact: price-update scripts, product-creation tooling and dashboards that used the old URLs must move to Open Cloud. Use an API key scoped to the universe; never a `.ROBLOSECURITY` cookie in automation.
+
+### More web endpoints change (added December 29, 2026)
+
+From the same official list (posts 127 to 129):
+
+| Date | What changes |
+|---|---|
+| November 2, 2026 | Friends endpoints on the list need a login |
+| December 14, 2026 | Presence endpoints on the list need a login |
+| January 6, 2027 | The `description` field of group roles is removed |
+| January 8, 2027 | Favorites endpoints on the list need a login |
+| January 12, 2027 | Game pass endpoints called with a cookie stop returning the creator's data |
+| January 15, 2027 | Inventory endpoints on the list need a login |
+
+Where a login is needed, a request without one gets a 401 error after that date. The supported way is Open Cloud with an API key stored as a secret, never in a script.
 
 ## 4. Web API rate-limit tuning (after October 19, 2026)
 

@@ -1,13 +1,15 @@
 ---
 tags: [roblox, vip-locked]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # Playbook 03 - Thumbnails and Game Page
 
-> [!important] 🔒 VIP note
-> How to make thumbnails and icons kids click, and a game page that gets them to press Play.
+> [!important] VIP note
+> How to make thumbnails and icons players click, and a game page that gets them to press Play.
 >
 > The full note is in **Adam Does Roblox VIP**, along with every system with full code, the AI workflow, the prompts and the playbooks.
-> Get it here: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vip/
+> Get it here: https://adamroblox.com/vip
 
 ## What's in the full note
 - Your thumbnail is your first sale
@@ -21,6 +23,7 @@ tags: [roblox, vip-locked]
 
 ## Related
 - [[Thumbnails and Icons]]
+- [[What Top Roblox Thumbnails Have in Common]]
 - [[Game Page Checklist]]
 - [[Prompt - Thumbnail]]
 - [[Playbook 08 - Thumbnail Master Prompt]]

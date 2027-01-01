@@ -322,6 +322,7 @@ local function makeLid(base: BasePart, lid: BasePart)
 	local hingeCF = base.CFrame * hinge.CFrame
 	local rest = hingeCF:ToObjectSpace(lid.CFrame)            -- lid relative to the hinge, captured once
 	local angle = Instance.new("NumberValue")
+	angle.Parent = lid -- without a parent, Roblox can delete it before the lid has stopped
 	angle.Changed:Connect(function(deg: number)
 		lid.CFrame = hingeCF * CFrame.Angles(-math.rad(deg), 0, 0) * rest
 	end)
@@ -425,3 +426,5 @@ For models, tween a NumberValue and call `Model:ScaleTo` on change, or scale a s
 
 ## Related
 [[Snippets - Ragdoll]] · [[Snippets - Building and Sampling Clips]] · [[Procedural Death Knockdown and Hit Reactions]] · [[Equip Draw and Flourish Systems]] · [[Snippets - Animation Controller Module]] · [[Engine Gotchas]] · [[Animation Glossary]] · [[AnimationConstraint and Physically Simulated Characters]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: the angle value of the lid in part 10 now has a parent, so the lid always finishes its move.*

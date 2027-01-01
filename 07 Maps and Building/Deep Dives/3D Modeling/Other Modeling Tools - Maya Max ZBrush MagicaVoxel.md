@@ -36,7 +36,7 @@ Most teams pick one main tool and use the others for what they are uniquely good
 
 ## 2. Getting any tool's output into Roblox
 
-Studio's 3D Importer reads `.fbx`, `.obj` and `.gltf`/`.glb`; only FBX and glTF carry multiple objects, rigs, animation and vertex colours (Docs). So:
+Studio's Importer (File > Import) reads `.fbx`, `.obj` and `.gltf`/`.glb`; only FBX and glTF carry multiple objects, rigs, animation and vertex colours (Docs). So:
 
 - **Static, single-mesh assets**: OBJ works from almost any tool.
 - **Multi-part models, rigs, vertex colours**: FBX or glTF.

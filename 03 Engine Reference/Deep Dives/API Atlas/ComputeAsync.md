@@ -39,6 +39,3 @@ API snapshot: member of `Path`.
 ### 62 Engine Reference Cards
 [[PathfindingService - Engine Reference Card]]
 
-### Root notes
-Open Questions - Whole Vault
-

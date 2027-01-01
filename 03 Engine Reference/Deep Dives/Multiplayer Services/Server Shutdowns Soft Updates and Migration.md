@@ -21,7 +21,7 @@ Related: [[Release Process and Rollbacks]], [[Data Schema Design and Migrations]
 From "Release game updates" (Roblox docs, as of October 2026):
 
 - Publishing does **not** remove players from old versions. Without a restart, players move to the new version only as old servers empty and close. This is non-disruptive, but "your player base might be playing different versions of the game for a prolonged period of time"; the docs advise restarting if your player data format changes.
-- **Configurations > Server management > Restart Servers**, with two options: **Restart only servers with outdated versions** (recommended unless your update flow is independent of place version) and **Delay server restart** of 1 to 60 minutes (server bleed-off).
+- **Monitoring > Observability > Server Management > Restart Servers** (until December 7, 2026 under Configurations), with two options: **Restart only servers with outdated versions** (recommended unless your update flow is independent of place version) and **Delay server restart** of 1 to 60 minutes (server bleed-off).
 - After a restart is launched, Roblox stops matchmaking into the affected servers (but invites, teleports and joining a user from their profile still reach them), waits for the delay, then **automatically teleports players to the updated version**, keeping players from one old server together on one replacement server.
 - Affected servers receive `DataModel.ServerRestartScheduled(restartTime, source, attributes)`. `restartTime` is the earliest shutdown time (it may be later, never earlier). `source` is `DeveloperUpdate` for your restarts and `RobloxMaintenance` for infrastructure maintenance, which also fires the event (with empty attributes). `attributes` is optional developer metadata, and restarts can be launched through Open Cloud too.
 - The docs also suggest a third route for time-sensitive releases: deploy early, hide content behind a **config**, then flip the config.
@@ -178,7 +178,7 @@ function UpdateCoordinator.checkProfileSchema(player: Player, schema: number): b
 	readOnly[player.UserId] = true
 	player:SetAttribute("UpdateBanner", "A newer version of the game is available. Moving you there...")
 	if RunService:IsStudio() then
-		return true -- teleports do not work in Studio; stay read-only
+		return true -- a Studio test has no newer live server to move to; stay read-only
 	end
 	-- A fresh public server of this place runs the current published version.
 	local ok, err = pcall(function()
@@ -337,3 +337,5 @@ A single-place game with no persistent schema change and no long activities can 
 
 ## Related
 [[Publishing an Experience]] · [[Server Hop Rejoin and Server Lists with Ping]] · [[Build Test and Release Pipeline]] · [[Server Browsers and Server Lists]] · [[Patch Notes and Player Communication]] · [[Matchmaking Queues with MemoryStore]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: new menu path for restarting servers.*

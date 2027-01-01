@@ -5,7 +5,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 # Debugging UI Layout and Input
 
 > [!tldr] TL;DR
-> - Avoid: Debugging layout in Edit mode instead of the device emulator in a play test.
+> - Avoid: Debugging layout in Edit mode instead of the Device Simulator in a play test.
 > - Avoid: Raising `ZIndex` on a child when its ancestor is the problem.
 > - Avoid: Trusting `ClipsDescendants` with rotated children.
 > - Studio debug tools: object-at-pointer, outline toggle, absolute size chain, selection logger.
@@ -99,7 +99,7 @@ local function chain(g: GuiObject)
 end
 ```
 
-In Edit mode, StarterGui content is laid out in the Studio viewport size; on a device it is different. Always check absolute values in a play test with the device emulator, not in Edit mode.
+In Edit mode, StarterGui content is laid out in the Studio viewport size; on a device it is different. Always check absolute values in a play test with the Device Simulator, not in Edit mode.
 
 ---
 
@@ -297,7 +297,7 @@ end)
 
 **Report:** "On phones, the Claim button in daily rewards does nothing. Works on PC."
 
-1. **Reproduce.** Device emulator, phone preset: tap does nothing 10 of 10. PC: works.
+1. **Reproduce.** Device Simulator, phone preset: tap does nothing 10 of 10. PC: works.
 2. **What is under the tap?** Tool 1.1 at the button's position: the first object is `RewardsGui.Root.Background`, `Active = true`, then the button.
 3. **Why only phones?** On phones, a responsive rule enlarges the background panel to fill the screen; the panel is a sibling **after** the button's container, so in Sibling mode it draws over it and, being `Active`, takes the tap. On PC the panel is smaller and does not overlap the button.
 4. **Fix.** Background `Active = false` (it is decorative) and `ZIndex` of the background lower than the content container. Explicit DisplayOrder for the rewards ScreenGui.
@@ -308,7 +308,7 @@ end)
 
 ## Common mistakes
 
-- Debugging layout in Edit mode instead of the device emulator in a play test.
+- Debugging layout in Edit mode instead of the Device Simulator in a play test.
 - Raising `ZIndex` on a child when its ancestor is the problem.
 - Trusting `ClipsDescendants` with rotated children.
 - Scale-sized children inside an auto-sized parent on the same axis.

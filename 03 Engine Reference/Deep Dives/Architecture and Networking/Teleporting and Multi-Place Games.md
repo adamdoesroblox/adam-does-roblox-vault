@@ -25,7 +25,7 @@ Related: [[Places Universes and Experience Settings]], [[Session Locking and Pro
 - Without `TeleportOptions`, players go to a public server of the place, matchmade using the first player in the list.
 - With `TeleportOptions` it returns a `TeleportAsyncResult` describing the destination.
 - Older methods (`Teleport`, `TeleportPartyAsync`, `TeleportToPlaceInstance`, `TeleportToPrivateServer`, `TeleportToSpawnByName`) are deprecated in favour of `TeleportAsync` (deprecation notices on the reference page since August 2026); the client-side `Teleport()` in particular should not be used even if access is "Fully open". Full list: [[API Renames and Deprecations 2025-2026]].
-- **TeleportService does not work in Studio playtests**; publish and test in the Roblox client.
+- **`TeleportAsync` works in Studio's Test and Team Test since November 5, 2026**, without publishing: the destination place opens as a new test server (Roblox docs, https://create.roblox.com/docs/projects/teleport and https://devforum.roblox.com/t/4977640). Only between places of the same experience. The deprecated teleport methods, `VipServerId` teleports and `GetPlayerPlaceInstanceAsync` still fail in testing. (Updated December 29, 2026.)
 
 ### TeleportOptions
 
@@ -251,7 +251,7 @@ Why it matters: the security docs warn that once inside a universe a client can 
 ## Matchmaking sketch
 
 1. Lobby servers push players into a MemoryStore queue (`MemoryStoreQueue:AddAsync`) with their rating and party.
-2. A single coordinating server (or every lobby, with careful atomic reads) pops enough players, reserves a server, writes a match ticket and teleports the group (or each lobby teleports its own members using the shared access code from the ticket).
+2. A single coordinating server (or every lobby, with careful atomic reads) pops enough players, generates a `ReservedServerId`, writes a match ticket and teleports the group (or each lobby teleports its own members using the shared `ReservedServerId` from the ticket).
 3. The match server validates arrivals against the ticket and starts when everyone arrived or after a timeout.
 4. Results are written to profiles on the match server; players teleport back to the lobby.
 
@@ -274,7 +274,7 @@ Budget MemoryStore requests (1,000 + 120 x concurrent users per minute, experien
 | Test places in the live universe | Separate private universe |
 | No `TeleportInitFailed` handling | Retry with the provided options; message the player |
 | Loading profile on arrival without a lock | Session locking; save and release before teleport |
-| Testing teleports in Studio | Publish and test live (unsupported in Studio) |
+| Trusting a Studio teleport test for everything | Test the happy path in Studio, then test live: in Studio's Test mode `game.PrivateServerId` and `game.JobId` are always empty, and in Team Test `PrivateServerId` is never empty |
 | Handing reserved server IDs or access codes to clients | Generate and keep them server-side |
 
 ## Checklist
@@ -299,7 +299,7 @@ Budget MemoryStore requests (1,000 + 120 x concurrent users per minute, experien
 5. **Loading screens differ by platform.** The custom teleport loading GUI shows on the client during the hop; on slow phones the hop can take many seconds. A static, light loading screen that matches the destination's look reduces perceived wait. Heavy animated loading GUIs can themselves stutter on low-end devices.
 6. **Multi-place games multiply release work.** Each place is published separately. If the lobby and the arena run different versions of shared modules, data formats can disagree. Release all places together, keep data migrations backward compatible for at least one version, and check versions on arrival.
 7. **Server counts per place change with traffic.** A busy lobby feeding many reserved arenas creates many short-lived servers; each new server pays startup cost (loading the place, warming caches). Keep arena places small and fast to boot, and reuse reserved servers for several rounds when the design allows.
-8. **Testing needs the live environment.** Teleports do not work fully in Studio (the existing table in this note covers it), so test in a private copy of the universe with real servers, including failure cases (destination full, closing).
+8. **Studio covers the basics, not everything.** `TeleportAsync` runs in Studio's Test and Team Test now, so use that for the normal path. Reserved-server checks that read `PrivateServerId`, VIP servers and failure cases (destination full, closing) still need a private copy of the universe with real servers.
 
 The senior trade-off: splitting a game into places allows bigger worlds and separate server rules, at the cost of data races, slower transitions and multi-place releases. Stay in one place until size, player counts or server rules force a split.
 

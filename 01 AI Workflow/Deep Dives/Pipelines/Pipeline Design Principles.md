@@ -157,7 +157,7 @@ See [[Batch Processing Tools in Studio]] for the slicing pattern in code.
 
 Some steps cannot be automated (as of October 2026):
 
-- **Importing a local file into Studio.** No script or MCP call can read your disk into the place. File > Import 3D is manual (or a plugin with a file picker).
+- **Importing a local file into Studio.** No Luau script can read your disk into the place. File > Import is manual (or a plugin with a file picker). Since November 4, 2026 an agent connected through the Studio MCP can upload a model from a folder you approved and insert it ([docs](https://create.roblox.com/docs/studio/mcp-open-cloud#import-a-3d-model)).
 - **Publishing animations, in some setups.** Open Cloud can upload animation assets, but many teams still publish from the Animation Editor; see [[Publishing Animations]].
 - **Creating Developer Products and Game Passes** is done on the Creator Dashboard (there are Open Cloud endpoints for some monetization objects; check [[Open Cloud APIs]]).
 - **The play test.** Automated checks catch wrong values; only a person catches "this feels bad".

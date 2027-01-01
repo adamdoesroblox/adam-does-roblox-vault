@@ -11,6 +11,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Every pass has a custom icon (default icons convert worse; Docs recommend custom)
 > - One server ownership cache, updated on join and on purchase
 > - Unknown ownership retried, not stored as false
+> - Free trials (since December 2, 2026): ownership can end, so re-check it and never save it
 
 A pass is a one-time Robux purchase that grants a permanent privilege: a multiplier, an area, a tool, a tag. This note covers how passes work, how to check ownership correctly (including the cases where the obvious check returns the wrong answer), how to grant in-session, and how to design a pass lineup. Facts verified against the Creator Hub "Passes" guide and the `MarketplaceService` reference **as of October 2026**.
 
@@ -50,7 +51,14 @@ So the pattern is: check on join, set the cache; on `PromptGamePassPurchaseFinis
 
 ### Is `PromptGamePassPurchaseFinished` trustworthy?
 
-It fires on the server with a `wasPurchased` flag (Docs). The Passes guide uses it as the grant point. Unlike developer products there is no receipt to verify. The event is raised by the engine, not by a client remote, so a client should not be able to fake it for another purchase (**Unverified**: the reference page does not state a security guarantee). Treat it by tier: grant **session-only** perks (a speed boost, a UI badge) straight from the event; make **persisted or high-value** benefits (saved items, currency, anything written to the profile) depend on `MarketplaceService:UserOwnsGamePassAsync` returning `true`, re-polled a few times with backoff because it can briefly lag a fresh purchase (rule of thumb). Never accept a client remote saying "I bought the pass".
+It fires on the server with a `wasPurchased` flag (Docs). The Passes guide uses it as the grant point. Unlike developer products there is no receipt to verify. The event is raised by the engine, not by a client remote, so a client should not be able to fake it for another purchase (**Unverified**: the reference page does not state a security guarantee). Treat it by tier: grant **session-only** perks (a speed boost, a UI badge) straight from the event; make **persisted or high-value** benefits (saved items, currency, anything written to the profile) depend on `Owned` being `true` from `MarketplaceService:GetPassOwnershipAsync(player, passId)`, re-polled a few times with backoff because ownership can briefly lag a fresh purchase (rule of thumb). `UserOwnsGamePassAsync` is no longer enough for this, because it also returns `true` during a free trial (Docs, December 2026). Never accept a client remote saying "I bought the pass".
+
+### Free trials (Docs, December 2026)
+
+Players have been able to start pass free trials since December 2, 2026, on passes where you turn them on. A trial lasts one game session. Three things follow for the code below:
+- Starting a trial fires `PromptGamePassPurchaseFinished` with `true`, and `UserOwnsGamePassAsync` returns `true` while it runs.
+- No event fires when a trial ends, so a cache that only ever turns on goes stale. Re-check on spawn and at important uses with the `Refresh` function in the next section.
+- Never write pass benefits to the profile during a trial. Setup, testing and a full script: [[Pass Free Trials]].
 
 ---
 
@@ -117,8 +125,8 @@ local function loadPasses(player: Player)
 							end
 						end
 					end)
-				elseif player.Parent and owned[player] then
-					setOwned(player, key, result)
+				elseif player.Parent and owned[player] and owned[player][key] == nil then
+					setOwned(player, key, result) -- not nil: they bought it while we waited
 				end
 			end)
 		end
@@ -128,6 +136,22 @@ end
 function PassService.Owns(player: Player, key: string): boolean
 	local t = owned[player]
 	return t ~= nil and t[key] == true
+end
+
+-- Added December 29, 2026: call on spawn and before important uses, so an
+-- ended trial or a refund turns the benefit off again. Yields.
+function PassService.Refresh(player: Player, key: string)
+	local passId = PassService.Passes[key]
+	if not passId or passId == 0 or not owned[player] then
+		return
+	end
+	local before = PassService.Owns(player, key)
+	local result = ownsWithRetry(player.UserId, passId)
+	-- nil means unknown: keep the last answer. Also skip a "no" that is older
+	-- than a purchase made while we waited.
+	if result or (result == false and PassService.Owns(player, key) == before) then
+		setOwned(player, key, result)
+	end
 end
 
 function PassService.Prompt(player: Player, key: string)
@@ -168,6 +192,7 @@ Notes on the code:
 - An unknown result (all retries failed) is not stored as `false`. Storing a false permanently is the classic "I bought VIP and it doesn't work" ticket.
 - The client prompts through a remote that calls `PassService.Prompt`, or calls `PromptGamePassPurchase` itself with `Players.LocalPlayer` (allowed from the client). Either way the grant is server-side.
 - Gameplay code reads `PassService.Owns(player, "DoubleRoll")` at the moment of use. Multipliers then apply the instant ownership flips, with no rejoin.
+- For passes with free trials, call `task.spawn(PassService.Refresh, player, key)` for each pass from the player's `CharacterAdded`.
 
 ### Applying effects that live on the character
 
@@ -257,7 +282,8 @@ Turn pass effects off where they would break the tutorial. The reference project
 ## 7. Common mistakes
 
 - Granting on a client remote.
-- Calling `UserOwnsGamePassAsync` every frame or every hit. Cache it.
+- Calling `UserOwnsGamePassAsync` every frame or every hit. Cache it, and refresh the cache on spawn.
+- Saving pass ownership or pass benefits in the profile. A trial player then keeps them for free.
 - Using `MarketplaceService.PromptGamePassPurchaseFinished` on the client to change server state.
 - Not reapplying character-based benefits on respawn.
 - Using one pass id in two experiences (ids are per experience).
@@ -268,6 +294,7 @@ Turn pass effects off where they would break the tutorial. The reference project
 - [ ] Every pass has a custom icon (default icons convert worse; Docs recommend custom)
 - [ ] One server ownership cache, updated on join and on purchase
 - [ ] Unknown ownership retried, not stored as false
+- [ ] Ownership refreshed on spawn; nothing from the pass is saved (free trials)
 - [ ] Character benefits reapplied on spawn
 - [ ] Prices read dynamically on the client
 - [ ] Luck/odds passes disclose numerical effects
@@ -280,3 +307,5 @@ Turn pass effects off where they would break the tutorial. The reference project
 
 ## Related
 [[Shop with Game Passes and Developer Products End to End]] · [[Robux Price Points and Offer Design]] · [[Purchase Data and Receipts]] · [[Subscriptions and Premium Payouts]] · [[Refunds Chargebacks and Purchase Support]] · [[Roblox Policies Ratings and Compliance]] · [[Paid Random Items and Odds Disclosure in Practice]] · [[Economy Inflation Sinks and Faucets Math]] · [[Ads and Rewarded Video]] · [[Community Building]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: added free trials, the `Refresh` function and the `Owned` check for saved benefits. A slow ownership answer can no longer undo a purchase.*

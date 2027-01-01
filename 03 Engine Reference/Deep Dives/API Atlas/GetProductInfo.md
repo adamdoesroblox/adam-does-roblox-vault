@@ -44,6 +44,3 @@ API snapshot: member of `MarketplaceService`; flagged deprecated.
 ### 62 Engine Reference Cards
 [[MarketplaceService - Engine Reference Card]]
 
-### Root notes
-Open Questions - Whole Vault
-

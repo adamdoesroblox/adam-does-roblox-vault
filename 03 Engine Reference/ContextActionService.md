@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, input]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # ContextActionService
@@ -71,7 +73,7 @@ end)
 - **Action names must be unique.** Binding the same name again replaces the old binding.
 - **No `gameProcessedEvent` argument.** Unlike UserInputService, bound actions don't fire while the player is typing in a focused TextBox or the chat bar, so you don't need that check.
 - **Client only.** The real effect (damage, reload ammo count) must still be decided on the server.
-- **Newer option:** the Input Action System (`InputContext`, `InputAction`, `InputBinding`) is another way to set up cross-device controls. Check the Creator Docs for details. Don't mix both systems for the same action.
+- **Starting something new? Use Input Actions first.** The Input Action System (`InputContext`, `InputAction`, `InputBinding`) is fully released since June 11, 2026, and games with Server Authority must use it. `BindAction` still works, so old code can stay. Don't mix both systems for the same action. Start here: [[Input Actions and Server Authority in Plain Words]].
 - **Deprecated:** `BindActionToInputTypes` (use `BindAction`).
 
 ## Related

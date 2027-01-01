@@ -123,7 +123,7 @@ If your game uses flat colours (as the reference project did), skip the texture:
 
 - Simple collision: in Roblox, set `CollisionFidelity` to Box or Hull for props, or add invisible collider parts ([[Collision and Physics Geometry]]).
 - LODs for large pieces ([[Level of Detail and Model Streaming]]).
-- Export GLB or FBX with transforms applied; import through the 3D Importer ([[3D Importer Settings Reference]]); validate ([[Exporting and Validating Models for Roblox]]).
+- Export GLB or FBX with transforms applied; import with File > Import ([[3D Importer Settings Reference]]); validate ([[Exporting and Validating Models for Roblox]]).
 
 ### Step 6: Record provenance
 

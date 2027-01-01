@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, http]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # HttpService and JSON
@@ -24,7 +26,7 @@ Reference card for calling outside web APIs and for turning tables into JSON tex
 | `HttpService:PostAsync(url, data, contentType?, compress?, headers?)` | Simple POST. Returns the body string. |
 | `HttpService:UrlEncode(text)` | Makes text safe to put in a URL. |
 | `HttpService:GetSecret(name)` | Gets a secret (like an API key) stored in your experience's settings. Returns a `Secret` object (not a readable string) that you pass in request headers. Server only. |
-| `HttpService.HttpEnabled` | Must be on for web requests. Set in Game Settings > Security > Allow HTTP Requests. |
+| `HttpService.HttpEnabled` | Must be on for web requests. Set in File > Experience Settings > Security > Allow HTTP Requests. |
 
 ## Example: POST JSON to your own API
 `Script` in `ServerScriptService`.
@@ -77,13 +79,13 @@ print(back.volume) --> 0.5
 ```
 
 ## Gotchas
-- **Turn on HTTP Requests** in Game Settings > Security, or every request errors.
+- **Turn on HTTP Requests** in File > Experience Settings > Security, or every request errors.
 - **Requests are server only.** A LocalScript cannot call outside URLs. The client asks the server through a remote, and the server decides.
 - **Always `pcall`.** Requests fail (timeouts, the other site is down, rate limits). `JSONDecode` errors on bad input too.
 - **Check `response.Success`** with `RequestAsync`. A 404 or 500 reply doesn't throw an error; it just returns `Success = false`.
 - **Never put API keys in scripts or replicated objects.** Store them as secrets in the experience settings and read them with `GetSecret` on the server.
 - **Roblox web domains:** most `roblox.com` endpoints can't be called directly from game servers. Check the Creator Docs for which Roblox APIs are allowed.
-- **JSON can't hold Roblox types.** `Vector3`, `CFrame`, `Color3`, Instances, and functions don't encode. Convert to plain numbers first (`{ x = v.X, y = v.Y, z = v.Z }`).
+- **JSON can't hold Roblox types.** `Vector3`, `CFrame`, `Color3`, Instances, and functions don't encode. Convert to plain numbers first (`{ x = v.X, y = v.Y, z = v.Z }`). New since December 16, 2026: `SerializationService:SerializeValue(value)` turns a value or table **with** Roblox types into a `buffer`, and `DeserializeValue(buffer)` turns it back. Use it for data that stays inside Roblox (DataStores, remotes). Use JSON when an outside website has to read it. It can't hold Instances or functions, and one value can hold up to 4 MiB. Use text keys in the table: number keys lose their decimals and `true`/`false` keys cause an error. Source: https://devforum.roblox.com/t/5035493
 - **Mixed tables break.** Use arrays (`{1, 2, 3}`) or dictionaries with string keys. Arrays with holes (`nil` in the middle) can lose data.
 - **Number keys become strings** when encoded as an object. `{[5] = "a", [10] = "b"}` comes back with keys `"5"` and `"10"`.
 - **DataStores already handle tables.** You don't need to `JSONEncode` before `SetAsync`.

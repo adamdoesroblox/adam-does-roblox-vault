@@ -4,7 +4,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 ---
 # Skill - Roblox Monetization Compliance
 
-**Skill file:** [skills/roblox-monetization-compliance/SKILL.md](../skills/roblox-monetization-compliance/SKILL.md) (folder name `roblox-monetization-compliance`)
+**Skill file:** not included in this vault. Make your own from this note with the steps in [[Skills Start Here]] (folder name `roblox-monetization-compliance`), or use a ready skill from [[Claude Skills Start Here]].
 
 ## What it does
 
@@ -37,4 +37,6 @@ It cannot see the Creator Dashboard. It asks you for the product list or for you
 - [[Skills Start Here]]
 - [[Skill - Roblox DataStore Safety]]
 - [[Skill - Roblox UI Builder]] for shop screens
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: replaced the link to a skill file that is not included.*
 

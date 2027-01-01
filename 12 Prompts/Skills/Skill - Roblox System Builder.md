@@ -4,7 +4,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 ---
 # Skill - Roblox System Builder
 
-**Skill file:** [skills/roblox-system-builder/SKILL.md](../skills/roblox-system-builder/SKILL.md) (folder name `roblox-system-builder`)
+**Skill file:** not included in this vault. Make your own from this note with the steps in [[Skills Start Here]] (folder name `roblox-system-builder`). Ready skills for other jobs are in [[Claude Skills Start Here]].
 
 ## What it does
 
@@ -39,4 +39,6 @@ Worked-build code in the vault is labelled "reviewed, not run". The skill keeps 
 
 - [[Skills Start Here]]
 - [[Case Study - Building a Game with AI Agents]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: replaced the link to a skill file that is not included.*
 

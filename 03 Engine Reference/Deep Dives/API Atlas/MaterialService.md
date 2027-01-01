@@ -46,5 +46,5 @@ API snapshot: service, inherits `Instance`.
 [[Texel Density]]
 
 ### Root notes
-[[Vault Map]] · Open Questions - Whole Vault
+[[Vault Map]]
 

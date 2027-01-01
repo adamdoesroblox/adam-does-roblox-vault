@@ -92,7 +92,7 @@ Formula notation: `players` means players in this server, `CCU` means concurrent
 | Teleport data | Visible to the client, not encrypted | Size is not documented. Use DataStores or MemoryStores for anything that matters | https://create.roblox.com/docs/projects/teleport |
 | `AwardBadgeAsync` | 50 + 35 x users per minute | | https://create.roblox.com/docs/reference/engine/classes/BadgeService |
 | `UserHasBadgeAsync` | 50 + 35 x players per minute | | same |
-| `CheckUserBadgesAsync` / `GetUserBadgesAsync` | 10 + 5 x players per minute per server | | same |
+| `GetUserBadgesAsync` (and `CheckUserBadgesAsync`, deprecated December 10, 2026) | 10 + 5 x players per minute per server | | same |
 | Badge creation | 5 free per game per 24 h (GMT), then 100 Robux each | | https://create.roblox.com/docs/production/publishing/badges |
 | `RankProductsAsync` / `RecommendTopProductsAsync` | 10 / 5 requests per minute (client-side throttle) | Wait 60 s after hitting it | https://create.roblox.com/docs/reference/engine/classes/MarketplaceService |
 | Ban `DisplayReason` / `PrivateReason` | 400 / 1,000 characters | `DisplayReason` is filtered; `PrivateReason` is not, and the client never sees it. `Duration = -1` means permanent | https://create.roblox.com/docs/reference/engine/classes/Players |

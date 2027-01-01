@@ -71,6 +71,7 @@ Some dates are given. Plan them a quarter ahead because they need art and featur
 
 - **Major holidays** for your main regions: Halloween, the December holidays, Lunar New Year, Easter, summer break. School holidays drive Roblox traffic strongly; check the countries that make up most of your players in your analytics, because "summer" starts at different times in different hemispheres and school systems.
 - **Platform-wide moments.** Roblox runs its own campaigns some years; they are announced with varying lead time, so leave room rather than planning around one.
+- **Dates already looked up** for the start of 2027: [[Event Dates - January and February 2027]].
 - **Your own anniversaries.** Launch anniversary and "1 billion visits" style milestones are cheap, honest reasons for an event.
 
 ### Your own rhythm
@@ -342,3 +343,5 @@ Feed point 3 back into the throughput numbers in section 2. After two or three c
 
 ## Related
 [[Experience Notifications and Return Prompts]] · [[Economy Resets and Seasonal Wipes]] · [[Ship a Game in 30 Days - Week-by-Week Plan for a Solo Dev]] · [[From CTR to CCU - Impressions, Play-Through and the Discovery Loop]] · [[Launch Strategy - The First Two Weeks]] · [[Retention Cohorts]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: added a link to event dates.*

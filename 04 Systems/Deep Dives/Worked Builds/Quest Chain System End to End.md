@@ -85,7 +85,7 @@ StarterPlayer
     QuestClient (LocalScript)
 ```
 
-Enable **Game Settings > Security > Enable Studio Access to API Services** for save tests.
+Enable **Experience Settings > Security > Enable Studio Access to API Services** for save tests.
 
 ---
 

@@ -146,7 +146,7 @@ Start from Roblox's official cage templates and mannequins (Creator Hub avatar r
 2. **Model** to 4,000 triangles or fewer, watertight, no internal faces. A hat that "only" has an open bottom fails the watertight rule; close it ([[Modeling Fundamentals for Games]], [[Low-Poly and Stylized Modeling]]).
 3. **Unwrap** with one UV set in 0 to 1 ([[UV Unwrapping]]).
 4. **Texture** with a SurfaceAppearance set or a single colour texture, at most 2048 ([[Texturing and PBR Baking]], [[Substance Painter and Texturing Tools]]). Emissive costs more to upload and publish, and EmissiveStrength must be within 0 to 40.
-5. **Export** (FBX with Roblox's recommended settings, or glTF), import in Studio with the 3D Importer ([[Exporting and Validating Models for Roblox]]).
+5. **Export** (FBX with Roblox's recommended settings, or glTF), import in Studio with File > Import ([[Exporting and Validating Models for Roblox]]).
 6. **Accessory Fitting Tool** (Avatar tab): converts the mesh into an `Accessory` with a `Handle`, the right attachment and the `AvatarPartScaleType` value, and lets you preview it on bodies of different types and sizes.
 7. **Test** on several bodies: classic blocky, Rthro, slender, a large and a small scale, with animations (walk, jump, emotes). Watch for intersecting the head, floating above it (policy: hats and hair must sit on the visible head surface; floating attachments violate Marketplace policy), and covering the face.
 8. **Upload**: right-click the Accessory > Save to Roblox > Submit As "Avatar Asset", pick the asset type. Validation runs when you pick the type.

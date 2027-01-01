@@ -91,7 +91,7 @@ For playtests with a handful of testers, skip the DataStore entirely: print a co
 
 ## 4. Drawing it back in Studio
 
-With "Enable Studio Access to API Services" on in a test copy of the place (Roblox docs: Game Settings, Security), a command bar or plugin script can read the merged key and draw it:
+With "Enable Studio Access to API Services" on in a test copy of the place (Roblox docs: Experience Settings, Security), a command bar or plugin script can read the merged key and draw it:
 
 - **Parts per cell**: a flat, non-colliding, anchored part at each cell's centre (raycast down to place it on the floor), colour from a ramp (blue to yellow to red by count, normalised by the 95th percentile so one outlier does not wash everything out), `Transparency` around 0.4. Put them all in a `HeatmapOverlay` folder you delete after review. Simple and accurate in 3D, including multi-floor maps when you also record Y bands.
 - **Top-down image**: build a pixel buffer and show it through an `EditableImage` on a big `SurfaceGui` or the minimap ([[EditableImage for Pixel Buffers and Procedural 2D]], [[Minimap and World Map UI - Projection, Rotation and Fog of War]]). Faster for big maps, flat only.

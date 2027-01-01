@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, memorystore]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # MemoryStoreService
@@ -82,6 +84,7 @@ end)
 ```
 
 ## Gotchas
+- **Publish the place first.** In a place file that was never published, `GetQueue` stops your script with a red error.
 - **Wrap every call in `pcall`.** Calls can fail or be throttled, just like DataStores.
 - **Queue reads don't delete.** `ReadAsync` hides items for the invisibility timeout. If you don't call `RemoveAsync(readId)` in time, the items come back and another server may read them too.
 - **Pick an expiration on purpose.** Short for queues and presence (seconds to minutes). The maximum is 45 days.
@@ -89,6 +92,10 @@ end)
 - **Clean up when players leave.** Remove their queue entry or lobby key in `PlayerRemoving`, or set short expirations so stale entries vanish.
 - **UpdateAsync transform** may run more than once and must not yield. Return `nil` to cancel.
 - **Hot keys:** thousands of servers writing one key (like a single "global counter") will throttle. Split data across keys or use a hash map.
+
+## Two helpers from Roblox (new in December 2026)
+- **Ready-made matchmaking.** Roblox published a module that does the hard parts of the queue above: tickets from many servers, your own rule for who fits together, and what to do with each match. It is free (MIT license) and a beta: v0.1.0, December 9, 2026, checked December 29, 2026. Read its quickstart, then compare it with your own queue before you switch: https://github.com/Roblox/queue-based-matchmaking
+- **Read hash maps from outside the game.** Since December 9, 2026 your own tools can read and change hash maps through Open Cloud with an API key. Those calls use the same limits as your live servers. Source: https://devforum.roblox.com/t/5025268
 
 ## Limits
 - Max value size: 32 KB per item. Max expiration: 45 days.

@@ -10,17 +10,17 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Avoid: "Quick" undo to fix an agent mistake.
 > - Instructions file loaded (rules, place map, owned areas).
 > - Correct Studio and place id selected.
-> - Studio in Edit; nobody's test interrupted.
+> - Nobody's test interrupted; permissions set to what the task needs.
 
 An AI agent with the [[Roblox Studio MCP Server]] has the same power over your place as you do at the command bar, at a much higher speed, with less context about what else is going on. Most agent disasters are not exotic: a long call freezes Studio, an undo rolls back somebody else's afternoon, a "cleanup" deletes something referenced by a string, a stale module makes a broken fix look correct. Every rule below exists because the reference project (a production game built mostly by agents, often several at once in one Studio) hit the failure first.
 
-The rules are written so you can paste them into your agent's project instructions file (for example `CLAUDE.md` for Claude Code). Each has the rule, why, and how to enforce it. **Measured** marks incidents and numbers from the reference project; **Roblox docs** marks official facts; **Rule of thumb** marks experience.
+The rules are written so you can paste them into your agent's project instructions file (for example `CLAUDE.md` for Claude Code). Each has the rule, why, and how to enforce it. **Measured** marks incidents and numbers from the reference project; **Roblox docs** marks official facts; **Rule of thumb** marks experience. The playtest, saving and permission rules were checked again on December 29, 2026.
 
 ---
 
 ## The short version
 
-1. Edit mode only. Agents never start or stop Play.
+1. In a Studio you share, edit the place only. Agents never start or stop Play there.
 2. One Studio call at a time, each under about 1.5 seconds.
 3. Never use Studio undo.
 4. Snapshot before risky edits; ask before bulk rewrites.
@@ -34,14 +34,18 @@ The rules are written so you can paste them into your agent's project instructio
 12. Never print secrets.
 13. On a permission denial, stop and report.
 14. Say exactly how you verified: "not play-tested" when it was not.
+15. When the owner has finalised something, leave it alone.
+16. Save with a note. Never publish. Ask for one permission at a time, and only for this task.
 
 ---
 
-## 1. Edit mode only
+## 1. Edit the place, leave Play alone
 
-**Rule.** The agent never calls `start_stop_play`. The human play-tests. If Studio is already in Play, Edit calls fail ("Edit datamodel is not available in Play mode"): the agent works offline (writing code to disk, Blender, analysis) and re-checks every few minutes.
+**Rule.** In a Studio that a human or another agent also uses, the agent never calls `start_stop_play`. The human play-tests. Working alone with one agent? Then let it play-test, that's the point of [[The Test Loop]].
 
-**Why.** Starting or stopping Play affects everyone using that Studio: it ends the human's test mid-session and blocks every other agent's Edit calls. Measured: one session's long Play-mode GUI verification cycled Play repeatedly and made Edit unavailable to all other sessions meanwhile. A new weapon build that should have taken about 40 minutes took about 50, 12 of them waiting out someone else's play-test.
+If a play test is already running, the agent may edit the **Edit** datamodel. Since December 16, 2026 those edits work and stay ([Roblox post](https://devforum.roblox.com/t/5035671)). It never edits the running Server or Client to "fix" something, because that is lost when the test stops. It can't save until the test is over.
+
+**Why.** Starting or stopping Play affects everyone using that Studio: it ends the human's test mid-session, and nobody can save while a test runs. Before December 16, 2026 it also blocked every Edit call. Measured back then: one session's long Play-mode GUI verification cycled Play repeatedly and made Edit unavailable to all other sessions meanwhile. A new weapon build that should have taken about 40 minutes took about 50, 12 of them waiting out someone else's play-test.
 
 **Enforce.** Deny the tool in host permissions (`mcp__Roblox_Studio__start_stop_play` in the deny list; see [[Setting Up MCP Clients]]). When a solo agent in its own scratch place genuinely needs Play, allow it there only.
 
@@ -79,7 +83,7 @@ Snapshots by kind:
 | A model or folder | Save to disk as `.rbxm`, or one safety copy in a WIP folder |
 | A script | Copy the source to a file on disk before editing |
 | Property passes | `Pre<Name>` attributes with old values, plus a revert function |
-| Whole place | Save or publish so Version History has a restore point ([[Version History and Backups]]) |
+| Whole place | Save with a note so Version History has a restore point ([[Version History and Backups]]) |
 
 **Why.** A property pass across 3,000 parts is impossible to revert by hand without stored originals. Version History restores the whole place, including everyone else's work since then, so it is a last resort.
 
@@ -184,10 +188,26 @@ Details: [[MCP Workflows for Scripting and Debugging]].
 
 ---
 
+## 16. Saving, publishing and permissions
+
+**Rule.**
+- `save_place` before a risky change, with a note that says what comes next ("before shop rework"). It makes a version, and players don't see it. Roblox says agents need `universe:write` and `universe:publish` turned on to save ([post](https://devforum.roblox.com/t/5035671)). Keeping those off? Then the human saves with a note first.
+- The agent never publishes. The human presses publish after playing it. If a human does ask for a publish, the agent reads back the game name and place ID first and waits for a yes.
+- The agent works only in the place it was given. A connected client can open any place the human can open (Roblox docs).
+- The human turns a permission on for one task and off again afterwards. Leave **Money & monetization**, **Player consequences** (bans), **Security & credentials**, `universe:write` and `universe-places:write` off by default. Roblox gives the same advice.
+- An agent may ask for a permission. It asks for one, says which task needs it, and accepts a no.
+
+**Why.** A bad edit can be undone from Version History. A published bug, a ban, a changed price or an uploaded file reaches real people first.
+
+**Enforce.** Studio's **MCP Permissions** page, level Safe or Custom: [[Studio Permissions for Claude]].
+
+---
+
 ## Putting the rules where they work
 
 | Mechanism | What it enforces |
 |---|---|
+| Studio's MCP Permissions | Saving, publishing, uploads, player data, products, bans |
 | Host deny list | Play, asset insertion, generation tools |
 | Host allow list | Read-only tools without prompts |
 | Tool design | Budgets, dry runs, fingerprints, single safety copies, `Pre*` attributes |
@@ -207,8 +227,9 @@ Details: [[MCP Workflows for Scripting and Debugging]].
 
 - [ ] Instructions file loaded (rules, place map, owned areas).
 - [ ] Correct Studio and place id selected.
-- [ ] Studio in Edit; nobody's test interrupted.
-- [ ] Version History restore point exists.
+- [ ] Play state read; nobody's test interrupted.
+- [ ] MCP Permissions show only what this task needs.
+- [ ] Version History restore point exists, with a note.
 - [ ] Area claimed; other agents' areas known.
 - [ ] Snapshot plan for anything irreversible.
 

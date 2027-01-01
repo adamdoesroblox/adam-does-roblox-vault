@@ -41,6 +41,3 @@ API snapshot: member of `Humanoid`.
 ### 62 Engine Reference Cards
 [[Humanoid - Engine Reference Card]]
 
-### Root notes
-Open Questions - Whole Vault
-

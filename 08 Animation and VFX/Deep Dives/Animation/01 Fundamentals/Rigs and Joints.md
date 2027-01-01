@@ -24,7 +24,7 @@ This note covers the three joint types, the R6 and R15 joint tables, how the Ani
 Other joints (`Weld`, `WeldConstraint`, `RigidConstraint`, `BallSocketConstraint`, `HingeConstraint`) are **not** animated by the Animator. A part attached by a Weld follows its parent rigidly; a part on a hinge constraint is moved by physics.
 
 ### The practical consequence: accept both Motor6D and AnimationConstraint
-Since the Avatar Joint Upgrade rollout, R15 player characters spawn with `AnimationConstraint` joints instead of `Motor6D`s when `StarterPlayer.AvatarJointUpgrade` is enabled, and that is the default for new experiences. One production game found its live character rigs used AnimationConstraints while years of code (and every tutorial) assumed Motor6Ds. `IsA("Motor6D")` returns false for an AnimationConstraint, so every procedural system (head look, IK, recoil, ragdoll) silently did nothing on new avatars until fixed.
+Since the Avatar Joint Upgrade rollout, R15 player characters spawn with `AnimationConstraint` joints instead of `Motor6D`s when `StarterPlayer.AvatarJointUpgrade` is enabled. That is the default now, and from February 18, 2027 it is on for every R15 experience with no opt-out (https://devforum.roblox.com/t/5011479, updated December 29, 2026; action list: [[Avatar Joint Upgrade - Fix Your Game Before February 18]]). One production game found its live character rigs used AnimationConstraints while years of code (and every tutorial) assumed Motor6Ds. `IsA("Motor6D")` returns false for an AnimationConstraint, so every procedural system (head look, IK, recoil, ragdoll) silently did nothing on new avatars until fixed.
 
 ```lua
 --!strict

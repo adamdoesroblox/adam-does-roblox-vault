@@ -80,7 +80,7 @@ In Blender, for a rigid part rig, each limb object's origin is its pivot: snap t
 Two ways to end up with Motor6Ds:
 
 1. **Build joints in Studio from a manifest.** Export the limbs as separate MeshParts (one GLB with a Model), then create the Motor6Ds with a script that knows each joint's pivot. You control `C0` and `C1` exactly. This is the reliable path and the one [[Custom Rigs - Weapons and Props]] recommends.
-2. **Let the importer create them.** Community reports on the 3D Importer say that when a mesh object has the same name as a bone in its armature, the importer turns that bone into a Motor6D joining a part, and that rest rotations on such joints are reset to zero (community-reported; not in the official importer page; see [[3D Importer Settings Reference]]). For voxel rigs with axis-aligned rest poses this is usually harmless, but test one character before relying on it.
+2. **Let the importer create them.** Community reports on the Importer say that when a mesh object has the same name as a bone in its armature, the importer turns that bone into a Motor6D joining a part, and that rest rotations on such joints are reset to zero (community-reported; not in the official importer page; see [[3D Importer Settings Reference]]). For voxel rigs with axis-aligned rest poses this is usually harmless, but test one character before relying on it.
 
 The manifest approach in Luau:
 

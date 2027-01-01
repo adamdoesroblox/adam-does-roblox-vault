@@ -4,7 +4,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 ---
 # Skill - Roblox DataStore Safety
 
-**Skill file:** [skills/roblox-datastore-safety/SKILL.md](../skills/roblox-datastore-safety/SKILL.md) (folder name `roblox-datastore-safety`)
+**Skill file:** not included in this vault. Make your own from this note with the steps in [[Skills Start Here]] (folder name `roblox-datastore-safety`), or use a ready skill from [[Claude Skills Start Here]].
 
 ## What it does
 
@@ -27,7 +27,7 @@ Any code that touches DataStoreService; reports of lost progress, rollbacks or d
 
 ## Disputed facts it flags
 
-The experience write budget appears as 300 or 250 plus a per-player amount on two docs pages, and an old "one write per key every 6 seconds" rule conflicts with the documented per-key throughput. Both are in Open Questions - Whole Vault.
+The experience write budget is 300 plus 20 per player each minute on the official limits page (checked December 29, 2026). Older pages may still say 250. An old "one write per key every 6 seconds" rule conflicts with the documented per-key throughput. Check the [official limits page](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits) for the current numbers.
 
 ## Notes behind it
 
@@ -38,4 +38,6 @@ The experience write budget appears as 300 or 250 plus a per-player amount on tw
 - [[Skills Start Here]]
 - [[Skill - Roblox Monetization Compliance]]
 - [[Skill - Roblox System Builder]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: replaced pointers to a skill file and a note that are not included.*
 

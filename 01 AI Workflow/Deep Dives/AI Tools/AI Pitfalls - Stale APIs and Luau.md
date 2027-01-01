@@ -27,7 +27,7 @@ The most visible AI mistake is old API surface: code that was idiomatic in 2019,
 - **Wrong:** `GetProductInfo`, `PlayerOwnsAsset`, `AwardBadge`, `LoadCharacter`, `IsInGroup`, `GetRankInGroup`, `ApplyDescription`, `ReserveServer`, `CreateHumanoidModelFromDescription`.
 - **Why:** the rename post-dates most training data. **Roblox docs:** old names are deprecated but keep working (https://devforum.roblox.com/t/psa-several-common-yielding-methods-have-been-renamed/4257585).
 - **Right:** the same name plus `Async`, same arguments. Wrap in `pcall`; these are network calls. Exceptions: group rank and role come from `GroupService:GetRolesInGroupAsync`, and reserved servers no longer use `ReserveServerAsync` at all (October 2026: `TeleportOptions.ReservedServerId` with a GUID). Later renames: [[API Renames and Deprecations 2025-2026]].
-- **Detect:** `rg -n ":(GetProductInfo|PlayerOwnsAsset|PlayerOwnsBundle|AwardBadge|LoadCharacter|IsInGroup|GetRankInGroup|GetRoleInGroup|IsFriendsWith|ApplyDescription|PlayEmote|ReserveServer|CreateHumanoidModelFrom\w+|GetHumanoidDescriptionFrom\w+)\("`. Full map: `_data/roblox_facts_2026.json`.
+- **Detect:** `rg -n ":(GetProductInfo|PlayerOwnsAsset|PlayerOwnsBundle|AwardBadge|LoadCharacter|IsInGroup|GetRankInGroup|GetRoleInGroup|IsFriendsWith|ApplyDescription|PlayEmote|ReserveServer|CreateHumanoidModelFrom\w+|GetHumanoidDescriptionFrom\w+)\("`. Full map: [`roblox_facts_2026.json`](https://github.com/lihfolk-cy/v2-vault/blob/main/LihFolk%20Vault%20V2/_data/roblox_facts_2026.json) (in LihFolk's repo, not in this vault).
 
 ## 3. `Humanoid:LoadAnimation`
 
@@ -63,6 +63,7 @@ params.FilterDescendantsInstances = { character }
 local hit = workspace:Raycast(origin, direction * maxDistance, params) -- direction is NOT unit-length
 ```
 
+- **Newer, also right:** since April 2026, `params.ExcludeInstances = { character }` does the same without a `FilterType` ([Roblox](https://devforum.roblox.com/t/4563575)). The code above still works.
 - Models also pass a unit vector as `direction` and get 1-stud rays. **Measured:** prop placement with a default exclude list landed props on trees, colliders and earlier props; a terrain-only include list fixed it (see [[Raycasts Shapecasts and Spatial Queries]] and [[MCP Workflows for Building Worlds]]).
 - **Detect:** `rg -n "FindPartOnRay|Ray\.new|Blacklist|Whitelist"`.
 

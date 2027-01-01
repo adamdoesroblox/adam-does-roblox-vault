@@ -10,13 +10,19 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Avoid: One huge `execute_luau` that builds a whole level in a single call.
 > - Studio updated; Assistant > ... > Manage MCP Servers > Enable Studio as MCP server (local, stdio); green indicator shows the...
 > - `list_roblox_studios` called; correct place id chosen.
-> - `get_studio_state` says Edit.
+> - `get_studio_state` read before you edit or save. Nobody else is mid-test.
 
 Roblox Studio ships with a built-in MCP server. Turn it on, point an MCP client at it, and an AI agent can explore your data model, read and edit scripts, run Luau in Edit, Server or Client contexts, start and stop play tests, read the Output, take screenshots, simulate player input, search and insert Creator Store assets, upload images and call Roblox's generative tools. This note covers how to enable it, what each tool does, how it behaves in practice, and the gotchas the reference project hit while building a whole game through it.
 
 For the protocol itself see [[What Is MCP]]. For client configuration see [[Setting Up MCP Clients]]. For working rules see [[Safety Rules for AI Agents in Studio]].
 
-Facts are **as of October 2026**. The tool list changes between Studio releases. Source labels: **Roblox docs** (create.roblox.com/docs/studio/mcp), **Measured** (the reference project), **Rule of thumb**.
+Setup, the tool list and the playtest rules were checked again on **December 29, 2026**. Measured numbers are from October 2026 or earlier. The tool list changes between Studio releases. Source labels: **Roblox docs** (create.roblox.com/docs/studio/mcp), **Measured** (the reference project), **Rule of thumb**.
+
+> [!info] What changed in November and December 2026
+> - **Nov 4:** agents can call Open Cloud with the permissions you turn on ([post](https://devforum.roblox.com/t/4975849)).
+> - **Nov 20:** `screen_capture` records video, `save_place` saves with a note ([post](https://devforum.roblox.com/t/4998177)).
+> - **Dec 16:** agents edit the place while a playtest runs, open and close places, playtest across teleports, and ask you for permissions ([post](https://devforum.roblox.com/t/5035671)).
+> - **Dec 18:** headless Studio in early access, by application, not for a live game ([post](https://devforum.roblox.com/t/5038555), [[Headless Studio with Claude]]).
 
 ---
 
@@ -29,7 +35,7 @@ Two generations exist, and old tutorials describe the first:
 | Where | GitHub repo `Roblox/studio-rust-mcp-server` | Inside Roblox Studio |
 | Status | **Archived on 3 April 2026**, read-only; Roblox says it moved its engineering investment to the built-in server | Maintained, updated with Studio |
 | Architecture | A Rust binary: an `rmcp` stdio server for the client, plus an `axum` web server that a Studio plugin **long-polls** over HTTP | Built into Studio; the client runs a small launcher over stdio |
-| Tools | 6: `run_code`, `insert_model`, `get_console_output`, `start_stop_play`, `run_script_in_play_mode`, `get_studio_mode` | About 25 (table below) |
+| Tools | 6: `run_code`, `insert_model`, `get_console_output`, `start_stop_play`, `run_script_in_play_mode`, `get_studio_mode` | More than 35, and growing (tables below) |
 | Install | Download the release binary, run it; it configures Claude Desktop or Cursor and installs the plugin | Toggle in Assistant settings |
 
 The old design is still worth understanding because it is exactly the pattern you use to write your own bridge: an MCP server on one side, a Studio plugin polling localhost on the other. See [[Studio Plugins and Local HTTP Bridges]] and [[Writing Your Own MCP Server]].
@@ -40,10 +46,12 @@ Community servers also exist (several "roblox studio mcp" projects with their ow
 
 ## 2. Enabling it
 
-From the Roblox docs:
+**Shortest route for Claude:** Roblox's own plugin, https://github.com/Roblox/roblox-studio-agent-plugin. Install it from the plugin list in Claude Code or Claude desktop, then ask "get me set up with Roblox Studio". Steps in [[Connect Claude to Roblox Studio]].
+
+By hand, from the Roblox docs:
 
 1. Install the latest Studio and your MCP client.
-2. In Studio, open **Assistant**, click the **...** menu, choose **Manage MCP Servers**.
+2. In Studio, open **Assistant**, click the **...** menu, choose **Manage MCP Servers** (in some versions: **Settings > MCP Servers**).
 3. Turn on **Enable Studio as MCP server**. A green indicator shows how many clients are connected.
 4. Connect a client by **Quick connect** (Assistant Settings > MCP Servers > Quick connect; listed clients include Antigravity, Codex CLI, Claude Code, Claude Desktop, Cursor, Gemini CLI and Visual Studio Code), by a JSON entry, or by a CLI command.
 5. Restart the client after adding the configuration.
@@ -77,17 +85,35 @@ The server name `Roblox_Studio` is why tools show up in hosts as `mcp__Roblox_St
 
 **Verify it works:** the green indicator in Manage MCP Servers shows a connected client; in the client, ask for `list_roblox_studios` and check your place appears.
 
+> [!warning] The connection covers more than the open place
+> Roblox docs: a connected client can read and change content in **any place you can open in Studio**, not only the one you have open. Connect only clients you trust, and name the place in every task.
+
 ---
 
 ## 3. The tool set
 
-The docs group the tools as below. Descriptions are paraphrased from the docs plus behaviour measured in the reference project. Two tools present in recent builds (`generate_texture`, `segment_mesh`) were visible in the reference project's tool list but are **not on the docs page** as of October 2026: treat their behaviour as unverified.
+The docs group the tools as below. Descriptions are paraphrased from the docs plus behaviour measured in the reference project. Some tools (`generate_scene`, `generate_texture`, `segment_mesh`, `auto_setup_avatar`) are named in the README of Roblox's own plugin but are **not on the docs page** (December 29, 2026). Ask your agent to list its tools to see which ones your Studio has.
 
-### 3.1 Session
+### 3.1 Session and places
 
 | Tool | What it does | Notes |
 |---|---|---|
-| `list_roblox_studios` | Lists connected Studio windows with name, instance id and place id | **Every other tool takes a `studio_id`.** The id changes every time Studio restarts (Measured). Call this first in every session. Use the place id to pick the right window when names collide |
+| `list_roblox_studios` | Lists connected Studio windows with name, instance id and place id | **Every other tool takes a `studio_id`.** The id changes every time Studio restarts (Measured), and can change when a place closes (Roblox docs). Call this first in every session. Use the place id to pick the right window when names collide |
+| `list_place` | Lists the places you can open: recent ones, your games, group games, local files, templates | Only works on the Studio start page, so an open place gets closed first |
+| `open_place` | Opens a place by its place id, or a local `.rbxl` or `.rbxlx` by its full path | One place per Studio window |
+| `save_place` | Saves like **File > Save**, with an optional note for Version History | Never publishes. You do the first save of a new place yourself. Not possible while a playtest runs. Needs permissions, see [[Studio Permissions for Claude]] |
+| `close_place` | Closes the place and goes back to the start page | With unsaved changes, Studio asks you and the tool waits up to 60 seconds |
+| `submit_feedback` | Sends Roblox a short report when a tool fails | The agent can send it without asking, but tells you. Tell it to stop if you don't want that |
+
+### 3.1b Permissions and Open Cloud
+
+| Tool | What it does | Notes |
+|---|---|---|
+| `get_permissions` | Shows which permissions are on for this game | Good first call before an upload or a save |
+| `request_permission_change` | Asks you for a permission | Nothing changes until you approve it in Studio |
+| `open_cloud_invoke` | Calls Roblox's Open Cloud: uploads, stats, badges, products and more | Only with the permissions you turned on. No API key needed |
+
+Which switches to turn on, and which ones to leave off: [[Studio Permissions for Claude]].
 
 ### 3.2 Data model exploration
 
@@ -116,13 +142,15 @@ The docs group the tools as below. Descriptions are paraphrased from the docs pl
 
 | Tool | What it does | Notes |
 |---|---|---|
-| `get_studio_state` | Returns play state and which datamodels are available | Check before editing: Edit calls fail while Studio is in Play |
+| `get_studio_state` | Returns play state and which datamodels are available | Check before editing and saving. While a test runs, edits to the place stay, but saving is not possible (see 5.1) |
 | `start_stop_play` | Starts or stops a play test | In a shared Studio this ends **everyone's** test, including the human's (see [[Multiple Agents in One Studio]]) |
 | `get_console_output` | Returns the Output log | Read after a play test or after running code that warns |
-| `screen_capture` | Captures the viewport, optionally from a camera position toward a target | Several gotchas below |
+| `screen_capture` | Captures the viewport, optionally from a camera position toward a target. During a play test it can also record video | Screenshots are the default because they cost much less. Video is for motion and timing. Several gotchas below |
 | `character_navigation` | Moves the player character to a position or instance at a chosen speed | Play mode only |
 | `user_keyboard_input` | Sends ordered key, text or wait actions | For testing input handlers, menus, abilities |
 | `user_mouse_input` | Sends ordered move, click, button, scroll or wait actions | For clicking UI during play tests |
+
+A play test can follow a teleport: the agent can move a player to another place in the same game with `TeleportAsync` and read that server's output, without publishing (Roblox docs).
 
 ### 3.6 Assets and generation
 
@@ -136,7 +164,9 @@ The docs group the tools as below. Descriptions are paraphrased from the docs pl
 | `generate_material` | Creates a custom MaterialVariant | Measured: failed almost every job in the reference project. Unverified whether that is general |
 | `generate_procedural_model` | Builds an object from primitive parts, with attributes, reference images and custom schemas | Runs as a job |
 | `wait_job_finished` | Waits for a generation job and returns its status | Pair with the generate tools |
-| `generate_texture`, `segment_mesh` | Present in recent builds; not documented on the MCP page | Unverified |
+| `generate_animation` | Makes an R15 animation from a text prompt (up to 10 seconds), or turns an R6 animation into R15 | |
+| `generate_avatar` | Makes a rigged R15 avatar with body, head and clothing from a text prompt | |
+| `generate_scene`, `generate_texture`, `segment_mesh`, `auto_setup_avatar` | In the plugin README, not on the MCP docs page | Behaviour not checked here |
 
 ### 3.7 Documentation
 
@@ -161,10 +191,10 @@ One client can drive several Studio windows at once (Roblox docs). Each call car
 
 These cost real time. Each says what you see and what to do.
 
-### 5.1 Edit calls fail during Play
-**What you see.** Edit-mode calls error with a message that the Edit datamodel is not available in Play mode.
-**Why.** While a play test runs, the Edit datamodel is not available to the tools.
-**Do.** Check `get_studio_state` first. If someone else is testing, do offline work (write code to disk, render in Blender) and check again in a few minutes (the reference project used about 3 minutes). Do **not** stop their test.
+### 5.1 Editing during Play works now, saving doesn't
+**What changed.** Until December 16, 2026, Edit calls failed while a play test ran. Since then agents can edit the place while it runs, and those edits stay ([Roblox post](https://devforum.roblox.com/t/5035671)).
+**What to watch for.** Changes to the running **Server** or **Client** datamodel are still lost when the test stops. Scripts that already started keep their old code, so restart the test before you judge a fix. `save_place` does not work until the test stops.
+**Do.** Check `get_studio_state` first, and say which datamodel each edit goes to. If you still see "Edit datamodel is not available", update Studio. If someone else is testing, do **not** stop their test. Wait with saving, or do offline work (write code to disk, render in Blender) and check again in a few minutes (the reference project used about 3 minutes).
 
 ### 5.2 `require` returns a stale copy
 **What you see.** You edit a ModuleScript, then `require` it from `execute_luau`, and the old values come back.
@@ -212,7 +242,7 @@ end
 ```
 
 ### 5.4 `screen_capture` surprises
-- **Black image or timeout** when Studio is not the foreground window (Measured). Ask the user to bring Studio to the front, retry once, then verify numerically and say you did.
+- **Black image or timeout.** Before December 2026 this happened whenever Studio was not the front window (Measured). Studio now keeps its full frame rate in the background while an agent works: until about 30 seconds after the last action, or up to 30 minutes in a play test ([Roblox post](https://devforum.roblox.com/t/5035671)). It must be open and **not minimized**. Still black? Ask the user to bring Studio to the front, retry once, then verify numerically and say you did.
 - **[[AlwaysOnTop]] BillboardGuis are not drawn** (health bars, name tags). Their absence in a capture is not a bug in your game.
 - **Capturing with a camera position leaves the Edit camera `Scriptable`**, and camera changes made inside `execute_luau` can be reverted by the tooling. Fix in one call with a delayed reset, then confirm in a second call:
 
@@ -226,8 +256,13 @@ return "camera reset scheduled"
 - **Particles in Edit** only step when Studio renders, so captures of short bursts often show nothing. Emit bursts with `:Emit(n)` right before capture, or verify by counting instead.
 - **After a large terrain write**, move the camera and wait about 3 seconds before capturing, or you photograph stale terrain (Measured).
 
-### 5.5 The tool cannot import local files
-`execute_luau` cannot read your disk, and the importer is not exposed. In the reference project every GLB import was a manual step for the human (File > Import 3D), and the agent took over once the model was in the place. Images go through `upload_image` from an HTTP URL. Large Luau sources (setup scripts of 100 to 370 KB) did not fit through tool calls comfortably: either the human pasted them into the command bar, or Studio fetched them from a local HTTP server with `HttpService:GetAsync` and `loadstring` ([[Studio Plugins and Local HTTP Bridges]]).
+### 5.5 Getting local files into Studio
+`execute_luau` cannot read your disk, and the importer window is not exposed. There are two ways to get a model in:
+
+1. **By hand:** File > **Import**. You see the preview and the warnings, and the agent takes over once the model is in the place. The reference project did every GLB this way.
+2. **By the agent, through Open Cloud:** approve one upload folder and turn on `asset:read` and `asset:write` in MCP Permissions. The agent can then upload a `.fbx` or `.glb` from that folder and insert it ([docs](https://create.roblox.com/docs/studio/mcp-open-cloud#upload-folders)). An upload is permanent and belongs to the owner of the game, so look at each file first ([[Studio Permissions for Claude]]).
+
+Images go through `upload_image` from an HTTP URL. Large Luau sources (setup scripts of 100 to 370 KB) did not fit through tool calls comfortably: either the human pasted them into the command bar, or Studio fetched them from a local HTTP server with `HttpService:GetAsync` and `loadstring` ([[Studio Plugins and Local HTTP Bridges]]).
 
 ### 5.6 Script size and compile checks
 - Script `Source` has a hard limit of 200,000 characters (Measured). One combat service sat at about 199,600 characters; the rule became "never grow it, extend through a separate module".
@@ -245,7 +280,7 @@ Hosts with automatic permission modes may refuse some calls (in the reference pr
 
 | Good at | Weak at |
 |---|---|
-| Reading and auditing a whole codebase (`script_grep`) | Anything that needs your disk (imports, large files) |
+| Reading and auditing a whole codebase (`script_grep`) | Anything that needs your disk (imports need an approved folder, large files are slow) |
 | Small, exact edits with immediate verification | Long computations (freeze risk) |
 | Numeric checks of the world (positions, counts, sizes) | Judging how something looks (screenshots are unreliable) |
 | Driving play tests with simulated input | Play tests in a Studio other people are using |
@@ -269,8 +304,9 @@ The pattern that worked: **Studio is an I/O device and a ground-truth oracle; he
 
 - [ ] Studio updated; Assistant > ... > Manage MCP Servers > Enable Studio as MCP server (local, stdio); green indicator shows the client.
 - [ ] `list_roblox_studios` called; correct place id chosen.
-- [ ] `get_studio_state` says Edit.
-- [ ] Version History has a recent save (publish or save to Roblox before big changes).
+- [ ] `get_studio_state` read. Nobody else is mid-test.
+- [ ] MCP Permissions show only what this task needs.
+- [ ] Version History has a recent save (`save_place` with a note, or File > Save to Roblox with Notes).
 - [ ] Agent has the working rules (short calls, no Play, no undo, snapshot first).
 - [ ] A local HTTP server is ready if large files or images must move in.
 

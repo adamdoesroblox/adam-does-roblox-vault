@@ -90,7 +90,7 @@ Each screen got a phone arrangement function. Common patterns:
 | Preview stage beside info | Preview page, then info page |
 | Long single column | One scroll, bigger text |
 
-The critical design rule: **store the desktop layout before changing anything, and restore it exactly** when the device changes (rotation, window resize in Studio's device emulator, or a test round trip). The framework stored position, size, visibility and parent per touched element as attributes, and restored from them.
+The critical design rule: **store the desktop layout before changing anything, and restore it exactly** when the device changes (rotation, switching devices in Studio's Device Simulator, or a test round trip). The framework stored position, size, visibility and parent per touched element as attributes, and restored from them.
 
 ```lua
 --!strict
@@ -235,3 +235,5 @@ The overhaul ran over about five days of a UI workstream, interleaved with other
 
 ## Related
 [[Debugging UI Layout and Input]] · [[AI Pitfalls - UI and Input]] · [[Team Roles and Workflows]] · [[Case Study - Fast Join and Deferred Loading]] · [[Case Study - Instance Cleanup and Place Size]] · [[Release Process and Rollbacks]] · [[Documentation and Knowledge Bases]] · [[Planning and Scoping a Roblox Game]] · [[Case Study - Enemy Roster Rebuild]] · [[Working with AI Assistants in Studio]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current Studio tool name.*

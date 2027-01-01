@@ -132,7 +132,7 @@ If products are charging without granting, disable the prompts with a flag first
 
 ### Restarting servers
 
-Roblox docs (as of October 2026): in the Creator Hub, open the experience's Server Management page, select places, and choose **Restart Servers**. The confirmation dialog offers **restart only servers with outdated versions** (recommended unless your update does not depend on place version) and a **delayed restart** of 1 to 60 minutes so players can leave on their own (server bleed-off). Roblox stops matchmaking to those servers, then teleports players to the updated version, keeping players from one old server together. When a delayed restart is scheduled, `DataModel.ServerRestartScheduled` fires on affected servers with the restart time, a `CloseReason` (developer update or Roblox maintenance) and optional attributes.
+Roblox docs (as of October 2026): in the Creator Hub, open the experience's Server Management page (since December 7, 2026 under Monitoring > Observability), select places, and choose **Restart Servers**. The confirmation dialog offers **restart only servers with outdated versions** (recommended unless your update does not depend on place version) and a **delayed restart** of 1 to 60 minutes so players can leave on their own (server bleed-off). Roblox stops matchmaking to those servers, then teleports players to the updated version, keeping players from one old server together. When a delayed restart is scheduled, `DataModel.ServerRestartScheduled` fires on affected servers with the restart time, a `CloseReason` (developer update or Roblox maintenance) and optional attributes.
 
 Use the event to warn players and save early:
 
@@ -337,3 +337,5 @@ Practise once: pick a quiet hour, pretend a SEV1, and walk through the runbook o
 
 ## Related
 [[Disaster Recovery for a Roblox Game - Places, Code, Assets, Data and Accounts]] · [[Ship a Game in 30 Days - Week-by-Week Plan for a Solo Dev]] · [[Template Reskin Checklist - One Codebase, New Game]] · [[Safe Changes in a Shared Place]] · [[Team Roles and Workflows]] · [[Documentation and Knowledge Bases]] · [[Planning and Scoping a Roblox Game]] · [[Case Study - Phone UI Overhaul]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: new menu path for restarting servers.*

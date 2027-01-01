@@ -58,5 +58,5 @@ API snapshot: member of `MarketplaceService`.
 [[MarketplaceService - Engine Reference Card]]
 
 ### Root notes
-Open Questions - Whole Vault · [[Skill - Roblox Monetization Compliance]]
+[[Skill - Roblox Monetization Compliance]]
 

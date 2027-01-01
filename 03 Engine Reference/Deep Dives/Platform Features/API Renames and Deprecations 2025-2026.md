@@ -17,6 +17,21 @@ One lookup table for Roblox API names that were renamed, deprecated, removed or 
 
 **Sources.** "Docs" means the official Creator Hub reference or guide (create.roblox.com, mirrored in the Roblox/creator-docs GitHub repository); a date after "Docs" is when that deprecation notice first appeared there. "PSA", "post" and "newsroom" are official Roblox staff announcements. Everything below was checked on 2026-10-29. "Still works" means the old name keeps its behaviour for existing code; deprecated names still show warnings in Script Analysis.
 
+## Added December 29, 2026: new since the October check
+
+Everything else in this note is as of October 29, 2026. Dates and to-dos in plain words: [[What Changed on Roblox - December 2026]].
+
+| Old | Write instead | Still works? | Date | Source |
+|---|---|---|---|---|
+| `BadgeService:CheckUserBadgesAsync` (deprecated) | `BadgeService:GetUserBadgesAsync(userId, badgeIds)`: up to 100 badges, returns `BadgeId` and `AwardedDate` for each owned one | Yes | Dec 10, 2026 | https://devforum.roblox.com/t/5026424 |
+| `ProductId` from `MarketplaceService:GetProductInfoAsync` for an asset or game pass | The asset ID or pass ID you passed in | Returns `0` from Jan 21, 2027. Developer products, paid access places and `receiptInfo.ProductId` are not affected | Dec 11, 2026 | https://devforum.roblox.com/t/5027794 |
+| `MarketplaceService:PlayerOwnsBundleAsync` on the client for another player | The same call in a server Script, in `pcall` | From Jan 15, 2027 it respects inventory privacy and can throw HTTP 403 | Dec 15, 2026 | https://devforum.roblox.com/t/5034023 |
+| Deleting a character, or a part of one, from a LocalScript | Delete it on the server | No: `Workspace.RejectCharacterDeletions` cannot be turned off from Jan 12, 2027 | Dec 11, 2026 | https://devforum.roblox.com/t/2196175 |
+| `StarterPlayer.AvatarJointUpgrade = Disabled`; `Motor6D` lookups and `C0`/`C1` writes on R15 avatars | `AnimationConstraint` first, then `Motor6D`; animate `Transform` | No: the property is removed and the upgrade is on for all R15 games on Feb 18, 2027 | Dec 1, 2026 | https://devforum.roblox.com/t/5011479, [[Avatar Joint Upgrade - Fix Your Game Before February 18]] |
+| `Workspace.PlayerCharacterDestroyBehavior = Disabled` | Read what you need from the Player or Character before any yield in the leaving handlers | Property removed at the end of Feb 2027 | Nov 4, 2026 | https://devforum.roblox.com/t/4975616 |
+| Animation IDs without a version, when you rely on new versions showing up by themselves | A pinned ID (`rbxassetid://1234&version=3`) or `AssetService:GetLatestVersionUriAsync()` | From Mar 31, 2027 an unversioned ID stays on a frozen version. Meshes and images follow the same rule from Jan 19, audio and video from Feb 17 (earliest possible dates) | Nov 5, 2026 | https://devforum.roblox.com/t/4977769 |
+| Finding an asset ID with a pattern like `%d+$` | Parse the ID before `&version=` | Breaks on versioned IDs | Nov 5, 2026 | same post |
+
 ## Yielding methods renamed with `Async` (PSA, January 14, 2026)
 
 46 methods gained an `Async` suffix. Old names are deprecated "informationally": same arguments, same returns, **still work and will not be removed**. Source: https://devforum.roblox.com/t/psa-several-common-yielding-methods-have-been-renamed/4257585
@@ -40,7 +55,7 @@ One lookup table for Roblox API names that were renamed, deprecated, removed or 
 | `Plugin:CreateDockWidgetPluginGui`, `ImportFbxRig`, `ImportFbxAnimation`, `PromptForExistingAssetId`, `PromptSaveSelection` (deprecated) | Same name + `Async` |
 | Deprecated: `StudioService:PromptImportFile` / `PromptImportFiles`, `TestService:Run` | `PromptImportFileAsync` / `PromptImportFilesAsync`, `RunAsync` |
 
-**Not renamed:** `Instance:WaitForChild`, `BindableFunction:Invoke`, `RemoteFunction:InvokeServer`, `RemoteFunction:InvokeClient`. New yielding methods will end in `Async` (PSA). The full 46-entry map is `deprecated_api_map` in `_data/roblox_facts_2026.json`. Also deprecated, older: `BadgeService:UserHasBadge` -> `UserHasBadgeAsync`.
+**Not renamed:** `Instance:WaitForChild`, `BindableFunction:Invoke`, `RemoteFunction:InvokeServer`, `RemoteFunction:InvokeClient`. New yielding methods will end in `Async` (PSA). The full 46-entry map is `deprecated_api_map` in [`roblox_facts_2026.json`](https://github.com/lihfolk-cy/v2-vault/blob/main/LihFolk%20Vault%20V2/_data/roblox_facts_2026.json) (in LihFolk's repo, not in this vault). Also deprecated, older: `BadgeService:UserHasBadge` -> `UserHasBadgeAsync`.
 
 ## Teleports and reserved servers
 
@@ -54,7 +69,7 @@ One lookup table for Roblox API names that were renamed, deprecated, removed or 
 | `TeleportPartyAsync`, `TeleportToPlaceInstance`, `TeleportToSpawnByName`, `TeleportToPrivateServer` (deprecated) | `TeleportAsync` (+ `ServerInstanceId` or `ReservedServerId`) | Yes | Docs Aug 13, 2026 | TeleportService reference |
 | `SocialService:GetPartyAsync` entry `ReservedServerAccessCode` | Legacy only; share your own `ReservedServerId` | Field still returned | Docs Oct 2026 | SocialService reference |
 
-On arrival, `game.PrivateServerId` equals the `ReservedServerId` you supplied. `TeleportAsyncResult.ReservedServerAccessCode` is filled only for legacy access-code teleports. No DevForum announcement of the `ReservedServerId` change was found as of 2026-10-29; the reference and guide are the source.
+On arrival, `game.PrivateServerId` equals the `ReservedServerId` you supplied. `TeleportAsyncResult.ReservedServerAccessCode` is filled only for legacy access-code teleports. The deprecation labels come from the class reference and the guide. A Roblox post of November 5, 2026 also names `ReservedServerId` as the new field (https://devforum.roblox.com/t/4977640).
 
 ```lua
 -- Server: party or match into a new reserved server (current docs pattern)
@@ -118,7 +133,7 @@ New `PolicyService:GetPolicyInfoForPlayerAsync` flags to honour: `IsPhotoToAvata
 
 Checked and **not** deprecated as of the October 27, 2026 API snapshot: `UnreliableRemoteEvent`, `Sound` (the Audio API objects are an alternative, not a replacement), `ContextActionService:BindAction`, Humanoid movement APIs (the Character Controller Library is opt-in).
 
-**Left out (could not verify):** a December 1, 2026 date for `AvatarUnificationMode` deprecation; whether mesh streaming Phase 2 has shipped; a DevForum announcement for `ReservedServerId`.
+**Left out (could not verify):** a December 1, 2026 date for `AvatarUnificationMode` deprecation; whether mesh streaming Phase 2 has shipped.
 
 ## Common mistakes
 

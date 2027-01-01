@@ -1,5 +1,7 @@
 ---
 tags: [roblox, assets, importing]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # Importing Assets into Roblox
 
@@ -42,7 +44,7 @@ Each folder in `Poly Haven/Textures` has up to four maps:
 
 ## Models (Poly Haven glTF)
 Each folder in `Poly Haven/Models` has a `.gltf` file, a `.bin` file and a `textures` folder. Keep them together.
-1. In Studio, open the **3D Importer** (Import 3D) and pick the `.gltf` file.
+1. In Studio, click **File > Import** and pick the `.gltf` file.
 2. Check the preview and the warnings, then import.
 3. If the import fails or the textures are missing: open the model in Blender (File > Import > glTF), then export as `.fbx` and import that instead.
 4. Scale it to your game. Check it against a character, not the grid.
@@ -50,7 +52,7 @@ Each folder in `Poly Haven/Models` has a `.gltf` file, a `.bin` file and a `text
 These models are realistic scans and props. For a cartoony Roblox style, simplify them in Blender or use low-poly kits instead. See [[Importing Models]].
 
 ## Kenney kits (low-poly)
-- Each kit has `Models/FBX format` and `Models/GLB format` (Nature Kit: `GLTF format`). Import the `.glb` (or `.fbx`) with the 3D Importer. The colors come from one small `colormap.png` texture inside the `Textures` folder, so keep it next to the models.
+- Each kit has `Models/FBX format` and `Models/GLB format` (Nature Kit: `GLTF format`). Import the `.glb` (or `.fbx`) with **File > Import**. The colors come from one small `colormap.png` texture inside the `Textures` folder, so keep it next to the models.
 - Look at `Preview.png` and the `Previews` folder to find the piece you want before importing.
 - Kenney models are small. Scale them up to fit your characters after import.
 
@@ -66,7 +68,7 @@ These models are realistic scans and props. For a cartoony Roblox style, simplif
 
 ## Rigs (Deep Dives/Rigs)
 - The rigs come as `.blend` (open in Blender), `.fbx` and `.glb`.
-- Import the `.fbx` through the 3D Importer as a rig. Make animations for it in the Animation Editor: see [[Animation Editor Basics]] and [[Rigs R6 vs R15]].
+- Import the `.fbx` with **File > Import** as a rig. Make animations for it in the Animation Editor: see [[Animation Editor Basics]] and [[Rigs R6 vs R15]].
 
 ## Blender Asset Scripts
 - `07 Maps and Building/Deep Dives/Blender Asset Scripts` has Python scripts that **build models inside Blender**.

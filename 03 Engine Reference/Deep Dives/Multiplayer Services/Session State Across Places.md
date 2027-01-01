@@ -498,7 +498,7 @@ Per hop: one `SetAsync` (1 unit) on the source, one `UpdateAsync` (at least 2 un
 
 ## 9. Testing
 
-- Teleports do not work in Studio playtests (Roblox docs). Unit-test `receive` by injecting join data and a fake hash map, and test validators with hostile payloads (wrong types, NaN, huge arrays, unknown purposes) ([[Testing Strategies and Frameworks]]).
+- `TeleportAsync` works in Studio's Test and Team Test since November 5, 2026 (Roblox docs, updated December 29, 2026), so a simple hop can be tried there first. It does not cover the failure rows above. Unit-test `receive` by injecting join data and a fake hash map, and test validators with hostile payloads (wrong types, NaN, huge arrays, unknown purposes) ([[Testing Strategies and Frameworks]]).
 - In a published test universe: force each failure row in section 7 with a debug flag on a test server (make `saveAndRelease` return false, make the envelope write throw, teleport to a bogus place id) and confirm the player always ends up either at the destination with a loaded profile or at the source with a loaded profile, never in between.
 - Log every handoff with the session id, purpose, result and time to consume. A rising "consume failed" rate is the first sign of throttling or a version mismatch ([[Crash and Error Telemetry]]).
 

@@ -33,6 +33,3 @@ API snapshot: service, inherits `Instance`.
 ### 62 Engine Reference Cards
 [[Animator - Engine Reference Card]]
 
-### Root notes
-Open Questions - Whole Vault
-

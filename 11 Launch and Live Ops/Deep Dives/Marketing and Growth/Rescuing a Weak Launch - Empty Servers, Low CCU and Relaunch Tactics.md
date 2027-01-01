@@ -44,7 +44,7 @@ Do not tune on ten sessions. Do not buy large campaigns into a funnel you have n
 
 A game with 30 concurrent players spread across 6 servers feels dead even though it is not. Low CCU kills social games faster than any bug.
 
-- **Server size.** Lower the max players for the start place while traffic is low so players land together (rule of thumb: 8 to 12 for social and co-op games at low CCU, raised later). Max server size is set in experience settings ([[Places Universes and Experience Settings]]).
+- **Server size.** Lower the max players for the start place while traffic is low so players land together (rule of thumb: 8 to 12 for social and co-op games at low CCU, raised later). Max server size is set per place on the Creator Dashboard: Configurations > Places > your place > Access > Maximum Visitor Count ([[Places Universes and Experience Settings]]).
 - **Fill behaviour.** Roblox's server fill options let you choose between Roblox-optimised fill and leaving slots for friends (Roblox docs, experience settings). At low CCU, prefer filling servers fully.
 - **Design for one to three players.** If the core loop needs eight players (a round-based PvP game), add bots, a solo mode, or a co-op mode that works with two. Waiting screens with "1/8 players" are where launches die.
 - **Make other players visible.** A global activity feed ("Alex just hatched a Legendary"), a shared world event or a cross-server leaderboard makes a small population feel present ([[Cross-Server Messaging]]).
@@ -114,3 +114,5 @@ A relaunch is a **promise change plus a product change**, announced honestly. Ru
 
 ## Related
 [[From CTR to CCU - Impressions, Play-Through and the Discovery Loop]] · [[Click-Through Rate]] · [[Retention Cohorts]] · [[Experience Description and Search Keywords]] · [[Thumbnail and Icon A-B Testing - Method, Sample Size and Reading Results]] · [[Short-Form Video Marketing]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: where to set the maximum number of players.*

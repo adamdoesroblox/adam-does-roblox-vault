@@ -32,7 +32,7 @@ This note covers both, plus the traps that made "Edit-verified" mean less than p
 | Frame-rate variation | n/a | your machine | your machine | every device |
 
 Two consequences:
-- **Play solo hides replication bugs.** Use Test, Clients and Servers with at least two clients for anything that another player should see.
+- **Play solo hides replication bugs.** Use **Server & Clients** in the testing modes dropdown with at least two clients for anything that another player should see.
 - **Studio hides asset bugs.** KSP registration works in every Studio mode. Only a live server (or a published test place) proves your ids.
 
 ---

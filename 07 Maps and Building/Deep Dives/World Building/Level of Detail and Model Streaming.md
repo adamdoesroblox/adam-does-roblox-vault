@@ -268,7 +268,7 @@ The senior trade-off: streaming saves client memory and join time but makes ever
 
 1. **Client scripts indexing world parts with dot syntax.** Symptom: errors on phones, works in Studio on a strong PC. Fix: tag-based setup with `GetInstanceAddedSignal` and removal handling.
 2. **Proxies left collidable.** Symptom: players or projectiles hit invisible or low-detail shapes. Fix: `CanCollide`, `CanQuery` and `CanTouch` off on proxies.
-3. **Testing streaming only in Studio with a high-end machine.** Symptom: pop-in and missing content complaints from mobile players after launch. Fix: test on a real low-end phone and with the Studio device emulator plus a low memory profile ([[Multi-Client and Device Playtesting Protocols]]).
+3. **Testing streaming only in Studio with a high-end machine.** Symptom: pop-in and missing content complaints from mobile players after launch. Fix: test on a real low-end phone and with the Studio Device Simulator plus a low memory profile ([[Multi-Client and Device Playtesting Protocols]]).
 4. **One giant atomic model for a whole zone.** Symptom: a long hitch on arrival. Fix: several smaller atomic chunks.
 5. **Server-side code waiting for client-streamed content.** Symptom: confusion about why the server "sees" things the client does not. Fix: remember the server has everything; design client code to tolerate absence.
 6. **LOD thresholds with no hysteresis and moving cameras.** Symptom: visible flicker as the camera bobs at the boundary. Fix: separate in and out distances, a few studs apart.

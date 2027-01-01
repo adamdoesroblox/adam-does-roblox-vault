@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, interaction]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # ProximityPrompt
@@ -81,7 +83,7 @@ end)
 ## Gotchas
 - **Do the action on the server.** `Triggered` fires on the server, so you don't need a remote to tell the server it was pressed. Still check the game state there (cooldown, enough coins, item still exists).
 - **"Triggered" doesn't mean "allowed".** For anything valuable, check on the server that the player's character is actually close to the prompt, and check team, level, or whether the door is locked.
-- **Line of sight:** with `RequiresLineOfSight = true`, an invisible part or the object's own model can hide the prompt. Place it on an Attachment in front of the object, or turn line of sight off.
+- **Line of sight:** with `RequiresLineOfSight = true`, an invisible part or the object's own model can hide the prompt. Place it on an Attachment in front of the object, or turn line of sight off. A `CollisionGroup` property that fixes this (parts the group doesn't collide with stop hiding the prompt) was still marked "pending" in Roblox's release notes on December 29, 2026, so check that it exists before you use it.
 - **Hold vs press:** use a short hold (0.2 to 0.5 s) for important actions so players don't trigger them by accident. Use instant for doors.
 - **Too many prompts** close together are confusing. Use `Exclusivity` and keep `MaxActivationDistance` small.
 - **Custom style:** with `Style = Custom`, nothing shows until your client code builds UI in `PromptShown` and removes it in `PromptHidden`.

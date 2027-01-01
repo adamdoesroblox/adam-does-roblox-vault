@@ -161,7 +161,7 @@ Add a second property for role (`Go`, `Neutral`, `Danger`, `Premium`) instead of
 - **One drop shadow per node.** It becomes a tinted 9-slice image under the node.
 - **Bake** inner shadows, layer blur, background blur, blend modes and noise into an `img_` layer. Roblox UI has none of these.
 - **Exports:**
-  - PNG at 2x. Keep the long side at or under 1024 px, Roblox's upload limit; the converter lowers the scale for large art.
+  - PNG at 2x. Keep the long side at or under 1024 px. Larger textures are allowed for 3D models, but developers report that uploaded images for UI are still made smaller at 1024 ([[AI Pitfalls - Assets and Import]]). The converter lowers the scale for large art.
   - Trim empty transparent edges; leave 2 px for soft edges.
   - Export icons white or greyscale when they will be tinted in game with `ImageColor3`.
 - **9-slices:** draw the frame art at its smallest sensible size with the corners intact. The inset (the corner size that must not stretch) goes in the name, `9s_frame__24`.
@@ -193,3 +193,5 @@ Add a second property for role (`Go`, `Neutral`, `Danger`, `Premium`) instead of
 
 ## Related
 [[UI Asset Pipeline]] · [[Settings Menu Design for Roblox - Layout, Controls and Motion]] · [[AI Pitfalls - UI and Input]] · [[UI Layout Objects - Lists Grids and Pages]] · [[ScreenGui Fundamentals]] · [[Gamepad and Console UX]] · [[HUD Design]] · [[Virtualized Lists and Large Inventories]] · [[UI Style Directions - A Visual Vocabulary for Briefs]] · [[Menu Archetypes - Shop Settings Codes Rewards]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: image size wording.*

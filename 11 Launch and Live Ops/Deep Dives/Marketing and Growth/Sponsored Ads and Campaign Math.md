@@ -5,7 +5,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 # Sponsored Ads and Campaign Math
 
 > [!tldr] TL;DR
-> - CPP far higher than expected: Weak creative; narrow targeting; Engagement objective (higher by... -> Test new concepts; widen audience; separate budgets per objective
+> - CPP far higher than expected: Weak creative; narrow targeting; Kids and Select goal (higher by... -> Test new concepts; widen audience; separate budgets per objective
 > - Low CPP, terrible D1 for ad players: Creative over-promises, or the ad audience is broad and casual -> Change creative to show the real loop; check onboarding for ad...
 > - Organic traffic fell during a campaign: Coincidence, or the campaign attracted players whose bad... -> Ads do not affect ranking (docs); look for a release or funnel...
 > - Clear goal per campaign: measurement, thumbnail test, reactivation, eligibility, or profit
@@ -22,10 +22,11 @@ This note covers the platform mechanics (Roblox docs, as of October 2026), the m
 
 ### Placements and objectives
 - Campaigns promote a game as a **sponsored tile on Home and in search results**. A user can see both the sponsored tile and your organic Recommended for You tile. **Running ads does not affect Recommended for You ranking.**
-- Objectives:
-  - **Plays**: targets players most likely to start a session.
+- Objectives (called goals in Ads Manager; names checked December 29, 2026):
+  - **All plays** (formerly Plays): reaches the most players for your budget, at all ages. The docs also suggest it for thumbnail tests.
+  - **Only longer plays** (beta): looks for players likely to stay longer. Mostly reaches players 18 and older who opted in to personalized ads. Costs more per play and does not count toward the Kids and Select threshold.
   - **Earnings** (limited availability): targets players most likely to spend Robux. Reports ROAS (attributed USD earnings divided by spend).
-  - **Engagement**: targets highly engaged, age-checked players who count toward the Kids and Select threshold. Docs warn of a higher cost per play, suggest a dedicated budget and 3 to 5 days for results, and note the campaign **does not auto-pause** when the threshold is reached.
+  - **Roblox Kids and Select** (formerly Engagement): targets highly engaged, age-checked players who count toward the Kids and Select threshold. Docs warn of a higher cost per play, suggest a dedicated budget and 3 to 5 days for results. The campaign now **stops automatically** when your game reaches the threshold.
 
 ### Budget and bidding
 - **Auto-bidding only**: you set a budget and a schedule; Roblox calculates bids. No manual CPM or CPC bids are documented.
@@ -35,11 +36,12 @@ This note covers the platform mechanics (Roblox docs, as of October 2026), the m
 - **Invalid traffic**: campaigns are analysed 14 days after they end; refunds for invalid traffic are applied at 16 days.
 
 ### Targeting
-- Audiences: **All Players**, **New Players** (never played or not in 180+ days), **Recent Players** (played in the last 30 days; needs 10,000+ recent players), **Lapsed Players** (30 to 180 days inactive; needs 20,000+ lapsed players).
+- Audiences: **All Players**, **New Players** (never played your game), **Recent Players** (played in the last 30 days; needs 10,000+ recent players), **Lapsed Players** (30 to 180 days inactive; needs 20,000+ lapsed players).
 - Advanced: location, age, gender, genre, device type.
+- New, Recent and Lapsed audiences, and genre and gender targeting, only reach players who can get personalized ads. With All plays that cuts your reach a lot (docs, December 2026).
 
 ### Creatives
-- Up to **10 thumbnails** per campaign, distributed evenly and individually toggleable. Shown at 16:9; other sizes are resized.
+- Up to **25 thumbnails** per campaign, distributed evenly and individually toggleable. Shown at 16:9; other sizes are resized.
 - Asset uploads are moderated (typically within 48 hours); campaigns are reviewed (typically within 24 hours).
 
 ### Reporting
@@ -61,7 +63,7 @@ Advanced join options let ad players land in a chosen start place and carry **la
 |---|---|
 | Buy a predictable cohort for measuring onboarding changes | Raise your Recommended ranking directly (ad players are excluded from ranking signals) |
 | Speed up a game's *consideration* for recommendations (Roblox docs, discovery page) | Fix a leaky first session |
-| Bring highly engaged players toward the Kids and Select threshold (Engagement objective) | Turn a weak promise into a strong one; the creative is still your thumbnail |
+| Bring highly engaged players toward the Kids and Select threshold (Roblox Kids and Select goal) | Turn a weak promise into a strong one; the creative is still your thumbnail |
 | Reactivate lapsed players (Lapsed audience, if you have 20,000+) | Guarantee that ad players spend |
 | Test thumbnails with controlled spend | Replace word of mouth, which brings friends who co-play (a ranking signal) |
 
@@ -98,7 +100,7 @@ Ads Manager counts **plays**. One person can generate several plays. For cohort 
 
 ## 4. Worked example
 
-A collection game wants to know whether a Plays campaign can pay for itself. All numbers are illustrative.
+A collection game wants to know whether an All plays campaign can pay for itself. All numbers are illustrative.
 
 **Inputs from a small test (daily budget, 5 days):**
 
@@ -150,13 +152,13 @@ We could not confirm whether a player who first arrives from a sponsored ad tile
 ## 6. Campaign design patterns
 
 ### The measurement campaign
-- Objective: Plays. Audience: New Players. Daily budget small enough to run 5 to 7 days.
+- Objective: All plays, or Only longer plays (beta) if you want clearer feedback from players who stay. Audience: New Players. Daily budget small enough to run 5 to 7 days.
 - Launch data: tag `{"src":"ads","v":"onb2"}` so your funnel can split ad players by test.
 - Run while the game is excluded from Recommended (soft launch) or while organic traffic is low, so ad cohorts are not drowned.
 - Success: a clean onboarding funnel read, not ROAS.
 
 ### The thumbnail test campaign
-- Up to 10 creatives, evenly distributed. Toggle off clear losers after enough impressions.
+- Up to 25 creatives, evenly distributed. Fewer is easier to read. Toggle off clear losers after enough impressions.
 - Compare CPP by creative and, crucially, the **D1 of players each creative brought** (launch data cannot tell creatives apart, so run separate short campaigns per concept if you need that read). A creative with low CPP and poor D1 is over-promising.
 - Feed winners into the organic thumbnail pool ([[Thumbnails Icons and Store Page]]).
 
@@ -165,7 +167,7 @@ We could not confirm whether a player who first arrives from a sponsored ad tile
 - Measure with the Resurrected Users view and your own "returning after 30+ days" segment.
 
 ### The eligibility campaign
-- Objective: Engagement. Dedicated budget, 3 to 5 days, **pause manually** at the threshold. Track progress on the Audience Reach dashboard ([[Publishing an Experience]]).
+- Objective: Roblox Kids and Select. Dedicated budget, 3 to 5 days. It stops by itself at the threshold. Track progress in Creator Hub, Publish Settings, Manage Audience ([[Publishing an Experience]]).
 
 ### Reading lag correctly
 Plays and earnings can take up to 48 hours to appear and use up to 30-day attribution windows. Do not judge a campaign on its first evening. Rule of thumb: decide on CPP after 2 to 3 days, on D1 after 3 to 4 days, on 7-day ARPU after 9 to 10 days.
@@ -237,10 +239,10 @@ Reviewed, not run. Notes:
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| CPP far higher than expected | Weak creative; narrow targeting; Engagement objective (higher by design) | Test new concepts; widen audience; separate budgets per objective |
+| CPP far higher than expected | Weak creative; narrow targeting; Kids and Select goal (higher by design) | Test new concepts; widen audience; separate budgets per objective |
 | Low CPP, terrible D1 for ad players | Creative over-promises, or the ad audience is broad and casual | Change creative to show the real loop; check onboarding for ad players specifically |
 | Organic traffic fell during a campaign | Coincidence, or the campaign attracted players whose bad experience you also served organically | Ads do not affect ranking (docs); look for a release or funnel change on the same date |
-| Engagement campaign kept spending after eligibility | No auto-pause (docs) | Pause manually; set a lifetime budget |
+| Kids and Select campaign stopped by itself | Your game reached the threshold (docs) | Start a new All plays or Only longer plays campaign if you still want players |
 | "Plays" do not match your join counts | Plays are not unique users; attribution lag | Use unique users from launch data; wait 48 hours |
 | Credits trapped | Robux converted to credits cannot be converted back (docs) | Convert only what you will spend |
 | Invalid traffic suspected | Bot-like plays from the network | Refund analysis runs after the campaign; keep your own logs |
@@ -263,7 +265,7 @@ Reviewed, not run. Notes:
 - [ ] Clear goal per campaign: measurement, thumbnail test, reactivation, eligibility, or profit
 - [ ] Objective, audience and budget type chosen deliberately (they cannot change later)
 - [ ] Launch data tags whitelisted and logged as an analytics field
-- [ ] Separate budgets per objective; Engagement campaigns paused manually
+- [ ] Separate budgets per objective, with its own budget for Kids and Select
 - [ ] Decisions wait for attribution lag (48 h) and D1
 - [ ] ROAS computed on unique users with your real share and Robux value
 - [ ] Creatives show real gameplay only
@@ -275,3 +277,5 @@ Reviewed, not run. Notes:
 
 ## Related
 [[Unit Economics - ARPDAU, Payer Conversion, LTV and Ad Payback]] · [[Rescuing a Weak Launch - Empty Servers, Low CCU and Relaunch Tactics]] · [[From CTR to CCU - Impressions, Play-Through and the Discovery Loop]] · [[Marketing to Kids and Teens - Age Rules and Paid-Promo Disclosure]] · [[Experience Description and Search Keywords]] · [[Competitor Analysis Method]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current ad goal names, auto-stop, the New Players audience and the 25 thumbnail limit.*

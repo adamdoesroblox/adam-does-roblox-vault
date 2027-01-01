@@ -14,7 +14,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 Two cross-server leaderboards from an empty place: an all-time "most coins earned" board and a weekly board that resets every week without deleting anything. Scores come only from server-side profile stats, are written to ordered data stores on a budgeted schedule, read back once per board every two minutes per server, resolved to display names in batches, pushed to every client, and drawn both on a board in the world and as a player's own rank. It uses the foundation from [[Saved Inventory End to End]], whose `InventoryService.AddCoins` already maintains `Stats.CoinsEarned` and `Weekly`.
 
-All code is **reviewed, not run**: strict Luau against the documented APIs (Roblox docs, as of October 2026), not executed in this form. Test as section 7 describes.
+All code is strict Luau. It was run in Studio on December 29, 2026, with a stand-in for the data store. Real saving was not part of that run, so test as section 7 describes.
 
 The deep reference is [[OrderedDataStores and Leaderboards]] (budgets, rank lookups, big-number encodings, memory store boards). This note is the assembled build.
 
@@ -68,7 +68,7 @@ Put a `SurfaceGui` with a `ScrollingFrame` named `List` on a part named `Leaderb
 
 ```lua
 --!strict
--- ReplicatedStorage/Shared/LeaderboardConfig (ModuleScript). Reviewed, not run.
+-- ReplicatedStorage/Shared/LeaderboardConfig (ModuleScript).
 export type BoardDef = {
 	Key: string,
 	Title: string,
@@ -135,7 +135,7 @@ Why not `SetAsync`? Two servers can briefly hold different views of one player: 
 
 ```lua
 --!strict
--- ServerScriptService/Server/Services/LeaderboardService (ModuleScript). Reviewed, not run.
+-- ServerScriptService/Server/Services/LeaderboardService (ModuleScript).
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -440,7 +440,7 @@ Ordered values are integers, and Luau numbers lose integer precision above 2^53 
 
 ```lua
 --!strict
--- StarterPlayer/StarterPlayerScripts/Client/LeaderboardController (LocalScript). Reviewed, not run.
+-- StarterPlayer/StarterPlayerScripts/Client/LeaderboardController (LocalScript).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -465,7 +465,11 @@ local function abbreviate(n: number): string
 		n /= 1000
 		i += 1
 	end
-	return if i == 1 then tostring(math.floor(n)) else string.format("%.1f%s", n, suffixes[i])
+	if i == 1 then
+		return tostring(math.floor(n))
+	end
+	n = math.floor(n * 10) / 10 -- round down, so 999,999 shows as 999.9K and not 1000.0K
+	return (string.format("%.1f", n):gsub("%.0$", "")) .. suffixes[i]
 end
 
 local function fillList(list: ScrollingFrame, boardKey: string, entries: { Entry }, weekEndsAt: number)
@@ -549,9 +553,9 @@ Prizes for top places need care: decide the cutoff time in UTC, freeze by readin
 ## 7. Testing in Studio
 
 1. By default Studio does **not** write, so your test sessions do not pollute live boards. To test writing, set `ServerStorage` attribute `LeaderboardWritesInStudio` to true. Remember Studio writes go to the live stores of this universe (Roblox docs): use a separate test place or universe for heavy testing.
-2. Earn coins via the command bar (`InventoryService.AddCoins`). Within 2 minutes your row appears on the board (writes every 120 s, reads every 120 s: worst case about 4 minutes; shorten both in config while testing).
+2. Earn coins: use the test Script from [[Saved Inventory End to End]] (section 7) with `InventoryService.AddCoins(profile.Player, 500)` as the `print` line. Within 2 minutes your row appears on the board (writes every 120 s, reads every 120 s: worst case about 4 minutes; shorten both in config while testing).
 3. Leave and rejoin: your row is still there; your score did not drop.
-4. **Never lower.** Lower your `Stats.CoinsEarned` in the command bar and wait for a write: the board keeps the higher value.
+4. **Never lower.** In the same Script, use `profile.Data.Stats.CoinsEarned = 1` as that line, play and wait for a write: the board keeps the higher value.
 5. **Weekly reset.** Temporarily change `WeekIndex` to divide by 600 (ten-minute "weeks") and watch the weekly board empty and refill. Restore it.
 6. **Exclusion.** Put your user id in the `LeaderboardExcluded` attribute: your row disappears at the next refresh.
 7. **Budget check.** Print `DataStoreService:GetRequestBudgetForRequestType(Enum.DataStoreRequestType.OrderedWrite)` before and after a write cycle to see the budget move ([[Debugging DataStore Problems]]).
@@ -607,3 +611,5 @@ Prizes for top places need care: decide the cutoff time in UTC, freeze by readin
 
 ## Related
 [[Daily Rewards System End to End]] · [[Rebirth and Prestige System End to End]] · [[Shop with Game Passes and Developer Products End to End]] · [[Systems Library]] · [[Systems - Data and Purchase Guarantees]] · [[Round-Based Minigame Loop End to End]] · [[Weekend Build - Survival Gather, Craft and Place]] · [[Pet Hatching and Following End to End]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: short numbers round down, and corrected test steps.*

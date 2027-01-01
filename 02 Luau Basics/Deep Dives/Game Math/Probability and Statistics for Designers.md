@@ -48,8 +48,8 @@ A player has three sources of crit chance: 10 percent base, +15 percent from a r
 | Model | Formula | Result for 10, 15, 20 | Can reach 100%? |
 |---|---|---|---|
 | Additive | `sum(p_i)` | 45% | Yes, and beyond (cap needed) |
-| Independent rolls | `1 - product(1 - p_i)` | 1 - 0.9 * 0.85 * 0.8 = 38.8% | Never |
-| Multiplicative bonus | `base * product(1 + b_i)` | 0.1 * 1.15 * 1.2 = 13.8% (if bonuses are relative) | Only with huge bonuses |
+| Independent rolls | `1 - product(1 - p_i)` | `1 - 0.9 * 0.85 * 0.8` = 38.8% | Never |
+| Multiplicative bonus | `base * product(1 + b_i)` | `0.1 * 1.15 * 1.2` = 13.8% (if bonuses are relative) | Only with huge bonuses |
 
 **Additive** is easy to explain and to show in UI ("Crit: 45%"), but it hits 100 percent and then wastes every further point. Add a cap, and show the cap in the UI so players stop investing.
 

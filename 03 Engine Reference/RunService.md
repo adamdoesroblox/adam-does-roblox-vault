@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, runservice]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # RunService
@@ -21,11 +23,12 @@ Reference card for running code every frame and for checking where code is runni
 | `RunService.RenderStepped` | Client | Older event with the same timing as `PreRender`. |
 | `RunService:BindToRenderStep(name, priority, fn)` | Client | Runs `fn(dt)` before render at a set priority (for example after the default camera). |
 | `RunService:UnbindFromRenderStep(name)` | Client | Removes that binding. |
+| `RunService:BindToSimulation(fn, Enum.StepFrequency.Hz60)` | Both | Runs `fn(dt)` at a fixed 60 steps per second, no matter the frame rate. Only works when `Workspace.UseFixedSimulation` is on. Server Authority games need it: [[Input Actions and Server Authority in Plain Words]]. |
 | `RunService:IsServer()` / `IsClient()` | Both | Which side this code runs on. |
 | `RunService:IsStudio()` | Both | `true` when running in Studio. Use for debug-only tools. |
 
 ## Example: smooth spinning coin (client)
-`LocalScript` in `StarterPlayerScripts`. The coin is an anchored part.
+`LocalScript` in `StarterPlayerScripts`. The coin is an anchored part named `Coin` in Workspace.
 
 ```lua
 local RunService = game:GetService("RunService")

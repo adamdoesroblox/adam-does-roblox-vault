@@ -18,7 +18,7 @@ Getting a model into Studio takes one click. Getting it into a state where it an
 
 | Route | How | Good for | Watch out for |
 |---|---|---|---|
-| **A. 3D Importer** | File > Import 3D, a person clicks through | Rigs with bones, clips, cages, avatar parts | Cannot be automated for a local file (the reference project's tooling could not import local files); every import lands as a model named after the file or `Scene` |
+| **A. Importer** | File > Import, a person clicks through | Rigs with bones, clips, cages, avatar parts | Cannot be automated for a local file (the reference project's tooling could not import local files); every import lands as a model named after the file or `Scene` |
 | **B. Upload from Blender** | An Open Cloud "upload to Roblox" Blender add-on uploads selected objects; Studio code inserts them by asset id (`InsertService:LoadAsset`) | Large static kits, armour, props, pet parts: hundreds of meshes without clicking | MeshParts arrived with a **rotated `PivotOffset`** (measured): reset it. Never print the add-on's token in logs. Upload failures ("Operation Timed Out") happen: retry those one at a time |
 | **C. Mesh asset + code** | Upload meshes, then `AssetService:CreateMeshPartAsync(Content.fromUri(id), options)` in Studio | Parts whose `CollisionFidelity` or `RenderFidelity` you must choose (precise colliders on level art, box colliders on props) | `CollisionFidelity` cannot be changed on an already-loaded MeshPart (measured); it is set at creation |
 

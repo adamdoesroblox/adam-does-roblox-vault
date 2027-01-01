@@ -13,7 +13,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - GLB exported with Apply Modifiers on (Armature is kept), or modifiers applied by hand on meshes with shape keys.
 > - Vertex colours ACTIVE, `MeshPart.Color` white.
 
-Asset mistakes come from unit and default mismatches between tools that a model never sees together: Blender, its exporters, the Roblox 3D Importer and the asset pipeline. Most entries are **Measured** in the LihFolk reference project or recorded in the vault's shipped recipes (`skills/quality-score/recipes/model.md`). Hub: [[What AI Models Get Wrong in Roblox]].
+Asset mistakes come from unit and default mismatches between tools that a model never sees together: Blender, its exporters, the Roblox Importer and the asset pipeline. Most entries are **Measured** in the LihFolk reference project or recorded in the vault's shipped recipes (`skills/quality-score/recipes/model.md`). Hub: [[What AI Models Get Wrong in Roblox]].
 
 ## 1. Models 100x too big or too small (FBX)
 

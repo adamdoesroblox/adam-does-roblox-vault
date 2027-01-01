@@ -7,8 +7,8 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > [!tldr] TL;DR
 > - `TeleportService` moves players between places, between servers of the same place, and into reserved servers that only your...
 > - Avoid: `TeleportService:ReserveServerAsync` + `ReservedServerAccessCode` or `ShouldReserveServer` ->...
-> - TeleportService does not work in Studio playtests; publish and test in the Roblox client.
-> - `TeleportService` does not work in Studio, so test on a live private experience.
+> - `TeleportAsync` works in Studio's Test and Team Test since November 5, 2026; the older teleport methods do not.
+> - Still test on a live private experience before release: `PrivateServerId` and `JobId` behave differently in Studio.
 
 ## In short
 
@@ -19,8 +19,8 @@ API snapshot: service, inherits `Instance`.
 ## Key facts
 
 - Avoid: `TeleportService:ReserveServerAsync` + `ReservedServerAccessCode` or `ShouldReserveServer` ->... ([[API Renames and Deprecations 2025-2026]])
-- TeleportService does not work in Studio playtests; publish and test in the Roblox client. ([[Teleporting and Multi-Place Games]])
-- `TeleportService` does not work in Studio, so test on a live private experience. ([[Server Lifecycle and Shutdown]])
+- `TeleportAsync` works in Studio's Test and Team Test since November 5, 2026; the deprecated methods, `VipServerId` teleports and `GetPlayerPlaceInstanceAsync` do not. Updated December 29, 2026. ([[Teleporting and Multi-Place Games]])
+- Still test on a live private experience before release: in Test mode `PrivateServerId` and `JobId` are always empty. ([[Server Lifecycle and Shutdown]])
 - Teleports: `TeleportService:SetTeleportGui` shows a screen during place teleports; keep it visually consistent with the loading screen (Teleporting and Multi-Place Games). ([[Loading Screen Skip and First-Session Goals]])
 
 ## Mentioned in
@@ -66,3 +66,5 @@ API snapshot: service, inherits `Instance`.
 ### 62 Engine Reference Cards
 [[Engine Reference Cards Start Here]] · [[TeleportService - Engine Reference Card]]
 
+## Related
+[[Teleporting and Multi-Place Games]] · [[Session State Across Places]] · [[TeleportService - Engine Reference Card]]

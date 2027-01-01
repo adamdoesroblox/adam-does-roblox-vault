@@ -126,7 +126,7 @@ Every link below goes to a first-party source: the Roblox Creator Hub, official 
 ### Tablet layouts
 - https://create.roblox.com/docs/ui/cross-platform-design
 
-### Testing with device emulator
+### Testing with the Device Simulator
 - https://create.roblox.com/docs/studio/device-simulator
 
 ### Pixel-perfect vs scalable UI
@@ -181,3 +181,8 @@ Every link below goes to a first-party source: the Roblox Creator Hub, official 
 
 ### Rich text formatting
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/ui/rich-text.md
+
+## Related
+[[Resource Library Start Here]] · [[UI Layouts]] · [[Responsive UI for Phone Tablet Console and PC]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current Studio tool name.*

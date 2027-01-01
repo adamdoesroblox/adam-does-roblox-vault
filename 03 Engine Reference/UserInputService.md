@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, input]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # UserInputService
@@ -77,7 +79,7 @@ end)
 - **Mouse lock** (`LockCenter`) can be overwritten by the default camera scripts. If it keeps unlocking, set it again each frame in a `BindToRenderStep` callback.
 - **`KeyCode` vs `UserInputType`:** mouse clicks and touches have `KeyCode = Unknown`. Check `UserInputType` for those.
 - **Deprecated:** `ModalEnabled`, `VREnabled`, `UserHeadCFrame`. For new code, prefer UserInputService over the older `Player:GetMouse()` object.
-- **Newer option:** Roblox also has the Input Action System (`InputContext`, `InputAction`, `InputBinding` instances) for cross-device bindings set up in Studio. Check the Creator Docs if you want to use it.
+- **Starting something new? Use Input Actions first.** The Input Action System (`InputContext`, `InputAction`, `InputBinding`) is fully released since June 11, 2026. One action works on keyboard, gamepad and touch, and games with Server Authority must use it for anything that moves the player. UserInputService still works and is still the right tool for "which device is this?" and raw mouse input. Start here: [[Input Actions and Server Authority in Plain Words]].
 
 ## Related
 - [[ContextActionService]]

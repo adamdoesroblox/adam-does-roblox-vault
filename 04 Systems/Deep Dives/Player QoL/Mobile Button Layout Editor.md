@@ -71,7 +71,7 @@ local function makeDraggable(button: GuiObject, container: GuiObject, onMoved: (
 end
 ```
 
-`container` should be a frame that already covers only the safe area (inset from notches and the top bar), so clamping to it keeps buttons reachable ([[Safe Areas and Insets]]). Mouse support lets you test in Studio without the device emulator.
+`container` should be a frame that already covers only the safe area (inset from notches and the top bar), so clamping to it keeps buttons reachable ([[Safe Areas and Insets]]). Mouse support lets you test in Studio without the Device Simulator.
 
 ## 3. Store scale, not pixels
 
@@ -91,7 +91,7 @@ Aspect-ratio gotcha: a layout saved on a 19.5:9 phone and loaded on a 4:3 tablet
 
 ## 5. Testing
 
-Test on at least a small phone, a large phone and a tablet, in both landscape orientations; notches swap sides. Studio's device emulator helps with layout but not with thumb reach; ask a few players to try. Watch for buttons that fire when the player is dragging the camera across them: set `Active` and handle `Touch` only when it begins on the button.
+Test on at least a small phone, a large phone and a tablet, in both landscape orientations; notches swap sides. Studio's Device Simulator helps with layout but not with thumb reach; ask a few players to try. Watch for buttons that fire when the player is dragging the camera across them: set `Active` and handle `Touch` only when it begins on the button.
 
 ## Common mistakes
 

@@ -12,7 +12,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Faces -Y, final stud height, feet on Z = 0.
 > - Weights limited to 4 and normalised; no zero-weight vertices.
 
-Studio's 3D Importer reads `.fbx`, `.gltf` / `.glb` and `.obj` (Roblox docs). FBX and glTF both carry multiple meshes, PBR textures, cage meshes, rigs, avatar components, animation data and vertex colours. So the choice is not "which one works" but "which one fails in ways you can control". This note compares them as they behave on the Blender to Roblox route, lists the export settings that matter and why, and records what one production game measured.
+Studio's Importer reads `.fbx`, `.gltf` / `.glb` and `.obj` (Roblox docs). FBX and glTF both carry multiple meshes, PBR textures, cage meshes, rigs, avatar components, animation data and vertex colours. So the choice is not "which one works" but "which one fails in ways you can control". This note compares them as they behave on the Blender to Roblox route, lists the export settings that matter and why, and records what one production game measured.
 
 ## 1. Quick decision
 
@@ -129,7 +129,7 @@ Two FBX-only pitfalls:
 
 ## 6. One animation per file, or many?
 
-The Roblox modeling specification says "only one animation track can be exported per mesh or model. Export each animation separately." The reference project nevertheless exported creature GLBs with every Action as a named animation (23 clips for one boss) and found the clips under `RBX_ANIMSAVES` after import. And in 2026 Roblox announced an animation import dialog with an "Animation Track Selection" option to choose which track of a file to bring into the editor. Both statements can be true: the 3D Importer may bring several animations from a glTF, while the documented avatar path and the editor import one take at a time. Test with your Studio version; record the result in [[Open Questions]] if it differs.
+The Roblox modeling specification says "only one animation track can be exported per mesh or model. Export each animation separately." The reference project nevertheless exported creature GLBs with every Action as a named animation (23 clips for one boss) and found the clips under `RBX_ANIMSAVES` after import. And in 2026 Roblox announced an animation import dialog with an "Animation Track Selection" option to choose which track of a file to bring into the editor. Both statements can be true: the Importer may bring several animations from a glTF, while the documented avatar path and the editor import one take at a time. Test with your Studio version; record the result in [[Open Questions]] if it differs.
 
 If you build clips from your own exported data instead (recommended for anything that needs markers, thinning or exact easing), the question disappears.
 

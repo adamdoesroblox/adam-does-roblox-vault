@@ -69,7 +69,7 @@ Add Item (tracks for any number of items), Animation Settings (length, looping),
 Blender is the strongest free animation tool available and the right choice for creatures, complex body mechanics, facial work and anything with many bones. The full Blender side (rig conventions, roll, weights, export) is covered by [[Rigging in Blender]], [[Blender Armature and Bone Roll Conventions]], [[Exporting FBX vs GLB]] and [[Animation Data from Blender to Roblox]]. Here is only the tool choice.
 
 ### Route A: file export
-Export FBX or glTF with animation, then import through Studio's 3D Importer. The importer creates the rig and `KeyframeSequence`s in the save folder. Pros: no plugins. Cons: every iteration is an export / import cycle, and importer quirks apply. The reference project found that GLB imports rotated models 180 degrees about Y and wrote clips whose root pose sat at the keyframe top level (never applied), so whole enemies played turned around until a data fix was applied. See [[Pipeline - Importing Animated Enemies]].
+Export FBX or glTF with animation, then import through Studio's Importer. The importer creates the rig and `KeyframeSequence`s in the save folder. Pros: no plugins. Cons: every iteration is an export / import cycle, and importer quirks apply. The reference project found that GLB imports rotated models 180 degrees about Y and wrote clips whose root pose sat at the keyframe top level (never applied), so whole enemies played turned around until a data fix was applied. See [[Pipeline - Importing Animated Enemies]].
 
 ### Route B: a live bridge
 - **Verified (its GitHub README):** the open-source **"RBXMonkey" / Blender Animations Plugin** has a Blender add-on (a sidebar tab that starts a local server, port 31337 by default) and a Studio plugin with a "Blender Sync" tab. You pick the armature, then "Import from Blender" brings the animation into Studio; animation can be sent back. Listed features: live sync, bone sync (Blender bones to Motor6Ds), bone toggles, animation scaling, camera attach, and easing transfer "losslessly between Roblox and Blender where possible". GPL-3.0 licensed.
@@ -97,7 +97,7 @@ Code is also the only practical way to:
 |---|---|---|
 | Studio's **Rig Generator** (Avatar > Character) | quick R6 / R15 test rigs | built-in |
 | **Rig editing plugins** (for example RigEdit, recommended alongside Easy Weld in the community guide) | create and fix joints on custom models | many versions exist; check the publisher |
-| Studio's **3D Importer** | bring rigs and clips from FBX / glTF | built-in; see [[3D Importer Settings Reference]] |
+| Studio's **Importer** | bring rigs and clips from FBX / glTF | built-in; see [[3D Importer Settings Reference]] |
 | **Animation Capture** (body from video, face from webcam) | fast reference-quality motion | built-in beta features; see [[Animation Capture and Mocap]] |
 | **Animation Graph Editor** | blend trees and state machines from published clips | built-in, newer; see [[Animation Editor Advanced]] |
 

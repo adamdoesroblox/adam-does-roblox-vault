@@ -22,7 +22,7 @@ Figma is a good tool for effect textures. Vector shapes, soft gradients, boolean
 
 What Figma does not know is how Roblox uses these images:
 - Particles and beams **multiply** the texture by a colour.
-- Flipbooks need an exact **1024 x 1024** grid.
+- Make every flipbook sheet exactly **1024 x 1024** (why: section 2).
 - Soft edges exported the wrong way pick up dark fringes.
 
 This note sets the rules so the textures plug straight into the `lihfolk-vfx` palette system.
@@ -68,7 +68,7 @@ Keep those rare, and name them so nobody tints them by mistake.
 | Flipbook `Grid4x4` | **1024 x 1024** | 256 | 16 frames: crescents, rings, puffs (the `lihfolk-vfx` default) |
 | Flipbook `Grid8x8` | **1024 x 1024** | 128 | 64 frames: small, fast or many-frame effects |
 
-Roblox's flipbook check asks for 1024 by 1024. Uploads are capped at 1024 px on the long side, so a flipbook is always exactly one full-size image.
+Why 1024 x 1024: Studio's own warning text asks for 1024 by 1024. The [ParticleEmitter page](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter) only asks for a size that the grid divides evenly. This size is right in both cases. Roblox accepts larger textures ([texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications), up to 4096 x 4096), but a flipbook does not need them.
 
 Set the flipbook up in Figma like this:
 1. **Make the frame.** Create a 1024 x 1024 frame with no fill and clip content on, and name it after the texture key it will fill, for example `flip_crescent_4x4`.
@@ -193,3 +193,5 @@ makeFlipbookEmitter(attachment, "", teal):Emit(1)
 
 ## Related
 [[Slash VFX Recipes - Crescent and Ring]] · [[Elemental VFX Kits - Fire, Ice, Earth, Water, Wind and Lightning]] · [[VFX Previews in Blender for Roblox - Colour and Framing]] · [[Projectile VFX - Muzzle, Travel and Impact]] · [[Escalation and Grandeur Without Clutter]] · [[Light Sources and Shadows]] · [[Impact Decals and Material-Aware Hit Sparks]] · [[AoE Telegraphs - Readable Ground Warnings]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: why flipbook sheets are 1024 x 1024, and the real texture limit.*

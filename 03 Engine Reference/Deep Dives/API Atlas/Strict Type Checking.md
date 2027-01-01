@@ -72,5 +72,5 @@ Strict mode does not catch runtime trust problems, but it removes a whole catego
 ### 52 Core Concepts
 [[Dependency Injection in Luau]]
 
-Also mentioned in (not linked): 00 Start Here · Frameworks - Knit Matter and Others · Game Feel Start Here · Luau Cookbook Start Here · Module Scripts and Requiring · Open Questions - Whole Vault · Plugin Development Start Here · Skill - Roblox System Builder
+Also mentioned in (not linked): 00 Start Here · Frameworks - Knit Matter and Others · Game Feel Start Here · Luau Cookbook Start Here · Module Scripts and Requiring · Plugin Development Start Here · Skill - Roblox System Builder
 

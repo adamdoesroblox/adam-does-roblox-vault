@@ -106,7 +106,7 @@ Keep layout family (`kind`) and input (`input`) separate. A tablet with a Blueto
 
 ## 2. The viewports to test
 
-Studio's Device Emulator and Controller Emulator are the baseline tools (Docs). The reference project standardised on a fixed list and ran its automated checks at every one of them:
+Studio's Device Simulator and Controller Emulator are the baseline tools (Docs). The reference project standardised on a fixed list and ran its automated checks at every one of them:
 
 | Viewport | Represents | Why it is on the list |
 |---|---|---|
@@ -243,7 +243,7 @@ See [[HUD Design]] for the layout system behind this.
 1. Build at 1920 x 1080.
 2. Run the automated checks at all five viewports.
 3. Look at screenshots at 667 x 375 first: it fails first.
-4. Test a notched phone emulation for safe areas.
+4. Test a notched phone in the Device Simulator for safe areas.
 5. Test with the Controller Emulator for selection.
 6. Play on a real phone before release. Emulators do not show thumb occlusion, heat, or how small 12 px really is in your hand.
 

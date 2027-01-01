@@ -14,7 +14,10 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 A codes box from an empty place: the player types a code, the server normalises it, checks it against a server-only list plus live codes you can add without a shutdown, enforces expiry, eligibility, per-player single use and an optional global use limit, grants the reward, and answers with a clear message. Wrong guesses are rate-limited and locked out so the box cannot be used to brute-force unreleased codes. It sits on the foundation from [[Saved Inventory End to End]] (`PlayerData`, `Net`, `RateLimiter`, `InventoryService`); the profile already has a `RedeemedCodes` map.
 
-All code is **reviewed, not run**: strict Luau written against the documented APIs (Roblox docs, as of October 2026), not executed in this exact form. Test it as section 7 describes.
+The code was run in Studio on December 29, 2026, with a stand-in for the data store. Real saving was not part of that run, so still test it in your own game as section 7 describes.
+
+> [!warning] Check the reward first
+> Roblox doesn't allow codes for something you sell for Robux, or for a currency players can buy with Robux ([Roblox's rules](https://en.help.roblox.com/hc/en-us/articles/10549651908244)). The sample codes below give coins. Do you sell coins? Then give something you don't sell: [[FAQ - What Can I Give Away in Codes]].
 
 UI anatomy of a codes panel is covered in [[Menu Archetypes - Shop Settings Codes Rewards]]; codes as a live-ops tool in [[Live Ops Events and Updates]] and [[Global State and Live Config]].
 
@@ -52,7 +55,7 @@ The code list is in `ServerStorage` on purpose. Anything in `ReplicatedStorage` 
 
 ```lua
 --!strict
--- ServerStorage/CodeList (ModuleScript). Reviewed, not run.
+-- ServerStorage/CodeList (ModuleScript)
 export type CodeReward = { Coins: number, Items: { { ItemId: string, Count: number } }? }
 export type CodeDef = {
 	Code: string, -- uppercase letters and digits only
@@ -70,14 +73,14 @@ local function utc(y: number, mo: number, d: number, h: number?): number
 end
 
 return {
-	{ Code = "WELCOME", Reward = { Coins = 250 } },
-	{ Code = "LAUNCH2026", Reward = { Coins = 500, Items = { { ItemId = "Apple", Count = 10 } } }, ExpiresAt = utc(2026, 12, 31, 23) },
-	{ Code = "FIRST1000", Reward = { Coins = 1000 }, GlobalLimit = 1000 },
+	{ Code = "WELCOME", Reward = { Coins = 250 }, ExpiresAt = utc(2027, 12, 31, 23) },
+	{ Code = "LAUNCH2027", Reward = { Coins = 500, Items = { { ItemId = "Apple", Count = 10 } } }, ExpiresAt = utc(2027, 12, 31, 23) },
+	{ Code = "FIRST1000", Reward = { Coins = 1000 }, GlobalLimit = 1000, ExpiresAt = utc(2027, 12, 31, 23) },
 	{ Code = "TESTCODE", Reward = { Coins = 1 }, StudioOnly = true },
 } :: { CodeDef }
 ```
 
-`DateTime.fromUniversalTime` builds the timestamp from a UTC date, so "expires end of December" is written as a date instead of a magic number (Roblox docs). Code expiry is evaluated against the server's `os.time()`, which is UTC.
+`DateTime.fromUniversalTime` builds the timestamp from a UTC date, so "expires end of December" is written as a date instead of a magic number (Roblox docs). Code expiry is evaluated against the server's `os.time()`, which is UTC. Give every public code an end date and tell players that date: Roblox's rules ask for it.
 
 ### Live codes
 
@@ -112,7 +115,7 @@ end
 
 ```lua
 --!strict
--- ServerScriptService/Server/Services/CodeService (ModuleScript). Reviewed, not run.
+-- ServerScriptService/Server/Services/CodeService (ModuleScript)
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -143,10 +146,6 @@ local allowAttempt = RateLimiter.new(5, 5 / 60) -- burst 5, then 5 per minute
 local failures: { [Player]: { Count: number, WindowStart: number } } = {}
 local redeeming: { [Player]: boolean } = {}
 
-for _, def in CodeList do
-	staticCodes[def.Code] = def
-end
-
 local function normalise(raw: any): string?
 	if type(raw) ~= "string" or #raw > 64 then
 		return nil
@@ -158,6 +157,19 @@ local function normalise(raw: any): string?
 	return code
 end
 
+local function isCoinAmount(n: any): boolean
+	return type(n) == "number" and n >= 0 and n <= 1_000_000 and math.floor(n) == n
+end
+
+-- A typo in CodeList must not use up a code and give nothing: a broken code stays off.
+for _, def in CodeList do
+	if normalise(def.Code) == def.Code and isCoinAmount(def.Reward.Coins) then
+		staticCodes[def.Code] = def
+	else
+		warn(`[Codes] {def.Code} is switched off: check its spelling (capitals and digits) and its Coins`)
+	end
+end
+
 -- Validate a live entry: data store content is input too.
 local function parseLive(entry: any): CodeDef?
 	if type(entry) ~= "table" or type(entry.Reward) ~= "table" then
@@ -165,7 +177,7 @@ local function parseLive(entry: any): CodeDef?
 	end
 	local code = normalise(entry.Code)
 	local coins = entry.Reward.Coins
-	if not code or type(coins) ~= "number" or coins < 0 or coins > 1_000_000 or math.floor(coins) ~= coins then
+	if not code or not isCoinAmount(coins) then
 		return nil
 	end
 	return {
@@ -404,7 +416,7 @@ The typed code is never shown to any other player, so it does not need `TextServ
 
 ```lua
 --!strict
--- StarterPlayer/StarterPlayerScripts/Client/CodesController (LocalScript). Reviewed, not run.
+-- StarterPlayer/StarterPlayerScripts/Client/CodesController (LocalScript)
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -497,7 +509,7 @@ store:UpdateAsync("codes", function(old)
 	table.insert(list, {
 		Code = "LIKES50",
 		Reward = { Coins = 300 },
-		ExpiresAt = DateTime.fromUniversalTime(2026, 11, 30, 23, 0, 0).UnixTimestamp,
+		ExpiresAt = DateTime.fromUniversalTime(2027, 11, 30, 23, 0, 0).UnixTimestamp,
 	})
 	return list
 end)
@@ -512,12 +524,21 @@ Use `UpdateAsync`, not `GetAsync` then `SetAsync`, so two people adding codes at
 1. Play, open Codes, type `welcome ` (lowercase, trailing space): redeemed, 250 coins.
 2. Type it again: "You already used that code."
 3. Type `TESTCODE`: works in Studio only. On a live server it says the code does not exist.
-4. Type nine random codes quickly: rate limit message first, then the lockout message.
-5. Fill the bag (command bar, `InventoryService.Add` Apples to 999) and redeem `LAUNCH2026`: "Your bag is full", no coins added, code not marked. Make space and redeem again.
+4. Type six wrong codes quickly: the sixth says "Slow down". Then try a wrong code every 15 seconds: after the eighth wrong code you get the lockout message.
+5. Fill the bag with the Script below, play, and redeem `LAUNCH2027`: "Your bag is full", no coins added, code not marked. Delete the Script, sell the apples in the Bag window and redeem again.
 6. Set a code's `ExpiresAt` to a past date: "expired".
-7. **Global limit.** Give `TESTCODE` a `GlobalLimit = 1`, redeem with one Studio test profile, switch `TestProfileKey` and redeem again: "run out". Reset the counter with `CodeUses_v1:RemoveAsync("TESTCODE")`. Note the uses store is shared with live, so test only with Studio-only codes.
-8. **Concurrency.** Fire the remote twice in the same frame from a test script: the second returns "Already redeeming...".
+7. **Global limit.** Give `TESTCODE` a `GlobalLimit = 1`, redeem with one Studio test profile, switch `TestProfileKey` and redeem again: "run out". Reset the counter in the command bar: `game:GetService("DataStoreService"):GetDataStore("CodeUses_v1"):RemoveAsync("TESTCODE")`. Note the uses store is shared with live, so test only with Studio-only codes.
+8. **Concurrency.** Fire the remote twice in the same frame from a LocalScript, with a code that has a `GlobalLimit`: the second returns "Already redeeming...". Without a limit the first one is done right away, so the second returns "You already used that code."
 9. **Persistence.** Redeem, Stop, Play, redeem again: already used.
+
+```lua
+-- SERVER: a Script in ServerScriptService, TEST ONLY. Fills the bag with 999 apples.
+local Server = game:GetService("ServerScriptService").Server
+local InventoryService = require(Server.Services.InventoryService)
+require(Server.PlayerData).OnLoaded(function(profile)
+	InventoryService.Add(profile.Player, "Apple", 999)
+end)
+```
 
 ---
 
@@ -602,3 +623,5 @@ Use `UpdateAsync`, not `GetAsync` then `SetAsync`, so two people adding codes at
 
 ## Related
 [[Shop with Game Passes and Developer Products End to End]] · [[Systems Library]] · [[Rebirth and Prestige System End to End]] · [[Systems - Data and Purchase Guarantees]] · [[Quest Chain System End to End]] · [[Pet Hatching and Following End to End]] · [[Round-Based Minigame Loop End to End]] · [[Melee Combat System End to End]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: a warning about Roblox's rules for code rewards, new end dates, broken codes in the list are switched off, and corrected test steps.*

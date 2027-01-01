@@ -1,13 +1,15 @@
 ---
 tags: [roblox, vip-locked]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # Map Layout Rules
 
-> [!important] 🔒 VIP note
+> [!important] VIP note
 > Rules for where things go on a map: spawn, paths, landmarks, sightlines, sizes in studs, and edges, so new players always know where to go.
 >
 > The full note is in **Adam Does Roblox VIP**, along with every system with full code, the AI workflow, the prompts and the playbooks.
-> Get it here: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vip/
+> Get it here: https://adamroblox.com/vip
 
 ## What's in the full note
 - Character scale (build to this)

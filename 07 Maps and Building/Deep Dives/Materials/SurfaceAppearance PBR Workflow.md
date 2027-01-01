@@ -18,7 +18,7 @@ The map-by-map facts about `SurfaceAppearance` (what each map means, colour spac
 
 ```
 Plan (texel budget, map list)  ->  Author (Blender / Substance / CC0 source)
-   ->  Export (named files, correct convention)  ->  Import (3D Importer or manual)
+   ->  Export (named files, correct convention)  ->  Import (File > Import or manual)
    ->  Template (one SurfaceAppearance per look, stored once)
    ->  Place (clone templates onto MeshParts)  ->  Audit (script)  ->  Look-dev check
 ```
@@ -72,7 +72,7 @@ A scheme that sorts well: `<AssetName>_<Map>_<Size>.png`, for example `CrateOak_
 
 ## 4. Import: let the importer do the wiring
 
-The 3D Importer's full-release announcement lists automatic SurfaceAppearance setup when PBR textures are present in the file, and the docs say `.fbx` and `.gltf` carry PBR textures while `.obj` does not. In practice:
+The full-release announcement of the Importer (then called 3D Importer) lists automatic SurfaceAppearance setup when PBR textures are present in the file, and the docs say `.fbx` and `.gltf` carry PBR textures while `.obj` does not. In practice:
 
 | Source | What you get |
 |---|---|

@@ -222,7 +222,7 @@ The reference project used a variant of B for its settings row: the row's top pa
 
 ## 11. Testing safe areas
 
-- Use Studio's Device Emulator with a notched phone profile and both landscape orientations (the notch moves sides).
+- Use Studio's Device Simulator with a notched phone profile and both landscape orientations (the notch moves sides).
 - Turn on a temporary debug frame in each gui with `Size = UDim2.fromScale(1, 1)` and a bright translucent fill: you see exactly what area that gui thinks it owns.
 - Check with the health bar visible and hidden, and with the player list or chat toggled; the top bar region changes.
 - Check the cinematic and any full-screen transition on a notched device: those are the ones that show gaps.

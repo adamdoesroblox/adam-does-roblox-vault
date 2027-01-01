@@ -33,7 +33,7 @@ From the Roblox docs (as of October 2026):
 - `Player.PartyId` is a read-only string; empty when the player is not in a party. It is tagged not replicated, so read it on the server. React to changes with `player:GetPropertyChangedSignal("PartyId")`, which the official samples use.
 - `SocialService:GetPlayersByPartyId(partyId)` returns the connected `Player` objects **in this server** whose `PartyId` matches. It does not yield.
 - `SocialService:GetPartyAsync(partyId)` yields and returns an array of dictionaries for all members **currently in the experience, across all servers**, ordered by the time each member accepted the party invite (first element is the earliest). Each entry has `UserId`, `PlaceId`, `JobId`, `PrivateServerId` (when in a private or reserved server) and `ReservedServerAccessCode` (a legacy access code, only for reserved servers created the old way; for new work the docs point to `TeleportOptions.ReservedServerId`).
-- Studio has a **Party Simulator** in the Server and Clients test mode: it assigns test players to simulated parties, sets their `PartyId`, and makes both `SocialService` calls return simulated data.
+- Studio has a **Party Simulator** in the Server & Clients test mode: it assigns test players to simulated parties, sets their `PartyId`, and makes both `SocialService` calls return simulated data.
 
 Use the Roblox party whenever it exists: it is the group the players themselves chose, before they even loaded in. Build your own party only for things the platform party cannot express: a party formed from strangers in your lobby, a size cap tied to a mode, a guild squad that persists across sessions, or a leader role with powers. Many games do both: on join, seed the in-game party from `PartyId`, then let players edit it.
 
@@ -419,7 +419,7 @@ Do not persist parties in data stores unless the design needs a long-lived squad
 | Two members press Start at once | Two reservations, party split | `busy[partyId]` per server plus a short `UpdateAsync` lock key per party in the hash map for cross-server races |
 | Cross-play disabled console player | Can land in a different server for the same `PrivateServerId` (Roblox docs) | Show it; compare `game.MatchmakingType` if you need to explain |
 | Under-13 privacy settings | Some social features restricted (platform rules) | Never assume every member can join every server type |
-| Studio | Teleports do not work in Studio playtests (Roblox docs) | Test party logic with the Party Simulator, teleports in a published test experience |
+| Studio | `TeleportAsync` works in Test and Team Test since November 5, 2026, but `PrivateServerId` and `JobId` behave differently there (Roblox docs, updated December 29, 2026) | Test party logic with the Party Simulator and simple hops in Studio, then the whole gather in a published test experience |
 
 ## 10. When not to gather
 

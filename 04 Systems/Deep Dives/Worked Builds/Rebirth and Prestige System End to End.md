@@ -75,7 +75,7 @@ StarterPlayer
     RebirthClient (LocalScript)
 ```
 
-Enable **Game Settings > Security > Enable Studio Access to API Services** for save tests.
+Enable **Experience Settings > Security > Enable Studio Access to API Services** for save tests.
 
 ---
 
@@ -790,11 +790,13 @@ For a global board, rank by `Rebirths` or `LifetimeCoins` in an ordered store. O
 ## 8. Testing in Studio
 
 1. **Basics.** Play. Coins tick up by 1 per second; clicking adds 1 per click. At 1,000 coins, the rebirth button lights up. Rebirth: coins go to 0, the multiplier shows 1.5x, and income becomes 1.5 per tick and per click.
-2. **Bulk math.** In the server command bar, give coins:
+2. **Bulk math.** Put this Script in ServerScriptService and play again. It gives coins when you join. Don't use `require` in the command bar for this: it gets its own copy of the module, so nothing changes in the running game. Delete the Script after the tests.
    ```lua
-   local p = game.Players:GetPlayers()[1]
-   local store = require(game.ServerScriptService.Modules.PlayerStore)
-   store.Get(p).Coins = 1e6
+   -- SERVER: a Script in ServerScriptService, TEST ONLY
+   local store = require(game:GetService("ServerScriptService").Modules.PlayerStore)
+   store.OnLoaded(function(player)
+   	store.Get(player).Coins = 1e6
+   end)
    ```
    Switch to Bulk: Max. The button should show the count `RebirthMath.MaxAffordable(0, 1e6, 1000)` returns (with Growth 1.25 and Base 1000, that is 24: 24 rebirths cost about 843K, 25 would cost about 1.05M). Rebirth; you get exactly that many.
 3. **Formatting edges.** In the command bar: `print(require(game.ReplicatedStorage.Shared.RebirthMath).Format(999999))` must print `999K`, not `1000K` or `1.00M`. Also try `1e15`, `1e40`, `0/0`.
@@ -803,9 +805,9 @@ For a global board, rank by `Rebirths` or `LifetimeCoins` in an ordered store. O
    - `...:InvokeServer(-5)`, `(2.5)`, `(1e308)`, `("10")`, `({})`: all false.
    - `for i = 1, 50 do task.spawn(function() print(game.ReplicatedStorage.RebirthRemotes.RequestRebirth:InvokeServer(1)) end) end` with enough coins for exactly one rebirth: exactly one `true`.
    - `for i = 1, 1000 do game.ReplicatedStorage.RebirthRemotes.Click:FireServer() end`: coins rise by about 15, not 1,000.
-5. **Prestige.** Give yourself 25 rebirths via the command bar (`store.Get(p).Rebirths = 25`), wait one second for the income tick to publish it, then prestige. Coins and rebirths are 0, prestige 1, multiplier 2x.
+5. **Prestige.** Change the line in the test Script to `store.Get(player).Rebirths = 25` and play. Wait one second for the income tick to publish it, then prestige. Coins and rebirths are 0, prestige 1, multiplier 2x.
 6. **Persistence.** Rebirth, then stop immediately (within 2 seconds). Play again: the rebirth must be there (that is `SaveNow` plus `BindToClose`).
-7. **Corrupt data repair.** Set `store.Get(p).Coins = 0/0`, stop, play: a "Repairing Coins" warning and coins at 0.
+7. **Corrupt data repair.** Change the line in the test Script to `store.Get(player).Coins = -1e6` and play. Stop, delete the Script, play again: a "Repairing Coins" warning and coins at 0.
 
 ---
 
@@ -866,3 +868,5 @@ More: [[Economy Exploits - Dupes Races and Purchase Abuse]], [[Remote Abuse Patt
 
 ## Related
 [[Big Numbers Precision and Formatting]] · [[Power Curve]] · [[Daily Rewards System End to End]] · [[Systems Library]] · [[Codes Redemption System End to End]] · [[Melee Combat System End to End]] · [[Systems - Data and Purchase Guarantees]] · [[Weekend Build - Survival Gather, Craft and Place]] · [[Weekend Build - Arena Shooter with Server-Checked Hits]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: the test steps use a test Script instead of the command bar.*

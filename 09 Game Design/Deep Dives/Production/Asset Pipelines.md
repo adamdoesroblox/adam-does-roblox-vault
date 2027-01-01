@@ -36,7 +36,7 @@ These were measured in the reference project and cost real time before they were
 
 | Fact | Consequence | Fix |
 |---|---|---|
-| The Studio 3D importer turns a GLB 180 degrees about Y (measured) | A model whose front is Blender -Y ends up facing Roblox `LookVector` | Decide one front axis for all sources; pass the yaw fix explicitly in the installer instead of relying on defaults |
+| The Studio importer (File > Import) turns a GLB 180 degrees about Y (measured) | A model whose front is Blender -Y ends up facing Roblox `LookVector` | Decide one front axis for all sources; pass the yaw fix explicitly in the installer instead of relying on defaults |
 | Blender (x, y, z) maps to Roblox (-x, z, y) for that setup (measured) | Hand-copied coordinates land mirrored | Convert in the exporter, never by hand |
 | Imported enemy clips played turned 180 degrees | Enemies walked backwards | A clip axis fix step in the installer. See [[Enemy Import Axis Fix]] |
 | Individual meshes cannot exceed 20,000 triangles (Roblox docs) | Big creatures and landmarks must be split | Split by material or part in the exporter; the reference project's enemies ran 10,000 to 42,000 triangles across several meshes |
@@ -277,3 +277,5 @@ See [[Sound Fundamentals]] and [[Sound Design for Games]].
 
 ## Related
 [[Pipeline Design Principles]] · [[Case Study - Building a Game with AI Agents]] · [[Post-Mortem - Building a Melee Action Game]] · [[Team Roles and Workflows]] · [[Working with AI Assistants in Studio]] · [[Case Study - Instance Cleanup and Place Size]] · [[Case Study - Building LihFolk V2 with AI Agents]] · [[Release Process and Rollbacks]] · [[Case Study - Fast Join and Deferred Loading]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current Studio menu name.*

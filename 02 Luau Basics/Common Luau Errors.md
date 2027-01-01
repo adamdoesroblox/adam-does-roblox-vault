@@ -1,5 +1,7 @@
 ---
 tags: [roblox, luau-basics, errors, debugging]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # Common Luau Errors
@@ -38,7 +40,7 @@ Exact wording can change between Studio versions; the meaning stays the same.
 |---|---|---|
 | `Infinite yield possible on 'Parent:WaitForChild("Name")'` | `WaitForChild` has waited a long time and the thing hasn't appeared | Wrong name, wrong parent, or it's in a place the client can't see (ServerStorage, ServerScriptService) |
 | DataStore request was added to queue | Too many DataStore calls too fast | Save less often; don't save on every coin change |
-| Studio access to API services is off | DataStores blocked in Studio | Game Settings > Security > Enable Studio Access to API Services |
+| Studio access to API services is off | DataStores blocked in Studio | File > Experience Settings > Security > Enable Studio Access to API Services. Do this in a test copy of your game, because Studio writes to the same saves as real players |
 
 ## Syntax errors (code won't even run)
 

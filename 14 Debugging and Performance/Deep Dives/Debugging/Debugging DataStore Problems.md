@@ -212,7 +212,7 @@ What this means for debugging: it is **not** a way to attach to a live game serv
 
 ### 5.1 Studio API access
 
-DataStores in Studio require **Enable Studio Access to API Services** in Game Settings, Security (Docs). Without it, calls fail with error 403. With it, **Studio reads and writes the real live data stores** of that experience. There is no separate Studio database.
+DataStores in Studio require **Enable Studio Access to API Services** in Experience Settings, Security (Docs). Without it, calls fail with error 403. With it, **Studio reads and writes the real live data stores** of that experience. There is no separate Studio database.
 
 Consequences:
 - A play test can overwrite your own real profile with test data. Use test keys or a separate store name in Studio (for example a `"PlayerData_Studio"` store chosen when `RunService:IsStudio()`), or a separate test experience.

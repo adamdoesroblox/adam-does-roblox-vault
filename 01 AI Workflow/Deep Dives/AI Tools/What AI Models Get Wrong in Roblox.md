@@ -45,22 +45,22 @@ Labels: **Roblox docs** (Creator Hub or official announcement), **Reported** (De
 
 Run these over generated Luau before reading it in detail. Each hit is a question, not proof.
 
-| Pattern (ripgrep) | Smell |
-|---|---|
-| `(^|[^.:\w])(wait|spawn|delay)\(` | Legacy scheduler |
-| `Humanoid:LoadAnimation|humanoid:LoadAnimation` | Deprecated loader |
-| `Body(Velocity|Position|Gyro|Force|AngularVelocity|Thrust)` | Legacy body movers |
-| `FindPartOnRay|Ray\.new|Blacklist|Whitelist` | Legacy raycast |
-| `:(GetProductInfo|PlayerOwnsAsset|AwardBadge|LoadCharacter|IsInGroup|GetRankInGroup|ApplyDescription|ReserveServer)\(` | Pre-2026 names |
-| `OnServerEvent:Connect\(function\(\w+,\s*\w*(price|cost|damage|amount|reward)` | Client-trusted numbers |
-| `:SetAsync\(` near `:GetAsync\(` on the same key | Read-modify-write race |
-| `PromptProductPurchaseFinished|PromptPurchaseFinished` in a granting path | Wrong grant hook |
-| `SetPrimaryPartCFrame|\.Velocity\b|RotVelocity|:Remove\(\)` | Deprecated members |
-| `tick\(\)` | Legacy clock; wrong under Server Authority |
-| `InvokeClient` | Server can hang on a client |
-| `game\.Chat|ChatService|SayMessageRequest|OnIncomingMessage` | Legacy or soon-unsupported chat |
-| `Enum\.Font\.` | Legacy fonts |
-| `RenderFidelity` | Ignored under mesh streaming |
+Each line is a ripgrep pattern, then what it points to.
+
+- `(^|[^.:\w])(wait|spawn|delay)\(`: Legacy scheduler
+- `Humanoid:LoadAnimation|humanoid:LoadAnimation`: Deprecated loader
+- `Body(Velocity|Position|Gyro|Force|AngularVelocity|Thrust)`: Legacy body movers
+- `FindPartOnRay|Ray\.new|Blacklist|Whitelist`: Legacy raycast
+- `:(GetProductInfo|PlayerOwnsAsset|AwardBadge|LoadCharacter|IsInGroup|GetRankInGroup|ApplyDescription|ReserveServer)\(`: Pre-2026 names
+- `OnServerEvent:Connect\(function\(\w+,\s*\w*(price|cost|damage|amount|reward)`: Client-trusted numbers
+- `:SetAsync\(` near `:GetAsync\(` on the same key: Read-modify-write race
+- `PromptProductPurchaseFinished|PromptPurchaseFinished` in a granting path: Wrong grant hook
+- `SetPrimaryPartCFrame|\.Velocity\b|RotVelocity|:Remove\(\)`: Deprecated members
+- `tick\(\)`: Legacy clock; wrong under Server Authority
+- `InvokeClient`: Server can hang on a client
+- `game\.Chat|ChatService|SayMessageRequest|OnIncomingMessage`: Legacy or soon-unsupported chat
+- `Enum\.Font\.`: Legacy fonts
+- `RenderFidelity`: Ignored under mesh streaming
 
 ## Verification habits that catch the rest
 
@@ -74,7 +74,7 @@ Run these over generated Luau before reading it in detail. Each hit is a questio
 - Reviewing generated code for style while missing the trust boundary.
 - Accepting "it worked in Play Solo" as evidence.
 - Fixing deprecated calls one by one without asking why the model chose them (the surrounding code is usually from the same era).
-- Letting the model invent a limit. Take numbers from `_data/roblox_facts_2026.json` or the reference.
+- Letting the model invent a limit. Take numbers from [`roblox_facts_2026.json`](https://github.com/lihfolk-cy/v2-vault/blob/main/LihFolk%20Vault%20V2/_data/roblox_facts_2026.json) (in LihFolk's repo, not in this vault) or the reference.
 
 ## Checklist
 

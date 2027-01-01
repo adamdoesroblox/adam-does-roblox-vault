@@ -28,7 +28,7 @@ All are in the left part of the mezzanine: choose a mode in the dropdown, then p
 | **Test Here** | | Same, avatar placed in front of the camera | Jumping straight to the area you are working on |
 | **Run** | `F8` | Server simulation only, no avatar; you fly the Studio camera | Physics, NPCs, world systems, server-only logic |
 | **Server & Clients** | `F7` | A server window plus 1 to 8 client windows | Replication, multiplayer interactions, ownership |
-| **Team Test** | | A shared test session teammates can join | Testing with collaborators in Team Create |
+| **New Team Test** | | A shared test session teammates can join | Testing with collaborators in Team Create |
 
 During a test the mezzanine gains **Pause/Resume**, **Step**, **Stop** (`Shift F5`) and, in solo modes, the **Client/Server** toggle (Docs).
 
@@ -64,14 +64,14 @@ Costs: each client is a full Studio instance. Eight clients on a big place can e
 
 ## 3. Team Test
 
-With collaboration on, choose **Team Test** and press Play to start a shared session; teammates join with their Play button. Only one Team Test session runs at a time, and **End Session** kicks everyone (Docs). Team Test runs on Roblox servers, so it has real network latency, unlike local tests.
+With collaboration on, choose **New Team Test** and press Play to start a shared session. Teammates pick that session in the same dropdown and press Play to join. Since December 16, 2026 one place can run several Team Tests at the same time, one per account ([DevForum](https://devforum.roblox.com/t/5035727)). **End Session** kicks everyone in that session (Docs). Team Test runs on Roblox servers, so it has real network latency, unlike local tests.
 
 **Measured hazard.** In a shared place, someone playtesting changes what you see: server event logs fill with their actions, and a test-mode flag they set (for example a "force event" attribute) changes behaviour for everyone. In the reference project the rule became: when something odd happens, check whether someone else is playing before chasing a bug.
 
 ## 4. Device, controller and network emulation
 
 - **Device Simulator** previews screen size, pixel density, on-screen keyboard and touch for devices you do not own; it pairs with **Controller Emulator** for gamepads, VR controllers and TV remotes (Docs). Open it from the **Test** menu. See [[Responsive UI for Phone Tablet Console and PC]].
-- **Network Simulator** (beta, enabled through **File > Beta Features > New Device Simulator** as of October 2026) adds latency, jitter and packet loss per direction. Presets, as latency / jitter / loss (Docs):
+- **Network Simulator** (the **Network** button in the Device Simulator toolbar; out of beta since October 16, 2026, see the [DevForum post](https://devforum.roblox.com/t/4861695)) adds latency, jitter and packet loss per direction. Presets, as latency / jitter / loss (Docs):
 
 | Preset | Inbound | Outbound |
 |---|---|---|

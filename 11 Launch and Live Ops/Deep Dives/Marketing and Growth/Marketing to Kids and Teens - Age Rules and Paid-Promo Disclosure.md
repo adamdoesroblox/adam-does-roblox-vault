@@ -24,7 +24,7 @@ Source labels: **Roblox docs**, **Roblox announcement** (official DevForum post)
 
 ## Who can buy ads
 
-Ads Manager requires users to be 13 or older with a verified email; converting Robux to ad credits is available to users 13 and up; card payments are 18+ (Roblox docs, Ads Manager). The Engagement objective targets "age-checked highly engaged players" (Roblox docs). If a team member under 18 runs campaigns, someone over 18 handles card billing.
+Ads Manager requires users to be 13 or older with a verified email; converting Robux to ad credits is available to users 13 and up; card payments are 18+ (Roblox docs, Ads Manager). The Roblox Kids and Select goal (formerly Engagement) targets age-checked highly engaged players (Roblox docs, December 2026). If a team member under 18 runs campaigns, someone over 18 handles card billing.
 
 ## Creative rules for a young audience (rule of thumb, informed by the above)
 
@@ -98,3 +98,5 @@ Sources: https://devforum.roblox.com/t/updates-to-the-roblox-terms-of-use-april-
 
 ## Related
 [[Launch Strategy - The First Two Weeks]] · [[Roblox Communities as Your On-Platform Hub]] · [[Update Cadence and Hype Cycles]] · [[Rescuing a Weak Launch - Empty Servers, Low CCU and Relaunch Tactics]] · [[Game Trailers and Clean Footage - Capture, Freecam and Editing]] · [[Experience Description and Search Keywords]] · [[Competitor Analysis Method]] · [[A-B Testing and Experiments on Roblox]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current ad goal name.*

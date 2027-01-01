@@ -176,7 +176,7 @@ How to use it:
 2. Compare its colours against the chips: do they belong to the zone palette under this light?
 3. Check the mid-grey cube: its lit and shadow faces show your sun-to-ambient ratio at a glance.
 4. Toggle a `ColorCorrectionEffect` with `Saturation = -1` for a value check ([[Colour Scripts and Value Structure for Untextured Art]]).
-5. Repeat with each lighting preset the game uses (day, night, each zone), and in Studio's device emulator with a lower graphics quality level. Studio lets you set the quality level used in edit and play (Studio settings, rendering); check the current menu names in your version.
+5. Repeat with each lighting preset the game uses (day, night, each zone), and in Studio's Device Simulator with a lower graphics quality level. Studio lets you set the quality level used in edit and play (Studio settings, rendering); check the current menu names in your version.
 
 Delete or move the look-dev folder out of the published place (for example to `ServerStorage`) before shipping, or keep it in a separate look-dev place.
 
@@ -198,7 +198,7 @@ Delete or move the look-dev folder out of the published place (for example to `S
 | Props float on phones | Relied on shadows for contact | Bake contact darkening into colour; shadow blob meshes |
 | Neon accents wash the scene | Too much Neon area under bloom | Budget Neon; raise bloom threshold |
 | Studio Parts and imported meshes do not match | Different materials (Plastic vs SmoothPlastic) | One material rule in the style sheet; audit script |
-| Art looks great in Studio, flat in game on phones | Checked only at high quality | Check at low quality levels and in the device emulator |
+| Art looks great in Studio, flat in game on phones | Checked only at high quality | Check at low quality levels and in the Device Simulator |
 
 ## Checklist
 

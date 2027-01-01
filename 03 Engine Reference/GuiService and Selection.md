@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, ui]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # GuiService and Selection
@@ -37,7 +39,7 @@ Reference card for gamepad UI selection (which button is highlighted on console)
 | `SelectionGained` / `SelectionLost` | Events when this object gets or loses the highlight (good for hover effects on gamepad). |
 
 ## Example: open a shop with gamepad support
-`LocalScript` inside a `ScreenGui` that has a `Shop` Frame with buttons in it.
+`LocalScript` inside a `ScreenGui` that has a `Shop` Frame with two buttons in it: `BuyButton` and `CloseButton`.
 
 ```lua
 local GuiService = game:GetService("GuiService")

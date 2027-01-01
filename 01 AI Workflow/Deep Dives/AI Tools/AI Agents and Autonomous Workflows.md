@@ -67,7 +67,7 @@ These rules come from the reference project's notes. Each was added after an inc
 
 ### Studio rules
 
-1. **Edit mode only. Never start or stop Play.** The owner and other sessions play-test. If Studio is in Play, Edit calls fail ("Edit datamodel is not available in Play mode"): work offline and re-check every few minutes.
+1. **Edit mode only. Never start or stop Play.** The owner and other sessions play-test. Since December 16, 2026 an agent can edit the place while someone play-tests, but it can't save until the test stops ([DevForum](https://devforum.roblox.com/t/5035671)). On an older Studio, Edit calls fail in Play ("Edit datamodel is not available in Play mode"): work offline and re-check every few minutes.
 2. **One Studio call at a time, each under about 1.5 seconds.** Studio froze for about 25 minutes when roughly 18 heavy offline processes ran alongside in-Studio simulations. Long jobs are sliced (section 4). The budget tightened over time (earlier tools used 5 s and 3.5 s).
 3. **Never use undo in a shared place.** The undo history is shared. An undo to recover terrain went about 40 waypoints back and rolled back other sessions' changes; each `execute_luau` call adds a waypoint that wipes redo. Snapshot first instead.
 4. **Snapshot before risky edits.** Terrain: copy the region to a `TerrainRegion` first. Scripts: keep the pre-change source on disk. Objects: one safety copy, never several.

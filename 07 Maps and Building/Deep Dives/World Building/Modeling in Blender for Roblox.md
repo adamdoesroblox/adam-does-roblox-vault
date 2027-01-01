@@ -129,7 +129,7 @@ Orientation: Studio's importer turns glTF files 180 degrees about Y (measured in
 
 | Route | How | Good for | Watch out |
 |---|---|---|---|
-| Studio 3D Importer (File > Import 3D) | FBX / glTF / OBJ | One-off pieces, checking a file | Whole scenes become many unique meshes |
+| Studio Importer (File > Import) | FBX / glTF / OBJ | One-off pieces, checking a file | Whole scenes become many unique meshes |
 | Roblox Blender add-on (upload) | Uploads a collection as a package of MeshParts | Kits of 50 to 150 meshes | Token can be revoked silently; long uploads time out |
 | Bulk import then save as Package | Import once, publish as a Package | Sharing a kit across places | Package versioning discipline ([[Packages and Asset Reuse]]) |
 

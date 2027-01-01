@@ -1,5 +1,7 @@
 ---
 tags: [roblox, resources, tips]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # Tips from the Discord
 
@@ -18,7 +20,7 @@ Tell the AI to add `print()` logging to every script. When something breaks, the
 Don't clone a game 1:1. Take the core loop from a trending game and give it a new theme. Same proven gameplay, but now it's something new that stands out. More: [[Porting a Game Idea the Right Way]].
 
 ## Tip 5: Test on mobile first
-Most Roblox players are on phones. If your buttons are tiny or your UI covers the screen, they leave in seconds. Use Studio's device emulator before you publish. More: [[Phone and Tablet UI]].
+Most Roblox players are on phones. If your buttons are tiny or your UI covers the screen, they leave in seconds. Use Studio's Device Simulator before you publish. More: [[Phone and Tablet UI]].
 
 ## Tip 6: The first 30 seconds decide everything
 If a new player doesn't get what to do right away, they leave. Make the first action obvious with arrows, a big button or a quick hint. More: [[The First 30 Seconds]].

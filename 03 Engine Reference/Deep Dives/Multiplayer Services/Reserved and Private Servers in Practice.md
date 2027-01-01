@@ -216,7 +216,8 @@ The reserved-server guarantees that drive every pattern below (Roblox docs, "Tel
 - **IDs stay valid indefinitely**: if no server is running for the ID, a new one starts.
 - Set only one of `ReservedServerId`, `VipServerId` and `ServerInstanceId` per `TeleportOptions`.
 - Legacy: `ReserveServerAsync`, `ReservedServerAccessCode` and `ShouldReserveServer` are deprecated but still work, and servers created with access codes keep functioning; `TeleportAsyncResult.ReservedServerAccessCode` is filled only for those legacy teleports.
-- Teleports, and so reserved servers, do not work in Studio playtests.
+- `TeleportAsync`, including reserved servers, works in Studio's Test and Team Test since November 5, 2026 (Roblox docs, https://devforum.roblox.com/t/4977640). In Test mode `game.PrivateServerId` is always empty, so `ServerKind` reports "Public" there; in Team Test it is never empty. `VipServerId` teleports fail in both. (Updated December 29, 2026.)
+- Friends joining a friend inside a reserved server is a beta you sign places up for, live from December 14, 2026 (Roblox docs, https://devforum.roblox.com/t/5025081). Those friends skip your lobby and arrive without teleport data. If you sign up, `player.FollowUserId` tells you who they followed, and arrival checks like the ones below need a path for them.
 
 Four patterns come out of those guarantees.
 
@@ -379,7 +380,7 @@ A reserved server is the standard "holding pen" for the soft-shutdown pattern in
 
 - `ServerKind` logic can be unit-tested by injecting the three property values ([[Testing Strategies and Frameworks]]).
 - Private-server behaviour needs a published experience with private servers enabled (free is fine for a test universe). Buy one with a test account and verify owner commands, co-owner persistence and spawn scaling.
-- Reserved-server patterns need live teleports. Keep a separate private test universe so test rooms and runs never share stores with production ([[Places Universes and Experience Settings]]).
+- Studio can run the teleport itself, but anything keyed by `PrivateServerId` needs live servers. Keep a separate private test universe so test rooms and runs never share stores with production ([[Places Universes and Experience Settings]]).
 
 ## Common mistakes
 

@@ -4,7 +4,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 ---
 # Skill - Roblox Vault Research
 
-**Skill file:** merged into the router, [skills/lihfolk/SKILL.md](../skills/lihfolk/SKILL.md), in V2 2.1 to avoid loading two lookup skills (see [[Token Cost Benchmarks]]).
+**Skill file:** not included in this vault. Make your own from this note with the steps in [[Skills Start Here]] (folder name `roblox-vault-research`). Ready skills for other jobs are in [[Claude Skills Start Here]].
 
 ## What it does
 
@@ -17,7 +17,7 @@ The agent is told to:
 3. Search by note title first (titles are unique and descriptive), then grep for exact API names such as `ProcessReceipt` or `UpdateAsync`, then by front matter tags.
 4. Read headings, then the relevant sections, with the "Common mistakes" and "Checklist" sections as the fastest route to the rules.
 5. Rank sources the way the vault labels them: Roblox docs for platform facts, measured numbers from the reference project for practice, rules of thumb as advice, and unverified claims repeated as unverified.
-6. Check Open Questions - Whole Vault before quoting any limit or rule, and give both sides when it is disputed.
+6. Check the official Creator Docs before quoting any limit or rule, and give both sides when it is disputed.
 7. End with a list of the notes it used, by path.
 
 ## When to use it
@@ -41,4 +41,6 @@ AI agents are confident even when wrong. The habit of citing notes and flagging 
 - [[Skills Start Here]]
 - [[Glossary]]
 - [[Lessons Learned Index]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: replaced pointers to a skill file and a note that are not included.*
 

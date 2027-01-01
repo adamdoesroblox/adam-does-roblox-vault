@@ -260,7 +260,7 @@ Letterboxing feels wasteful on wide phones. Two alternatives: let the extra widt
 
 ### 5.3 The device pixel caveat
 
-GUI offset units on Roblox are not guaranteed to equal physical screen pixels: on high density phones the engine scales the GUI coordinate space (rule of thumb; the exact mapping is not documented as of October 2026). That means "integer scale in GUI units" can still be a fractional scale in physical pixels. In practice this matters less as the scale grows: at scale 4 or more a stray physical pixel is hard to see, while at scale 1 or 2 it is obvious. If you see uneven pixel columns on a particular phone, raise the minimum scale (design at a smaller virtual resolution) rather than chasing the device ratio. Test on a real phone, not only the Studio device emulator.
+GUI offset units on Roblox are not guaranteed to equal physical screen pixels: on high density phones the engine scales the GUI coordinate space (rule of thumb; the exact mapping is not documented as of October 2026). That means "integer scale in GUI units" can still be a fractional scale in physical pixels. In practice this matters less as the scale grows: at scale 4 or more a stray physical pixel is hard to see, while at scale 1 or 2 it is obvious. If you see uneven pixel columns on a particular phone, raise the minimum scale (design at a smaller virtual resolution) rather than chasing the device ratio. Test on a real phone, not only the Studio Device Simulator.
 
 ### 5.4 Pixel snapping the camera
 
@@ -345,3 +345,5 @@ Bulk uploading is available through Studio's Asset Manager and through Open Clou
 
 ## Related
 [[Designing VFX Textures and Flipbooks in Figma]] · [[MagicaVoxel Goxel and Blockbench Workflows Compared]] · [[SurfaceAppearance PBR Workflow]] · [[2D Collision Physics and Platformer Movement]] · [[Side-Scroller in 3D - Locking Camera and Movement to a Plane]] · [[2D Multiplayer - Server Authority and Replicating GUI Worlds]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current Studio tool name.*

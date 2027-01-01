@@ -14,7 +14,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 `Emit` defaults to 16 particles when called with no count. (from [[ParticleEmitter - Engine Reference Card]])
 
-API snapshot: member of `ParticleEmitter`, `ParticleEmitter2D`.
+API snapshot: member of `ParticleEmitter`, `ParticleEmitter2D`. On `ParticleEmitter2D` it drew nothing when we tried it in Studio on December 29, 2026. [[UI Particles and Blur]] has a burst that works.
 
 ## Key facts
 
@@ -65,3 +65,4 @@ API snapshot: member of `ParticleEmitter`, `ParticleEmitter2D`.
 
 Also mentioned in (not linked): Working with AI Assistants in Studio
 
+*Edited for this vault by Adam Does Roblox on December 29, 2026: a remark about `ParticleEmitter2D`.*

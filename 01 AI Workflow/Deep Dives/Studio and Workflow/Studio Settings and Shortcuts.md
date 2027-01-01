@@ -92,7 +92,7 @@ See [[External Tooling - Rojo Wally Selene StyLua]] for when Script Sync is enou
 
 ### Network emulation
 
-The **Network** tab of Studio Settings holds the emulation values that the beta **Network Simulator** edits (Docs). Leaving emulation on by accident makes every test feel laggy. See [[Testing Modes - Play Run and Multi-Client]].
+The **Network** tab of Studio Settings holds the emulation values that the **Network Simulator** edits (Docs). Leaving emulation on by accident makes every test feel laggy. See [[Testing Modes - Play Run and Multi-Client]].
 
 ## 3. Shortcuts worth memorising
 

@@ -14,7 +14,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 Recipes for loading and saving player data with `DataStoreService` without losing or duplicating it. They are small on purpose: a real game should combine them into one data module or use a session-locking library ([[Session Locking and Profile Libraries]]). Read [[DataStore Fundamentals]], [[Saving Correctly - Autosave and BindToClose]] and [[Data Loss Prevention and Recovery]] for the reasoning. Code is `--!strict` Luau, reviewed, not run.
 
-To test DataStores in Studio you must enable "Enable Studio Access to API Services" in Game Settings, and the place must be published (Roblox docs (as of October 2026)). Studio then reads and writes the live data of that experience, which is why recipe 11 exists.
+To test DataStores in Studio turn on "Enable Studio Access to API Services" in **File > Experience Settings > Security** (menu name updated December 29, 2026), and the place must be published (Roblox docs). Studio then reads and writes the live data of that experience, which is why recipe 11 exists. Safest: keep a separate, private test copy of your game and turn it on only there.
 
 ---
 

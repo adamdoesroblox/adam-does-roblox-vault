@@ -55,7 +55,7 @@ Use hard budgets. Writers who have a number write shorter than writers who are t
 
 The 90-character screen budget leaves headroom: translations into German, French and Portuguese commonly run 20 to 35 percent longer (rule of thumb, see [[Localization]]), so an English line that already fills two lines will overflow into three in German. Write to the budget in English so the translations still fit.
 
-**Check the longest line, not the average.** The UI must fit the worst line in the game. Keep a script that prints the five longest lines and reads them on a phone emulator, in English and in your biggest second language.
+**Check the longest line, not the average.** The UI must fit the worst line in the game. Keep a script that prints the five longest lines and read them on a phone in the Device Simulator, in English and in your biggest second language.
 
 ---
 

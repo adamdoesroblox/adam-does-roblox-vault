@@ -176,7 +176,7 @@ end
 
 ## Step 5: isolate replication
 
-Run a **local server with two clients** (Test tab, Clients and Servers). Watch the same character from three views: the owner, the other client, and the server.
+Run a **local server with two clients** (**Server & Clients** in the testing modes dropdown). Watch the same character from three views: the owner, the other client, and the server.
 
 | Owner | Other client | Server | Diagnosis |
 |---|---|---|---|

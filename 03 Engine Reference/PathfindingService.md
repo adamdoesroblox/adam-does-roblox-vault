@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, pathfinding]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # PathfindingService
@@ -35,7 +37,7 @@ Common `agentParams` keys:
 | `Costs` | Table of material names or modifier labels to a cost. Higher = avoid. `math.huge` = never. |
 
 ## Example: NPC walks to a point
-`Script` inside an NPC Model that has a `Humanoid` and `HumanoidRootPart`.
+`Script` inside an NPC Model that has a `Humanoid` and `HumanoidRootPart`. It walks to a Part named `Goal` in Workspace.
 
 ```lua
 local PathfindingService = game:GetService("PathfindingService")
@@ -89,6 +91,7 @@ walkTo(workspace:WaitForChild("Goal").Position)
 - **Listen to `Blocked`.** When a door closes or a part drops in the way, recompute if the blocked index is ahead of your current waypoint.
 - **Doors and gates:** a closed door is an obstacle, so the path goes around it. Put a `PathfindingModifier` with `PassThrough = true` inside parts the NPC is allowed to go through (like a door that opens when touched).
 - **Many NPCs:** stagger path computations so they don't all compute on the same frame.
+- **Huge maps:** Roblox is testing Improved Navigation, a new path system that uses about 90% less memory on average. It has been in early access since December 16, 2026 and works in Studio only. Players can't load a place that was saved with it, so try it in a copy, never in your live or Team Create place. NPCs that use it don't jump or climb on their own yet. Source: https://devforum.roblox.com/t/5035446
 - **Deprecated:** `FindPathAsync`, `ComputeRawPathAsync`, `ComputeSmoothPathAsync`, `Path:GetPointCoordinates`. Use `CreatePath` + `ComputeAsync` + `GetWaypoints`.
 
 ## Related

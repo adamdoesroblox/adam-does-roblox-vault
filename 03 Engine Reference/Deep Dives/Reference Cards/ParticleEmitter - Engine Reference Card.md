@@ -29,7 +29,7 @@ Spawns textured 2D particles from a BasePart or Attachment, either continuously 
 | Shape / ShapeStyle / ShapeInOut / ShapePartial | prop | `Enum.ParticleEmitterShape` / ... / number | `Box` / `Volume` / `Outward` / 1 | Emission volume when parented to a part | no |
 | Size / Transparency / Squash | prop | NumberSequence | 1 / 0 / 0 | Curves over each particle's life | no |
 | Color | prop | ColorSequence | white | Tints the texture | no |
-| Texture | prop | ContentId | built-in sparkles | Flipbooks need a 1024 x 1024 sheet | no |
+| Texture | prop | ContentId | built-in sparkles | Make flipbook sheets 1024 x 1024 (see Limits and defaults) | no |
 | LightEmission | prop | number 0-1 | 0 | 1 = additive blending (glows) | no |
 | [[LightInfluence]] | prop | number 0-1 | 0 from `Instance.new`, 1 from Studio | How much scene lighting tints particles | no |
 | Acceleration / Drag | prop | Vector3 / number | `0, 0, 0` / 0 | Gravity-like pull and slow-down | no |
@@ -45,7 +45,7 @@ Spawns textured 2D particles from a BasePart or Attachment, either continuously 
 
 - Up to 400 particles per second per emitter (100 per second on mobile), per the Particle Emitters guide.
 - Particle lifetime caps at 20 s; larger `Lifetime` values are clamped to 20.
-- `FlipbookFramerate` maxes out at 30 frames per second; flipbook textures must be 1024 x 1024.
+- `FlipbookFramerate` maxes out at 30 frames per second; make flipbook textures 1024 x 1024. Studio's warning text asks for that size, the class page only for an exact multiple of the layout, so 1024 is right in both cases.
 - `Emit` defaults to 16 particles when called with no count.
 - `LightInfluence` is 1 when inserted with Studio tools and 0 from `Instance.new`, matching [[Engine Limits, Quotas and Defaults - Cheat Sheet]].
 
@@ -60,7 +60,7 @@ Spawns textured 2D particles from a BasePart or Attachment, either continuously 
 - Avoid: copying Studio-tuned values into `Instance.new` emitters without setting `LightInfluence`. Symptom: particles look brighter or flatter than the tuned version.
 - Avoid: `Rate` above 400 or `Lifetime` above 20. Symptom: the effect is sparser or shorter than designed, and sparser still on phones.
 - Avoid: toggling `Enabled` for a one-shot hit. Symptom: a smeared trickle instead of a punch; use `Emit(n)`.
-- Avoid: a flipbook on a texture that is not 1024 x 1024. Symptom: the flipbook does not animate.
+- Avoid: a flipbook on a texture whose size does not fit the layout. Symptom: the flipbook does not animate. 1024 x 1024 always fits.
 - Avoid: `VelocitySpread` in new code. Symptom: deprecated property; use `SpreadAngle`.
 - Avoid: destroying the emitter right after `Emit`. Symptom: the burst vanishes; wait out the maximum lifetime first.
 
@@ -75,3 +75,5 @@ Source: https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter 
 
 ## Related
 [[Designing VFX Textures and Flipbooks in Figma]] · [[BillboardGui - Engine Reference Card]] · [[SoundService - Engine Reference Card]] · [[BasePart - Engine Reference Card]] · [[TweenService - Engine Reference Card]] · [[Instance - Engine Reference Card]] · [[ScrollingFrame - Engine Reference Card]] · [[Workspace - Engine Reference Card]] · [[Animator - Engine Reference Card]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: flipbook size wording.*

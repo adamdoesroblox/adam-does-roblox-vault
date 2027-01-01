@@ -38,7 +38,7 @@ Blender build ──► GLB + clips table (marker times) ──► manual import
 
 ## 2. The manual import
 
-- File > Import 3D, the GLB, rig and animations on, into Workspace. **Do not move or rotate the model afterwards**: the prepare step reads the bind pose as imported.
+- File > Import, the GLB, rig and animations on, into Workspace. **Do not move or rotate the model afterwards**: the prepare step reads the bind pose as imported.
 - The import arrives as a Model often named `Scene`. With two imports in Workspace there are two `Scene` models, so tools **identify imports by content** (bones, expected part names, an attribute you add), never `FindFirstChild("Scene")`.
 - Imported clips land in `ServerStorage.RBX_ANIMSAVES`, in a folder per model. Kit meshes may arrive renamed with a suffix (`<Name>__exp`).
 - **The importer drops GLB base colours.** Re-apply colours from a manifest, or use textures.

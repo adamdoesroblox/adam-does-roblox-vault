@@ -12,7 +12,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Content question answered or full questionnaire completed accurately
 > - Audience decision made (16+ only, or all ages with fee/Plus and evaluation)
 
-Publishing used to be "File, Publish, set to Public". Since mid 2026 it is a gated release: age checks for the creator, a content question or full questionnaire, separate audiences (Roblox 16+, Roblox Select for ages 9 to 15, Roblox Kids for ages 5 to 8) with their own requirements, and an engagement evaluation before a game reaches younger players. This note walks through the whole path from first publish to shipping updates without hurting live players. Verified against the Creator Hub "Publish games and places", "Kids and Select" and "Release game updates" pages plus the Kids and Select launch announcement **as of October 2026**. The thresholds moved several times during 2026; the docs and the announcement disagree on some of them, and both are given.
+Publishing used to be "File, Publish, set to Public". Since mid 2026 it is a gated release: age checks for the creator, a content question or full questionnaire, separate audiences (Roblox 16+, Roblox Select for ages 9 to 15, Roblox Kids for ages 5 to 8) with their own requirements, and an engagement evaluation before a game reaches younger players. This note walks through the whole path from first publish to shipping updates without hurting live players. Verified against the Creator Hub "Publish games and places", "Kids and Select" and "Release game updates" pages plus the Kids and Select launch announcement **as of October 2026**. The thresholds moved several times during 2026; the docs and the announcement disagree on some of them, and both are given. The entry threshold and ad goal names were checked again on December 29, 2026.
 
 ---
 
@@ -34,7 +34,7 @@ Publishing used to be "File, Publish, set to Public". Since mid 2026 it is a gat
    - **Playtest tab:** who can play before release. Early testers (up to 10) are always included; playtesters can be enabled for users with Playtest access (Docs).
    - **Public tab:** the Friends setting. On means only friends and Playtest users; off means anyone, subject to age and geographic restrictions (Docs).
    - Advanced: you can exclude a public game from Recommended For You (Docs). Useful for a soft launch where you want to drive traffic yourself.
-4. Answer the content question or the Maturity & Compliance Questionnaire ([[Roblox Policies Ratings and Compliance]]).
+4. Answer the content question or the full questionnaire (now called the Content Ratings Questionnaire in the docs, before that Maturity & Compliance) ([[Roblox Policies Ratings and Compliance]]).
 5. Configure monetization items, icon, thumbnails ([[Thumbnails Icons and Store Page]]), social links, and the experience's API access settings (Studio access to API services for DataStores in Studio; HTTP requests if needed).
 
 Limit: up to **5 never-before-released games per day** per creator (Docs).
@@ -65,12 +65,12 @@ Requirements apply to first releases, **updates**, Publish As to another game, a
 |---|---|---|---|
 | Publishing fee | 1,000 Robux per game, refundable if the game keeps 25 highly engaged players for 60 days without moderation | One-time refundable fee (amount not stated); refund 90 days after eligibility, or 90 days after payment if never eligible | 1,000 Robux, refundable, or 2 consecutive months of Plus/Premium |
 | Expedited review | 50,000 Robux per game; up to 48 h review; refund request after 90 days in good standing with 25 highly engaged players | 50,000 Robux | 100,000 Robux; up to 48 h |
-| Entry threshold | n/a | 250 unique plays from highly engaged, age-checked players within 60 days | 500 Highly Engaged Players to enter |
+| Entry threshold | n/a | **100** unique plays from highly engaged, age-checked players within 60 days (Roblox began lowering it from 250 on November 19, 2026: https://devforum.roblox.com/t/4820164) | 500 Highly Engaged Players to enter (first number, no longer used) |
 | Keep-eligibility threshold | 25 highly engaged players (60 days) | n/a | Lowered from 100 to 25 over the last 60 days (July 16, 2026) |
 
 Fees are not refunded if the game is permanently moderated or taken down for Community Standards violations (Docs). For a minor violation found in expedited review you fix and resubmit, and the 48-hour clock restarts.
 
-What to take from the table: the program is new and tuned frequently. **The Audience Reach dashboard in Creator Hub shows your live progress and the current threshold** (Docs); trust it over any written number, including these.
+What to take from the table: the program is new and tuned frequently. **Creator Hub, Publish Settings, Manage Audience shows your live progress and the current threshold** (Docs); trust it over any written number, including these.
 
 ### How the evaluation works (Docs)
 - **Trial phase:** the game is available only to age-checked users 16+.
@@ -83,7 +83,7 @@ What to take from the table: the program is new and tuned frequently. **The Audi
 Existing games stayed live for all ages; the Plus-or-fee requirement applies when pushing a new update. Games published with a completed questionnaire before June 16, 2026 were made playable again for 16+, and a facial age check is still required to push updates.
 
 ### What this means in practice (rule of thumb)
-- **Plan the gate into your launch.** A brand-new game is 16+ only until enough highly engaged, age-checked players play it. A game aimed at young players has a cold-start problem; small ad campaigns with the Engagement objective exist for this (Announcement), and so does expedited review for studios.
+- **Plan the gate into your launch.** A brand-new game is 16+ only until enough highly engaged, age-checked players play it. A game aimed at young players has a cold-start problem; small ad campaigns with the **Roblox Kids and Select** goal (called Engagement before) exist for this (Docs, December 2026), and so does expedited review for studios.
 - **Your first wave of players matters twice:** for retention metrics and for eligibility. Launch when the first session is good, not when the backlog is empty.
 - **Every update is a release** under these rules. If a team member's age check or 2SV lapses, they may not be able to publish. Check accounts before an update day.
 
@@ -96,7 +96,7 @@ Publishing a place does not change running servers. New servers start on the new
 
 ### Options (Docs)
 - **Do nothing:** non-disruptive; old servers empty naturally. Players can be on different versions for a long time.
-- **Restart servers:** Creator Hub, Configure, Server Management, select places, Restart Servers. The dialog lets you restart **only outdated servers** and set a **delay of 1 to 60 minutes** so players can leave on their own (bleed-off). Roblox then stops matchmaking into those servers and teleports players to updated servers; players can still reach old servers through invites or teleports.
+- **Restart servers:** Creator Hub, Monitoring, Observability, Server Management (moved there on December 7, 2026), select places, Restart Servers. The dialog lets you restart **only outdated servers** and set a **delay of 1 to 60 minutes** so players can leave on their own (bleed-off). Roblox then stops matchmaking into those servers and teleports players to updated servers; players can still reach old servers through invites or teleports.
 - Docs: if your **player data format changes**, you should probably restart.
 
 ### Version skew: the real risk
@@ -164,3 +164,5 @@ Decide before launch. Group ownership survives team changes, lets you assign rol
 
 ## Related
 [[Community Building]] · [[Refunds Chargebacks and Purchase Support]] · [[Unit Economics - ARPDAU, Payer Conversion, LTV and Ad Payback]] · [[Robux Price Points and Offer Design]] · [[Analytics and Funnels]] · [[Pricing and Store Design]] · [[Game Passes - Deep Dive]] · [[Economy Inflation Sinks and Faucets Math]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: entry threshold, dashboard path, ad goal name, questionnaire name and the Server Management path.*

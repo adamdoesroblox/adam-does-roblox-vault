@@ -56,7 +56,7 @@ Do not tween `Thickness` on text for a pulse effect either; the docs warn that i
 ## How to test
 
 1. **Test two-digit numbers, not words.** Make a test label with "10 20 60 80 88 00" and "Fast Speed Rage". Numbers with 0, 6, 8 and 9 close first; the "a" and "e" are the word tells.
-2. Test at the **smallest rendered size** the label reaches, on a phone emulator at 1x, not in the Studio viewport at desktop size.
+2. Test at the **smallest rendered size** the label reaches, on a phone in the Device Simulator at 1x, not in the Studio viewport at desktop size.
 3. Test on the **real background**. A stroke that reads on a plain panel may be needed on a busy world view; if it is, add contrast with a backing pill or `UIGradient` rather than more stroke.
 4. Squint test: blur your eyes or screenshot at 50%. If "10" looks like "1-blob", it fails.
 

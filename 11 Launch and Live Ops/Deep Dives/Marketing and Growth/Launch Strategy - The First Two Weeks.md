@@ -25,7 +25,7 @@ Three systems are forming an opinion of your game at the same time.
 | System | What it reads | Why the first two weeks matter |
 |---|---|---|
 | Recommended for You | Per-user averages from players who joined organically from Recommended: play-through rate, first-play bounce (under 60 s, 61 to 180 s), play days, playtime (capped at 60 min per user per day), co-play days, spend days (Roblox docs, as of October 2026) | Early per-user numbers decide how much retrieval shows you. A bad first week is not permanent, but it is slow to undo |
-| Kids and Select evaluation | Highly engaged, age-checked players over a 60-day window (Roblox docs, as of October 2026; the threshold has changed several times in 2026, see [[Publishing an Experience]]) | A brand-new all-ages game starts as 16+ only. Your first players are also your eligibility players |
+| Kids and Select evaluation | Highly engaged, age-checked players over a 60-day window (Roblox docs; the threshold is 100 plays since Roblox began lowering it on November 19, 2026, see [[Publishing an Experience]]) | A brand-new all-ages game starts as 16+ only. Your first players are also your eligibility players |
 | Your players' memory | First impressions, word of mouth, group membership, favourites | A player who bounced on a broken tutorial rarely comes back, even after you fix it |
 
 The key consequence: **the launch is a measurement exercise first and a growth exercise second.** You want a small, honest audience that tells you where the leaks are, then a fix, then more traffic. Pouring traffic into a leaky first session wastes the players who would have become your regulars, and (if you paid for them) your money.
@@ -126,7 +126,7 @@ This is also when you should run your first controlled experiment if your traffi
 Sponsored campaigns show your tile on Home and in search, priced through auto-bidding against a daily or lifetime budget, reported as cost per play (Roblox docs, as of October 2026). Players acquired this way **do not count in ranking signals** but can "accelerate consideration" (Roblox docs). In launch terms that means:
 
 - **Before the funnel is fixed:** a small campaign is a measurement tool. It buys you a predictable, repeatable cohort to test onboarding changes against.
-- **After the funnel is fixed:** a larger campaign brings in players who may then return, invite friends (co-play joins later can be organic), and help reach the Kids and Select threshold. The Engagement objective targets highly engaged players for that threshold and does not auto-pause when the goal is met (Roblox docs, as of October 2026).
+- **After the funnel is fixed:** a larger campaign brings in players who may then return, invite friends (co-play joins later can be organic), and help reach the Kids and Select threshold. The Roblox Kids and Select goal (formerly Engagement) targets highly engaged players for that threshold and stops automatically when it is met (Roblox docs, December 2026).
 - **Never:** a large campaign on day 0 to "get the algorithm going". It does not feed ranking directly, and it burns your budget on a first session you have not yet seen real players struggle with.
 
 Full maths in [[Sponsored Ads and Campaign Math]].
@@ -145,7 +145,7 @@ A small team ships a collection game. Numbers below are illustrative, not from a
 | 1 | Hotfix | Errors near zero | Hold content |
 | 3 | D1 for day 0 cohort known | Below hoped, 30% of players leave after the tutorial | Add a tracked "next goal" arrow |
 | 5 | Patch | Post-tutorial drop halves | Decide "healthy enough" |
-| 8 | First content: second zone tier + weekend event, new thumbnail variant | Returning players spike Saturday | Start a modest Plays campaign with a daily budget |
+| 8 | First content: second zone tier + weekend event, new thumbnail variant | Returning players spike Saturday | Start a modest All plays campaign with a daily budget |
 | 12 | Campaign CPP and D1 of ad cohort compared with organic | Ad cohort D1 lower than organic, as expected | Keep budget small; payback check in [[Sponsored Ads and Campaign Math]] |
 | 14 | Retro | | Set a 2-week update cadence |
 
@@ -209,3 +209,5 @@ Be honest in your update notes about what changed. Returning players notice sile
 
 ## Related
 [[Rescuing a Weak Launch - Empty Servers, Low CCU and Relaunch Tactics]] · [[From CTR to CCU - Impressions, Play-Through and the Discovery Loop]] · [[Click-Through Rate]] · [[Thumbnail and Icon A-B Testing - Method, Sample Size and Reading Results]] · [[Experience Description and Search Keywords]] · [[Marketing to Kids and Teens - Age Rules and Paid-Promo Disclosure]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current ad goal names, auto-stop and player threshold.*

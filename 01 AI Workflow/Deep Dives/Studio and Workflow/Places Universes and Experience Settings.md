@@ -78,7 +78,7 @@ Many settings live only in the Creator Dashboard (Docs):
 - **Audience > Access Settings**: minimum age, regions.
 - **Audience > Communication Settings**: strong language toggle (see [[Roblox Policies Ratings and Compliance]]).
 - **Configurations > Places**: per-place settings, version history and restore.
-- **Configurations > Server management**: restart servers, with **Restart only servers with outdated versions** and **Delay server restart** (1 to 60 minutes bleed-off) (Docs).
+- **Monitoring > Observability > Server Management** (until December 7, 2026: Configurations > Server management): restart servers, with **Restart only servers with outdated versions** and **Delay server restart** (1 to 60 minutes bleed-off) (Docs).
 - **Configs**: live key/value config with staging and targeting, read through `ConfigService` (see [[Global State and Live Config]]).
 - **Maturity & Compliance Questionnaire** (see [[Roblox Policies Ratings and Compliance]]).
 
@@ -200,3 +200,5 @@ Limitation (Docs): the place publishing API does not update `EditableImage`, `Ed
 
 ## Related
 [[Server Shutdowns Soft Updates and Migration]] · [[Packages and Asset Reuse]] · [[Studio Interface Tour]] · [[Command Bar and Studio Scripting]] · [[Testing Modes - Play Run and Multi-Client]] · [[Studio Settings and Shortcuts]] · [[Creator Store and Toolbox Safety]] · [[Plugins - Using and Writing]] · [[Studio Assistant and AI Tools]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: new menu path for restarting servers.*

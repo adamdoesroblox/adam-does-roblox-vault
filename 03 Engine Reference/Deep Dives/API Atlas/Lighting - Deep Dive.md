@@ -74,5 +74,5 @@ API snapshot: service, inherits `Instance`.
 ### 61 Thumbnails and CTR
 [[Making Thumbnails in Studio and Blender - Capture, Lighting and Posing]]
 
-Also mentioned in (not linked): Client-Server Model · Creator Store and Toolbox Safety · Figma Property Mapping for Roblox UI · Glossary · Hand-Painted and Stylized Texturing · Low-Poly and Stylized Modeling · MaterialService and Custom Materials · Normal Maps and Detail Baking · Open Questions - Whole Vault · Photo Mode and In-Game Screenshots with CaptureService · Pixel Art Pipeline - Aseprite to Roblox Without Blur · Reserved and Private Servers in Practice · Safe Changes in a Shared Place · Studio Interface Tour · Substance Painter and Texturing Tools · Weather Performance Budgets and Quality Tiers
+Also mentioned in (not linked): Client-Server Model · Creator Store and Toolbox Safety · Figma Property Mapping for Roblox UI · Glossary · Hand-Painted and Stylized Texturing · Low-Poly and Stylized Modeling · MaterialService and Custom Materials · Normal Maps and Detail Baking · Photo Mode and In-Game Screenshots with CaptureService · Pixel Art Pipeline - Aseprite to Roblox Without Blur · Reserved and Private Servers in Practice · Safe Changes in a Shared Place · Studio Interface Tour · Substance Painter and Texturing Tools · Weather Performance Budgets and Quality Tiers
 

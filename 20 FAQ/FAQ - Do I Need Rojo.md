@@ -1,5 +1,7 @@
 ---
 tags: [roblox, faq, tools, rojo]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # FAQ - Do I Need Rojo
 

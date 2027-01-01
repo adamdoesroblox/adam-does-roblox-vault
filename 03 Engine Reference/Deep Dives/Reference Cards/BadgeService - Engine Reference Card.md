@@ -21,7 +21,7 @@ Awards badges, checks who owns them and reads badge details such as enabled stat
 |---|---|---|---|---|---|
 | AwardBadgeAsync | method | `(userId: number, badgeId: int64) -> boolean` | - | Server scripts only; `true` when the badge was awarded | yes |
 | UserHasBadgeAsync | method | `(userId: number, badgeId: int64) -> boolean` | - | Server: any user; client: the local user only | yes |
-| CheckUserBadgesAsync | method | `(userId: number, badgeIds: {int64}) -> {int64}` | - | Up to 10 ids; returns the owned subset | yes |
+| CheckUserBadgesAsync | method | `(userId: number, badgeIds: {int64}) -> {int64}` | - | **Deprecated since December 10, 2026** (still works); use `GetUserBadgesAsync`. Up to 10 ids; returns the owned subset | yes |
 | [[GetUserBadgesAsync]] | method | `(userId: number, badgeIds: {int64}) -> {{BadgeId: int64, AwardedDate}}` | - | Up to 100 ids; includes when each was awarded | yes |
 | GetBadgeInfoAsync | method | `(badgeId: int64) -> Dictionary` | - | Briefly cached between repeated calls | yes |
 | info `Name` | field | string | - | Badge name | - |
@@ -37,6 +37,7 @@ Retired names and their replacements:
 - `UserHasBadge` -> `UserHasBadgeAsync`.
 - `IsDisabled` -> `GetBadgeInfoAsync` and read `IsEnabled`.
 - `IsLegal` always returns true; drop it.
+- `CheckUserBadgesAsync` -> `GetUserBadgesAsync` (December 10, 2026: https://devforum.roblox.com/t/5026424).
 
 ## Limits and defaults
 
@@ -57,7 +58,7 @@ Retired names and their replacements:
 ## Common mistakes
 
 - Avoid: awarding from a LocalScript. Symptom: the award fails; fire a validated remote and award on the server.
-- Avoid: calling `UserHasBadgeAsync` once per badge for a big achievement list. Symptom: the per-minute limit runs out; batch with `CheckUserBadgesAsync` or `GetUserBadgesAsync`.
+- Avoid: calling `UserHasBadgeAsync` once per badge for a big achievement list. Symptom: the per-minute limit runs out; batch with `GetUserBadgesAsync`.
 - Avoid: awarding without `pcall`. Symptom: a network failure errors the script and the reward logic after it never runs.
 - Avoid: using badge ownership as your only save. Symptom: progress returns when a player deletes the badge; record unlocks in a data store too.
 - Avoid: awarding a disabled badge. Symptom: nothing happens; check `IsEnabled` from `GetBadgeInfoAsync` during setup.
@@ -69,7 +70,7 @@ Retired names and their replacements:
 - Achievement progress saved in a data store; badges mirror it.
 - Badge ids kept in one config module.
 
-Source: https://create.roblox.com/docs/reference/engine/classes/BadgeService and https://create.roblox.com/docs/production/publishing/badges - verified 2026-10-29
+Source: https://create.roblox.com/docs/reference/engine/classes/BadgeService and https://create.roblox.com/docs/production/publishing/badges - verified 2026-10-29, `CheckUserBadgesAsync` status updated 2026-12-29
 
 ## Related
 [[MarketplaceService - Engine Reference Card]] · [[DataStoreService - Engine Reference Card]] · [[Player - Engine Reference Card]] · [[TeleportService - Engine Reference Card]] · [[Players - Engine Reference Card]] · [[MessagingService - Engine Reference Card]] · [[MemoryStoreService - Engine Reference Card]] · [[RunService - Engine Reference Card]]

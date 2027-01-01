@@ -12,7 +12,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Each window has a theme, an icon, one `go` action and a `defaultSelection`.
 > - Server owns every outcome; placeholders replaced.
 
-**LihFolk UI** is LihFolk's own design system for cartoon and simulator Roblox games. It comes with a typed Luau kit: theme tokens, components, a window controller and an icon registry. There are ready examples for the five menus every simulator needs (Shop, Codes, Rebirth, Settings, Daily Rewards) plus a buttons showcase. The skill that applies it is `skills/lihfolk-ui/` in the plugin. The exact numbers are in [[UI Spec]].
+**LihFolk UI** is LihFolk's own design system for cartoon and simulator Roblox games. It comes with a typed Luau kit: theme tokens, components, a window controller and an icon registry. There are ready examples for the five menus every simulator needs (Shop, Codes, Rebirth, Settings, Daily Rewards) plus a buttons showcase. The kit and the skill that applies it (`lihfolk-ui`) are in LihFolk's own plugin, not in this vault: https://github.com/lihfolk-cy/v2-vault The exact numbers are in [[UI Spec]].
 
 ---
 

@@ -139,8 +139,8 @@ Rule of thumb: procedural layers in `PreSimulation` almost always want `Transfor
 
 | Constructor | Order applied | Matrix |
 |---|---|---|
-| `CFrame.Angles(rx, ry, rz)` = `CFrame.fromEulerAnglesXYZ` | Z first, then Y, then X (about fixed axes), i.e. R = Rx * Ry * Rz | Common in clip tools |
-| `CFrame.fromOrientation(rx, ry, rz)` = `fromEulerAnglesYXZ` | R = Ry * Rx * Rz | What `Orientation` in the Properties panel uses |
+| `CFrame.Angles(rx, ry, rz)` = `CFrame.fromEulerAnglesXYZ` | Z first, then Y, then X (about fixed axes), i.e. `R = Rx * Ry * Rz` | Common in clip tools |
+| `CFrame.fromOrientation(rx, ry, rz)` = `fromEulerAnglesYXZ` | `R = Ry * Rx * Rz` | What `Orientation` in the Properties panel uses |
 | `cf:ToEulerAnglesXYZ()` / `ToOrientation()` | Inverses of the above | Extracting angles is ambiguous near 90 degrees on the middle axis (gimbal lock) |
 
 Pose tables in code-built clips are usually `{rx, ry, rz [, px, py, pz]}` turned into `CFrame.new(px, py, pz) * CFrame.Angles(rx, ry, rz)`. Note the translation is applied in the joint frame **before** rotation in that expression, i.e. the offset is not rotated by the joint's own rotation; that matches how the Animator lerps offsets independently of rotation.

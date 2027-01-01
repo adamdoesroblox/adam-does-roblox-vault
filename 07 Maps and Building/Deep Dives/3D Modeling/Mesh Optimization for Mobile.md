@@ -273,7 +273,7 @@ Read the result as ratios. If most groups are "used once", the world is made of 
 
 ## 8. Testing on a device
 
-The Studio Device Emulator shows layout, not performance ([[Mobile and Low-End Optimization]]). For meshes:
+The Studio Device Simulator shows layout, not performance ([[Mobile and Low-End Optimization]]). For meshes:
 
 1. Publish to a test place and join on a real mid-range phone.
 2. Stand in the densest view and the most transparent view (foliage, water, effects). Open Shift+F2 for draw calls and frame time, and the Developer Console memory tab for graphics texture memory ([[Developer Console and Stats]]).

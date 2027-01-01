@@ -194,7 +194,7 @@ Most players are on phones (Docs). Touch jumping is less precise than a keyboard
 - Keep early and mid stages inside the comfortable band.
 - Avoid jumps that require **camera control and movement at the same time** (turning mid-air around a pillar) in early stages; on touch that needs two thumbs plus a jump button.
 - Avoid obstacles that appear in the lower-left of the screen (under the thumbstick) or near the jump button.
-- Test every stage with the touch controls in the device emulator and on a real phone. See [[Responsive UI for Phone Tablet Console and PC]] and [[Testing Modes - Play Run and Multi-Client]].
+- Test every stage with the touch controls in the Device Simulator and on a real phone. See [[Responsive UI for Phone Tablet Console and PC]] and [[Testing Modes - Play Run and Multi-Client]].
 - Consider a shift-lock-style camera option for PC but never require it.
 
 ---
@@ -295,3 +295,5 @@ The ethical line: **do not tune stages to be unfair so that skips sell**. Player
 
 ## Related
 [[Obby Checkpoints and Stage Saves End to End]] · [[Genre Playbook - Puzzle and Escape Rooms]] · [[Genre Playbook - Party and Minigame Collections]] · [[Onboarding by Genre - The First Five Minutes]] · [[Genre Playbook - Racing and Driving]] · [[Genre Playbook - Tycoons]] · [[Progression and Pacing Design]] · [[Genre Playbook - Tower Defense]] · [[Genre Playbook - Combat and RPG]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current Studio tool name.*

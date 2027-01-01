@@ -18,7 +18,7 @@ Uploading is the stage that most often stays manual, and it is the one that hurt
 
 | Route | Automatable | Good for | Limits |
 |---|---|---|---|
-| Studio 3D Importer / Asset Manager | no | one-off imports, rigs, importer options | manual |
+| Studio File > Import / Asset Manager | no | one-off imports, rigs, importer options | manual |
 | Roblox's Blender add-on | partly (drive it with a queue) | many meshes from Blender | needs an interactive signed-in Blender session |
 | **Open Cloud Assets API** | fully | CI, batch images, audio, models | quotas per type; one asset per call |
 | Plugin / MCP image upload from a URL | partly | images while working in Studio | needs the file reachable over HTTP |
@@ -52,7 +52,7 @@ Supported types (Roblox docs):
 
 | assetType | Formats | Notes |
 |---|---|---|
-| Audio | `.mp3`, `.ogg`, `.wav`, `.flac` | up to 7 minutes; **100 uploads per month if ID-verified, 10 if not**; not updatable |
+| Audio | `.mp3`, `.ogg`, `.wav`, `.flac` | up to 7 minutes; **100 uploads per month if ID-verified, 10 if not**. This is the Open Cloud limit; by hand it is 2,000 or 100 per 30 days ([docs](https://create.roblox.com/docs/audio/assets)); not updatable |
 | Decal (images) | `.png`, `.jpeg`, `.bmp`, `.tga` | smaller than 8000 x 8000 px; not updatable |
 | Model | `.fbx`, `.gltf`, `.glb`, `.rbxm`, `.rbxmx` | uploads as a Model container of MeshParts, as a package |
 | Animation | `.rbxm`, `.rbxmx` | files edited outside Studio might not upload or work |
@@ -64,7 +64,7 @@ General limits: one asset per call; the docs state file content up to 20 MB for 
 Two consequences for pipelines:
 
 - **Most types cannot be updated in place.** A re-rendered icon or a re-mixed sound is a **new asset id**. Your install step must rewrite references, which is why the id map matters.
-- **Quotas are the real limit for audio.** 100 audio uploads a month is generous for hand-picked sounds and tight for synthesised banks. Design banks to reuse takes (see [[Audio Pipeline]]).
+- **Quotas are the real limit for audio.** 100 audio uploads a month is generous for hand-picked sounds and tight for synthesised banks. Design banks to reuse takes (see [[Audio Pipeline]]). Need more in one month? Import the rest by hand in Studio, which has its own, much higher limit.
 
 ## The API key
 
@@ -283,3 +283,5 @@ Because these are beta, wrap them in your own small module so endpoint changes t
 
 ## Related
 [[Blender Automation with Python]] · [[Live Content Pipeline]] · [[Batch Processing Tools in Studio]] · [[Environment and Level Pipeline]] · [[UI Asset Pipeline]] · [[Localization Pipeline]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: audio limits for Studio and for Open Cloud.*

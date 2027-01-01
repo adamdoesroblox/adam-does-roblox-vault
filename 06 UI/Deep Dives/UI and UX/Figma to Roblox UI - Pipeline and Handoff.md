@@ -16,7 +16,7 @@ A Figma frame is a picture of one moment of a menu, drawn at one screen size. A 
 
 There are two ways in:
 - through the official Figma MCP tools;
-- through a JSON export and the LihFolk converter (`skills/lihfolk-figma/tools/figma_to_roblox.py`).
+- through a JSON export and the LihFolk converter (`figma_to_roblox.py`, part of LihFolk's own plugin and not in this vault: https://github.com/lihfolk-cy/v2-vault).
 
 The note also covers the handoff rules that keep designers and scripters from overwriting each other.
 

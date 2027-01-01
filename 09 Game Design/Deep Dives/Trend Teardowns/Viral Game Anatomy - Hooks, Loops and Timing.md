@@ -170,7 +170,7 @@ The systems that recur across the section, and where the vault teaches them:
 | Remote hardening | every game | [[Anti-Exploit Start Here]], [[Rate Limiting and Abuse Prevention]] |
 | Reskin discipline | every fast follow | [[Template Reskin Checklist - One Codebase, New Game]] |
 
-The plugin's `/lihfolk:trend-game` command and the trend-game skill turn this into a 7-day plan with compliance gates.
+LihFolk's own plugin has a trend-game skill that turns this into a 7-day plan. It's not in this vault: https://github.com/lihfolk-cy/v2-vault
 
 ## Common mistakes
 

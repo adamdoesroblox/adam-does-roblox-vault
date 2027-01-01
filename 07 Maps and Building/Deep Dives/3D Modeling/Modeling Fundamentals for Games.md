@@ -76,7 +76,7 @@ These are verified against the Creator Hub (as of October 2026). Where a fact is
 | Bones/joints | frozen: scale 1,1,1, rotation 0,0,0; root at 0,0,0; no influence on the root | Docs |
 | Geometry | watertight, no exposed holes or backfaces, quads where possible, avoid n-gons, no zero-thickness faces | Docs |
 | Animation per exported model | one animation track | Docs |
-| Import formats | `.fbx`, `.obj`, `.gltf`/`.glb`; only FBX and glTF carry multiple objects, rigs, animation and vertex colours | Docs (3D Importer) |
+| Import formats | `.fbx`, `.obj`, `.gltf`/`.glb`; only FBX and glTF carry multiple objects, rigs, animation and vertex colours | Docs (Importer) |
 | Avatar body triangle budget | head 4,000; torso 1,750; each limb 1,248; 10,742 total | Docs, see [[R15 Rig Anatomy and Attachments]] |
 | Automatic mesh LOD (`RenderFidelity = Automatic`) | full detail under 250 studs, medium 250-500, lowest beyond 500 | Docs |
 | Part size per axis | 2,048 studs | Engine limit for BaseParts (rule of thumb to stay well under it) |

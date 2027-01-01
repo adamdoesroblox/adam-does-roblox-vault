@@ -108,7 +108,7 @@ Painter's viewport and Roblox's renderer differ. Roblox docs warn that brightnes
 
 1. Export textures.
 2. Either:
-   - Assign textures in Blender to the material (Principled BSDF) and export FBX/GLB with embedded textures; the 3D Importer creates the SurfaceAppearance (docs: FBX and glTF support PBR textures); or
+   - Assign textures in Blender to the material (Principled BSDF) and export FBX/GLB with embedded textures; the Importer (File > Import) creates the SurfaceAppearance (docs: FBX and glTF support PBR textures); or
    - Upload textures as images and assign them to a SurfaceAppearance in Studio by hand or with a plugin.
 3. Check in your lighting test room.
 4. Iterate. While iterating, turn off "Upload to Roblox" in the importer so you do not fill your inventory with test assets ([[3D Importer Settings Reference]]).

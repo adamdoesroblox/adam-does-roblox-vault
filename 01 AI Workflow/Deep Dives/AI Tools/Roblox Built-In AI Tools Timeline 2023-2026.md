@@ -34,9 +34,17 @@ Labels: dates from **Roblox docs**, the **DevForum**, the **Roblox newsroom**, o
 | 4 December 2025 | **StudioTestService**: plugins can start Play and Run tests and get results back | DevForum, [Introducing StudioTestService](https://devforum.roblox.com/t/introducing-studiotestservice/4116257) |
 | December 2025 | **OpenGameEval** benchmark for agentic assistants in Studio | Roblox newsroom (December 2025), cited in [[What AI Models Get Wrong in Roblox]] |
 | 21 February 2026 | Open-source MCP server gains `get_console_output`, `start_stop_play`, `run_script_in_play_mode`, `get_studio_mode`; **Assistant accepts external LLM API keys** (Anthropic, OpenAI, Google Gemini) | DevForum, [Studio MCP Server Updates and External LLM Support](https://devforum.roblox.com/t/studio-mcp-server-updates-and-external-llm-support-for-assistant/4415631) |
-| 3 April 2026 | Reference MCP repository archived; Roblox directs users to the **built-in Studio MCP server** (about 25 tools, toggled in Assistant settings) | Repo notice and Roblox docs, see [[Roblox Studio MCP Server]] |
+| 3 April 2026 | Reference MCP repository archived; Roblox directs users to the **built-in Studio MCP server** (about 25 tools at that time, toggled in Assistant settings) | Repo notice and Roblox docs, see [[Roblox Studio MCP Server]] |
 | April 2026 | "Studio Assistant & MCP Playtest Agent" beta | DevForum, cited in [[Roblox Studio Assistant]] |
 | October 2026 | Built-in MCP tool set includes generation tools (`generate_mesh`, `generate_material`, `generate_procedural_model`; `generate_texture` and `segment_mesh` seen but undocumented) | [[Roblox Studio MCP Server]] (Roblox docs plus Measured) |
+| 29 October 2026 | **Prompt-to-Avatar** (Studio beta): game characters from a text prompt, in Avatar Setup, Assistant and the Studio MCP | DevForum, [Prompt-to-Avatar](https://devforum.roblox.com/t/4964945) |
+| 30 October 2026 | **Scene Generation** (beta): an editable scene of models, textures and terrain from a prompt or picture (`/generate_scene`) | DevForum, [Introducing Scene Generation](https://devforum.roblox.com/t/4966611) |
+| 4 November 2026 | Studio MCP gets **Open Cloud access** (`open_cloud_invoke`), a permission system per game, and a skill for importing models | DevForum, [Open Cloud Access in Your MCP Client](https://devforum.roblox.com/t/4975849) |
+| 5 November 2026 | **Prompt to Animation** (Studio beta): R15 animations from text, plus Motion Rebuilder to turn R6 clips into R15 | DevForum, [Generate R15 Animations From a Prompt](https://devforum.roblox.com/t/4977709) |
+| 20 November 2026 | Studio MCP gets `video_capture`, `save_place` and `submit_feedback` | DevForum, [Video Capture, save_place, and submit_feedback](https://devforum.roblox.com/t/4998177) |
+| 3 December 2026 | Studio MCP gets more Open Cloud access and checks for avatar items | DevForum, [More Open Cloud Access and Avatar Item Validation](https://devforum.roblox.com/t/5014640) |
+| 16 December 2026 | Agents can **edit while a playtest runs**, and list, open and close places. New **MCP Permissions** page on the Studio Start Page. Agents can also start, list and join Team Tests | DevForum, [Studio Updates](https://devforum.roblox.com/t/5035671) and [More Than One Team Test](https://devforum.roblox.com/t/5035727) |
+| 18 December 2026 | **Headless Studio MCP** (early access, you have to apply): agents use Studio without a window. Not for a live game: [early access rules](https://create.roblox.com/docs/early-access-programs) | DevForum, [Headless Roblox Studio MCP](https://devforum.roblox.com/t/5038555), see [[Headless Studio with Claude]] |
 
 ---
 
@@ -50,6 +58,8 @@ Labels: dates from **Roblox docs**, the **DevForum**, the **Roblox newsroom**, o
 | "There is no way to automate playtests from a plugin" | December 2025 | StudioTestService |
 | "AI can't make meshes in Studio" | March 2025 | Cube mesh generation and MCP `generate_mesh` |
 | "Use `run_code` / `get_studio_mode`" | 2026 built-in server | `execute_luau` / `get_studio_state` |
+| "The agent can't edit while the game is in Play" | 16 December 2026 | It can edit during a playtest. It can't save until the test stops |
+| "AI can't save your place" | 20 November 2026 | `save_place` exists. Publishing still needs care, see [[Studio Permissions for Claude]] |
 
 Rule for agents: when advice names a Roblox AI tool, check its date against this table and the linked note before acting. LihFolk's `lihfolk-lookup` agent and `vault.py` will return the dated notes; prefer them to model memory for anything after the model's training cutoff.
 

@@ -14,7 +14,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 A working in-game shop from an empty place: two game passes (VIP and Double Coins) whose benefits are derived from ownership, three coin packs and a starter pack sold as developer products and granted through one idempotent `ProcessReceipt`, prices read live for each player, and a shop window that refuses to sell while the player's data is not loaded. It is built on the foundation from [[Saved Inventory End to End]] (`PlayerData`, `Net`, `InventoryService`) and uses the `Receipts` field already in its `DataTemplate`.
 
-All code is **reviewed, not run**: strict Luau written against the `MarketplaceService` reference and the Passes and Developer Products guides (Roblox docs, as of October 2026). Run the Studio tests in section 7 before shipping. Money code deserves more testing than anything else in your game.
+All code is strict Luau. It was run in Studio on December 29, 2026, with stand-ins for the data store and for purchases. Real saving and real purchases were not part of that run. Run the Studio tests in section 7 before shipping. Money code deserves more testing than anything else in your game.
 
 The reasoning behind the receipt pattern is in [[Developer Products and ProcessReceipt]] and [[Purchase Data and Receipts]]; pass mechanics in [[Game Passes - Deep Dive]]; store layout and pricing in [[Pricing and Store Design]] and [[Robux Price Points and Offer Design]]. This note assembles them into code you can paste.
 
@@ -58,7 +58,7 @@ Create the passes and products on the Creator Dashboard (Monetization, Passes / 
 
 ```lua
 --!strict
--- ReplicatedStorage/Shared/ShopConfig (ModuleScript). Reviewed, not run.
+-- ReplicatedStorage/Shared/ShopConfig (ModuleScript).
 export type Grant = {
 	Coins: number,
 	Items: { { ItemId: string, Count: number } }?,
@@ -93,7 +93,7 @@ No prices in config. Prices are set on the dashboard, can be changed without an 
 
 On join, the server asks once per pass, with retries, and publishes the answer as a player attribute (`Pass_VIP = true`). Attributes set by the server replicate to the client, and a client changing its local copy affects only its own display ([[Instances Attributes and Tags]]). Gameplay code on the server reads the attribute through `ShopService.OwnsPass`, which never yields.
 
-If the ownership call fails three times, the attribute stays unset and the server tries again a minute later. The alternative, "treat unknown as not owned forever", is how players end up paying for a pass and not getting it until they rejoin.
+If the ownership call fails three times, the attribute stays unset and the server tries again a minute later. The alternative, "treat unknown as not owned forever", is how players end up paying for a pass and not getting it until they rejoin. An answer that did arrive is not checked again: when a free trial ends, the perk stays until the player rejoins. [[Pass Free Trials]] shows how to check at every spawn.
 
 ### 4.2 The receipt handler
 
@@ -110,7 +110,7 @@ Grants must not be able to fail half-way. If the item part of a pack does not fi
 
 ```lua
 --!strict
--- ServerScriptService/Server/Services/ShopService (ModuleScript). Reviewed, not run.
+-- ServerScriptService/Server/Services/ShopService (ModuleScript).
 -- The only script in the game that assigns MarketplaceService.ProcessReceipt.
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
@@ -139,8 +139,25 @@ for _, pass in ShopConfig.Passes do
 		passesById[pass.Id] = pass
 	end
 end
+
+-- A typo in ShopConfig must not take Robux and give nothing.
+local function isGoodGrant(grant: ShopConfig.Grant): boolean
+	local coins, items = grant.Coins, grant.Items or {}
+	if type(coins) ~= "number" or coins < 0 or coins % 1 ~= 0 or (coins == 0 and #items == 0) then
+		return false
+	end
+	for _, entry in items do
+		if not ItemCatalog.Get(entry.ItemId) or type(entry.Count) ~= "number" or entry.Count < 1 or entry.Count % 1 ~= 0 then
+			return false
+		end
+	end
+	return true
+end
+
 for _, product in ShopConfig.Products do
-	if product.Id ~= 0 then
+	if not isGoodGrant(product.Grant) then
+		warn(`[Shop] {product.Key} is switched off: check its Coins and Items in ShopConfig`)
+	elseif product.Id ~= 0 then
 		productsById[product.Id] = product
 	end
 end
@@ -334,6 +351,7 @@ Details that matter:
 - **The `processing` guard.** `SaveNowAsync` yields. Without the guard, a second delivery of the same receipt arriving during that yield would see the receipt already recorded (good, no double grant) and also try to save (harmless). The guard mostly saves a redundant write, but it also protects you if you later move the record after a yield by mistake.
 - **Acknowledging an already-recorded receipt still saves.** If the first call recorded the grant in memory but the save failed, the second call must not return `PurchaseGranted` until a save succeeds. Skipping the save on "already recorded" is the subtle bug in many handlers.
 - **Receipts are pruned to 100.** A receipt is only redelivered while you keep returning `NotProcessedYet`; once acknowledged it does not come back. Keeping the last 100 ids bounds profile growth. A player making more than 100 purchases while one old receipt stays unacknowledged is not a realistic case (rule of thumb).
+- **Broken products are switched off.** A wrong `ItemId` or half a coin gives a warning as soon as you press Play. If somebody buys it anyway, the receipt waits until you fix the config.
 - **Unknown products are not acknowledged.** If you delete a product from config while receipts for it are pending, those players are not silently charged for nothing: the receipt waits, and the warning in your logs tells you to restore the entry.
 - **Wiping data keeps the receipt problem honest.** Receipts live inside the profile, so a data wipe also forgets which purchases were granted. That is correct here: the grant was wiped too. The separate-store pattern gets this wrong ([[Developer Products and ProcessReceipt]] has the production story).
 
@@ -364,7 +382,7 @@ The client prompts purchases directly: `PromptGamePassPurchase` and `PromptProdu
 
 ```lua
 --!strict
--- StarterPlayer/StarterPlayerScripts/Client/ShopController (LocalScript). Reviewed, not run.
+-- StarterPlayer/StarterPlayerScripts/Client/ShopController (LocalScript).
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -396,7 +414,7 @@ local list = make("ScrollingFrame", {
 make("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, list)
 local toast = make("TextLabel", {
 	Visible = false, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 60),
-	Size = UDim2.fromOffset(420, 40), TextWrapped = true,
+	Size = UDim2.fromOffset(420, 64), TextWrapped = true,
 }, gui)
 
 -- Prices: one cached lookup per id; failures are not cached.
@@ -494,7 +512,7 @@ local toastToken = 0
 noticeEvent.OnClientEvent:Connect(function(text: string)
 	toastToken += 1
 	local mine = toastToken
-	toast.Text = text
+	toast.Text = if toast.Visible then `{toast.Text}\n{text}` else text -- two at once: show both
 	toast.Visible = true
 	task.delay(4, function()
 		if toastToken == mine then
@@ -532,13 +550,24 @@ The last row is a general rule: an ownership check that **fails** must never be 
 Studio purchases are test purchases: the prompt says so and no Robux are charged (Roblox docs). `ProcessReceipt` runs normally.
 
 1. **Products.** Publish, create a product, paste its id, Play. Buy "500 Coins": the toast appears, coins rise by exactly 500.
-2. **Idempotency.** Callback properties cannot be read back from `MarketplaceService`, so the module exposes the handler as `ShopService.ProcessReceiptForTest`. In the command bar (server view):
-   `local f = require(game.ServerScriptService.Server.Services.ShopService).ProcessReceiptForTest; local r = {PurchaseId = "test-1", PlayerId = game.Players:GetPlayers()[1].UserId, ProductId = <id>, CurrencySpent = 0}; print(f(r)); print(f(r))`. Coins rise once; both calls return `PurchaseGranted` (each after its save, so the second takes about six seconds because of the save spacing).
-3. **Save failure.** Turn off Studio API access, buy again: the handler must return `NotProcessedYet` (the grant is in memory and recorded, but not acknowledged). Turn access back on: the next delivery or your manual call acknowledges without granting again.
-4. **Profile not ready.** Set `SimulateLoadFailure`, Play: you are kicked, and a fake receipt for your id returns `NotProcessedYet`.
+2. **Idempotency.** Callback properties cannot be read back from `MarketplaceService`, so the module exposes the handler as `ShopService.ProcessReceiptForTest`. Put the Script below in ServerScriptService and play. Coins rise once; both calls return `PurchaseGranted` (each after its save, so it takes about twelve seconds because of the save spacing). Delete the Script after the tests.
+3. **Save failure.** Put `do return false end` as the first line inside `PlayerData.SaveNowAsync` and play with the same Script: both calls return `NotProcessedYet`, and coins still rise only once. The grant is in memory and recorded, but not acknowledged. Take the line out again.
+4. **Profile not ready.** Set `SimulateLoadFailure`, Play: you are kicked and nothing is granted.
 5. **Passes.** Buy a pass in Studio: the attribute flips and the button shows Owned. Stop and Play: in Studio the test purchase does not create real ownership, so the pass is gone again. That is expected; test join-time ownership with an account that really owns the pass, in a live test server.
-6. **Full bag.** Fill uniques to 200, buy the Starter Pack: coins replace the sword, and the toast explains.
+6. **Full bag.** Fill uniques to 200 (fresh `TestProfileKey`, and the test Script from [[Saved Inventory End to End]] with 200 instead of 1), buy the Starter Pack: coins replace the sword, and the toast explains.
 7. **Multiplier.** Give yourself the attributes in the command bar (`player:SetAttribute("Pass_DoubleCoins", true)`) and earn coins through gameplay; purchased coins stay unmultiplied.
+
+```lua
+-- SERVER: a Script in ServerScriptService, TEST ONLY. Sends the same fake receipt two times.
+local PRODUCT_ID = 0 -- the id of one of your products in ShopConfig
+local Server = game:GetService("ServerScriptService").Server
+local ShopService = require(Server.Services.ShopService)
+require(Server.PlayerData).OnLoaded(function(profile)
+	local receipt = { PurchaseId = "test" .. os.time(), PlayerId = profile.Player.UserId, ProductId = PRODUCT_ID }
+	local before = profile.Data.Coins
+	print(ShopService.ProcessReceiptForTest(receipt), ShopService.ProcessReceiptForTest(receipt), profile.Data.Coins - before)
+end)
+```
 
 ---
 
@@ -593,3 +622,5 @@ Studio purchases are test purchases: the prompt says so and no Robux are charged
 
 ## Related
 [[Purchase Receipts and Purchase History in UI]] · [[AI Pitfalls - Data and Monetization]] · [[Systems - Data and Purchase Guarantees]] · [[Systems Library]] · [[Daily Rewards System End to End]] · [[Codes Redemption System End to End]] · [[Global Leaderboards End to End]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: products with a mistake in the config are switched off, messages no longer hide each other, and corrected test steps.*

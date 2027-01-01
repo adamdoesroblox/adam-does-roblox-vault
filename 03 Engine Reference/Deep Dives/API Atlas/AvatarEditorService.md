@@ -33,5 +33,5 @@ API snapshot: service, inherits `Instance`.
 [[API Renames and Deprecations 2025-2026]] · [[Avatar Context Menus Profiles and Social Surfaces]] · [[Commerce and Physical Goods]] · [[Platform Features Start Here]]
 
 ### Root notes
-[[Vault Map]] · Open Questions - Whole Vault
+[[Vault Map]]
 

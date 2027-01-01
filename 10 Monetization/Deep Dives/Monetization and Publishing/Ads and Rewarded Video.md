@@ -13,7 +13,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Availability checked right before offering; one check per play
 
 Ads touch a Roblox game in two directions:
-- **Earning from ads** shown in your game: rewarded video (the player opts in to watch a short ad for a reward) and immersive ads (ad units placed in your world).
+- **Earning from ads** shown in your game: rewarded video (the player opts in to watch a short ad for a reward), immersive ads (ad units placed in your world) and pre-roll ads (a short ad while the player joins, rolling out since December 15, 2026).
 - **Spending on ads** to bring players to your game: Ads Manager campaigns (sponsored placements and search ads).
 
 This note covers both, with the rewarded video integration in working Luau. Facts verified against the Creator Hub "Rewarded video ads" guide and the `AdService` reference **as of October 2026**. Ad programs are among the most frequently changed features on the platform; re-check eligibility before building.
@@ -191,6 +191,13 @@ Ad units (image billboards, video, portals in some formats) placed in the 3D wor
 
 The immersive ads guide has its own format specs and rules; read it before placing units. This vault does not reproduce them.
 
+### Pre-roll ads (announcement, updated December 15, 2026)
+
+A short video ad, skippable after 5 seconds, that plays while a player's device loads your game. It started with a small share of mobile players on December 15, 2026. Games that Roblox expects to need join changes get it from February 15, 2027.
+- **No setup and no opt-out.** You earn the same 70% share as other ad types, paid in Earned Robux. Paid Access games and Roblox Plus subscribers are excluded.
+- **Your game runs behind the ad.** If joining drops players straight into a round, an enemy or a timed tutorial, hold them in a neutral state until `Player.Presence` is `Enum.PlayerPresence.Connected`.
+- Code, tests and the full list of what to check: [[Pre-Roll Ads - Fix Your Join Flow]]. Source: https://devforum.roblox.com/t/5032249
+
 ---
 
 ## 5. Buying ads: Ads Manager
@@ -198,7 +205,7 @@ The immersive ads guide has its own format specs and rules; read it before placi
 You can also pay to promote your game: sponsored placements on Home and search ads, run from Ads Manager in the Creator Hub. Things that matter for planning:
 - **Recommendations only count organic players.** Engagement, retention and spending from players acquired through ads, search or friends are not used in the ranking stage of Recommended for You; ads can still speed up a game's *consideration* for recommendations (Docs, discovery page). So ads buy players and data; they do not directly buy ranking. See [[Discovery and the Algorithm]].
 - **Ads buy you a test audience.** A small campaign right after launch tells you whether your thumbnail and first five minutes work before organic traffic arrives.
-- **Kids and Select eligibility.** A beta Engagement objective targets players who count toward the highly engaged player threshold for all-ages eligibility; campaigns do not pause automatically at the threshold (Announcement, mid 2026). See [[Publishing an Experience]].
+- **Kids and Select eligibility.** The **Roblox Kids and Select** goal (called Engagement before) targets players who count toward the highly engaged player threshold for all-ages eligibility. The campaign now stops automatically when your game reaches it (Docs, December 2026). See [[Publishing an Experience]].
 - Sponsored ads are measured in ad credits and Robux; ad credits are excluded from Plus discounts (Docs).
 
 Rule of thumb: never buy ads for a game whose D1 retention you have not measured. You will pay to fill a leaky bucket.
@@ -245,3 +252,5 @@ Log each placement's offer rate, opt-in rate and post-ad session length. A place
 
 ## Related
 [[Robux Price Points and Offer Design]] · [[Unit Economics - ARPDAU, Payer Conversion, LTV and Ad Payback]] · [[Pricing and Store Design]] · [[Subscriptions and Premium Payouts]] · [[Game Passes - Deep Dive]] · [[Live Ops Events and Updates]] · [[Community Building]] · [[Paid Random Items and Odds Disclosure in Practice]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: added pre-roll ads and updated the ad goal name and auto-stop.*

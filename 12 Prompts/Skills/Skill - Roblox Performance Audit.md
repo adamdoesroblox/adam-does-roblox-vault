@@ -4,7 +4,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 ---
 # Skill - Roblox Performance Audit
 
-**Skill file:** [skills/roblox-performance-audit/SKILL.md](../skills/roblox-performance-audit/SKILL.md) (folder name `roblox-performance-audit`)
+**Skill file:** not included in this vault. Make your own from this note with the steps in [[Skills Start Here]] (folder name `roblox-performance-audit`). Ready skills for other jobs are in [[Claude Skills Start Here]].
 
 ## What it does
 
@@ -29,7 +29,7 @@ Lag, frame spikes, growing memory, phone crashes, slow joins, a huge place file,
 
 ## Disputed facts it flags
 
-The MicroProfiler shortcut (Ctrl+F6 or Ctrl+Alt+F6) and the server memory guidance (6.25 GiB plus 100 MiB per player under 50%, or about 3 GB) differ between docs pages; see Open Questions - Whole Vault.
+The MicroProfiler shortcut (Ctrl+F6 or Ctrl+Alt+F6) and the server memory guidance (6.25 GiB plus 100 MiB per player under 50%, or about 3 GB) differ between docs pages; check the current Creator Docs before you rely on either.
 
 ## Notes behind it
 
@@ -40,4 +40,6 @@ The MicroProfiler shortcut (Ctrl+F6 or Ctrl+Alt+F6) and the server memory guidan
 - [[Skills Start Here]]
 - [[Skill - Roblox Debugging]]
 - [[Skill - Roblox Asset Import]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: replaced pointers to a skill file and a note that are not included.*
 

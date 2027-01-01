@@ -14,6 +14,8 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 How LihFolk authors original R15 animations in Blender by script, checks them automatically, and exports them for Roblox. It exists because hand-wired AI keyframing tends to produce stiff, clipping "slop". Every guard below catches a specific failure seen in real test clips.
 
+The scripts and files named below (`lihanim/`, `clips/`, `LihFolk_R15.blend`) are LihFolk's own working files. They are not in this vault or in the public repo, so read this for the method. A rig you can open is in [[Skeleton Library]].
+
 ## 1. The rig
 
 - **Built from measurements, not downloads.** The default R15 block rig at scale 1 was measured read-only in Studio (joint attachment positions, part sizes; hip height 2.1924 studs), and the joint names and hierarchy follow the Creator Docs character spec (**Measured**; **Roblox docs**).
@@ -117,3 +119,5 @@ Previews show three views for sword clips: three-quarter from the front-left (th
 
 ## Related
 [[Human Swing Biomechanics]] · [[R15 Run Cycle Key Poses]] · [[Arm Twist and Grip Roll - Lessons from Baked Sword Clips]] · [[Locomotion Readability - Lessons from Blind Panels]] · [[Pipeline - Arm IK Baking and QA]] · [[Case Study - Fixing Hundreds of Attack Clips]] · [[Arm QA Metrics Reference]] · [[Spin and Whole-Body Rotation Moves]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: a note that LihFolk's own scripts and rig file are not included.*

@@ -4,7 +4,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 ---
 # Skill - Roblox Asset Import
 
-**Skill file:** [skills/roblox-asset-import/SKILL.md](../skills/roblox-asset-import/SKILL.md) (folder name `roblox-asset-import`)
+**Skill file:** not included in this vault. Make your own from this note with the steps in [[Skills Start Here]] (folder name `roblox-asset-import`), or use a ready skill from [[Claude Skills Start Here]].
 
 ## What it does
 
@@ -17,7 +17,7 @@ This skill makes an agent import models, rigs, kits and textures correctly the f
 5. **Pivots**: reset `PivotOffset` on uploaded parts, bottom-centre model pivots, `PrimaryPart.PivotOffset` when a PrimaryPart exists.
 6. **Collision**: decoration non-colliding, Box or Hull where collision is needed, PreciseConvexDecomposition only for walkable detail, invisible primitive colliders for floors.
 7. **Textures**: sized to on-screen use (256, 512 or 1024 for 5, 10 or 20 stud objects), PBR maps on `SurfaceAppearance` with OpenGL normal maps, `MaterialVariant` for parts and terrain, shared and cloned rather than re-imported.
-8. **Vault libraries**: the nine rigs in [[Skeleton Library]] and the separate LihFolk Asset Pack (original models, materials and skies; see the `lihfolk-assets` skill).
+8. **Vault libraries**: the nine rigs in [[Skeleton Library]] and the separate LihFolk Asset Pack (original models, materials and skies; not in this vault, see [[Credits and Licenses]]).
 9. **Audit**: triangle, mesh, texture, collision and pivot checks, plus a ray-grid test and walking every doorway.
 
 ## When to use it
@@ -26,7 +26,7 @@ Bringing any FBX, GLB or OBJ into Studio; using the vault's rigs, kits or textur
 
 ## Caveats it repeats
 
-The skeleton rigs were exported and checked by name and size but not yet test-imported into Studio. Texture size limits differ between docs pages (1024 for UV texture maps versus 4096), and Blender unit setup differs between the docs and common guides. Both are in Open Questions - Whole Vault.
+The skeleton rigs were exported and checked by name and size but not yet test-imported into Studio. Texture size limits differ between docs pages (1024 for UV texture maps versus 4096), and Blender unit setup differs between the docs and common guides. Check the current Creator Docs before you rely on either.
 
 ## Notes behind it
 
@@ -37,4 +37,6 @@ The skeleton rigs were exported and checked by name and size but not yet test-im
 - [[Skills Start Here]]
 - [[Blender MCP]] and [[MCP Workflows for Building Worlds]] for driving Blender and Studio from an agent
 - [[Skill - Roblox Performance Audit]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: replaced pointers to skill files and a note that are not included.*
 

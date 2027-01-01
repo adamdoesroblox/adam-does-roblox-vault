@@ -4,7 +4,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 ---
 # Skill - Roblox UI Builder
 
-**Skill file:** [skills/roblox-ui-builder/SKILL.md](../skills/roblox-ui-builder/SKILL.md) (folder name `roblox-ui-builder`)
+**Skill file:** not included in this vault. Make your own from this note with the steps in [[Skills Start Here]] (folder name `roblox-ui-builder`), or use a ready skill from [[Claude Skills Start Here]].
 
 ## What it does
 
@@ -14,7 +14,7 @@ This skill makes an agent build UI to measured rules rather than "looks fine on 
 - **Layout**: one design resolution with one clamped device `UIScale`, square things kept square with constraints, `AutomaticSize` for variable text and never with `TextScaled`, pop scales on a child `UIScale`.
 - **Input**: `Activated` everywhere, `gameProcessedEvent` respected, gamepad selection set as a menu opens, one menu at a time.
 - **Motion**: one motion module with named tokens, durations by perception band, duration scaled with the square root of screen distance, faster exits, interruption-safe hides, staggers capped at about 0.4 s.
-- **LihFolk UI**: when the game uses the [[UI Design System]] (LihFolk's own cartoon and simulator style with Shop, Codes, Rebirth, Settings and Daily Rewards menus), the agent follows the `lihfolk-ui` skill's spec and ship checks for exact sizes, colours, motion and scaling.
+- **LihFolk UI**: when the game uses the [[UI Design System]] (LihFolk's own cartoon and simulator style with Shop, Codes, Rebirth, Settings and Daily Rewards menus), the agent follows [[UI Spec]] for exact sizes, colours, motion and scaling.
 - **Accessibility**: the three `GuiService` preferences, `Largest` text tests, 4.5:1 contrast, no colour-only signals, at most three flashes per second, 44 px taps with 8 px gaps.
 - **Testing**: seven fixed viewports from 1920 x 1080 down to 667 x 375, a notched phone in both orientations, TV with a gamepad, and pass criteria of 12 px text, 44 px taps, 8 px gaps and zero overlaps. Then a real phone.
 
@@ -24,7 +24,7 @@ Building any ScreenGui, HUD or menu; fixing phone layout, notch or gamepad probl
 
 ## Disputed facts it flags
 
-The docs allow `MinTextSize` down to 9, while the reference project's floor is 12 px drawn text. The skill uses 12 px. See Open Questions - Whole Vault.
+The docs allow `MinTextSize` down to 9, while the reference project's floor is 12 px drawn text. The skill uses 12 px.
 
 ## Notes behind it
 
@@ -34,4 +34,6 @@ The docs allow `MinTextSize` down to 9, while the reference project's floor is 1
 
 - [[Skills Start Here]]
 - [[Skill - Roblox Monetization Compliance]] for prices and odds on shop screens
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: replaced pointers to skill files and a note that are not included.*
 

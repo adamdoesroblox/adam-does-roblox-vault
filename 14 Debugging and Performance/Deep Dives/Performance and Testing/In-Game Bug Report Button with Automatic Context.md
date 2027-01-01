@@ -76,7 +76,7 @@ local function submit(category: string, text: string)
 			viewport = cam and { math.floor(cam.ViewportSize.X), math.floor(cam.ViewportSize.Y) } or nil,
 		},
 		errors = recentErrors(),
-		menu = "TODO: your UI state",
+		menu = "unknown", -- put the name of the open menu here, for example "Shop"
 	})
 end
 
@@ -192,3 +192,5 @@ Group by `placeVersion` and the first error line. A new version whose reports cl
 
 ## Related
 [[Multi-Client and Device Playtesting Protocols]] · [[Debugger Breakpoints and Logging]] · [[Load and Soak Testing Servers - Long Sessions and Many Clients]] · [[Dupe Hunting Test Script - Trades, Gifts, Drops and Rejoins]] · [[Automated Luau Checks - Hook and Audit]] · [[Genre QA Passes - Test Checklists per Game Type]] · [[Multi-Client and Live Testing]] · [[Testing Time-Based Features with a Controllable Clock]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: a clear placeholder for the open menu in the client code.*

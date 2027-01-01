@@ -109,7 +109,7 @@ end
 - [ ] Overhang recomputed when the header resizes.
 - [ ] No clipping ancestor above the X; clipping lives on content frames.
 - [ ] `Pre*` attributes stored before changes; undo script tested.
-- [ ] Checked on a phone emulator in portrait and landscape.
+- [ ] Checked on a phone in the Device Simulator, portrait and landscape.
 
 
 ## Related

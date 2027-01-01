@@ -52,7 +52,7 @@ Goal: it looks like a game and has 30 to 60 minutes of content.
 
 - Content: enough zones, levels or upgrades for one hour, with a visible goal beyond it.
 - Art pass: one style, consistent palette, lighting preset ([[Stylized Lighting Recipes]]). Do not model everything; kitbash and reuse.
-- UI: shop, settings, one HUD, tested on a phone-size emulator ([[Responsive UI for Phone Tablet Console and PC]]).
+- UI: shop, settings, one HUD, tested on a phone in the Device Simulator ([[Responsive UI for Phone Tablet Console and PC]]).
 - **Start the store page on day 15**: icon draft, 3 thumbnail drafts, description draft. Iterating these over a week beats a rushed night ([[Thumbnails Icons and Store Page]]).
 - Complete the content maturity questionnaire early; unrated games are restricted (Roblox docs, content maturity page).
 - Day 21, **gate 3**: a phone playtest with a stranger, timed: join to first reward under 60 seconds, no blocking bugs in 15 minutes.

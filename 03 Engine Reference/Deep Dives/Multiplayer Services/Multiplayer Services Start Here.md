@@ -50,5 +50,5 @@ It builds on four older notes. Read them first if the services are new to you; t
 ## Conventions used in this section
 
 - Facts are labelled "Roblox docs (as of October 2026)" or "rule of thumb".
-- Code is `--!strict`, server-authoritative Luau with failure paths written out, reviewed but not run in every engine build. Teleports do not work in Studio playtests: test in a published private test universe.
+- Code is `--!strict`, server-authoritative Luau with failure paths written out, reviewed but not run in every engine build. `TeleportAsync` works in Studio's Test and Team Test since November 5, 2026 ([[Teleporting and Multi-Place Games]]). Still finish testing in a published private test universe, because server ids and VIP servers behave differently in Studio.
 

@@ -34,7 +34,7 @@ Conventions: Roblox is Y up, right-handed, and a `CFrame`'s `LookVector` is its 
 | How far along a track segment? | `(p - start):Dot(segmentDir)` | Only `segmentDir` |
 | Left or right of my facing? | `forward:Cross(toTarget).Y` sign | No |
 | Normal of a surface from 3 points | `(b - a):Cross(c - a).Unit` | Normalise the result |
-| Are two directions parallel? | `a:Cross(b).Magnitude < eps * |a||b|` | Scale the tolerance |
+| Are two directions parallel? | `a:Cross(b).Magnitude < eps * a.Magnitude * b.Magnitude` | Scale the tolerance |
 
 ---
 

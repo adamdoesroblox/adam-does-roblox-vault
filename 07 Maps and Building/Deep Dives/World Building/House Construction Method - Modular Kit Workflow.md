@@ -15,7 +15,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 This is a repeatable way to build any small building for Roblox (a cabin, cottage, medieval house, modern house, fantasy hut or shop) as modules that pass the LihFolk gate on the first draft and drop into Studio already lined up. It turns the lessons of one finished build, [[Stylised Log Cabin Worked Example]], into rules for every house. A stone cottage built afterwards from the same builders checked them: it passed every gate, with 0 floating parts, after two changes made before any review.
 
-The code is `skills/roblox-blender-modeling/scripts/lihfolk_house.py` (`import lihfolk_house as lh`), next to `lihfolk_bpy` and `lihfolk_curves`. Numbers marked **Measured** come from the cabin (blind review, gate) or the cottage test (gate only, Blender 5.2, October 2026). Everything else is a rule of thumb.
+The code is [`lihfolk_house.py`](https://github.com/lihfolk-cy/v2-vault/blob/main/skills/roblox-blender-modeling/scripts/lihfolk_house.py) in LihFolk's repo, not in this vault (`import lihfolk_house as lh`), next to `lihfolk_bpy` and `lihfolk_curves`. Numbers marked **Measured** come from the cabin (blind review, gate) or the cottage test (gate only, Blender 5.2, October 2026). Everything else is a rule of thumb.
 
 ## 1. Brief: scale from the avatar first
 

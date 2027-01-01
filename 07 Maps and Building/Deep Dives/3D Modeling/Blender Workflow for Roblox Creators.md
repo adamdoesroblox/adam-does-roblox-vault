@@ -299,7 +299,7 @@ Full settings and the reasons are in [[Exporting FBX vs GLB]] and [[Exporting an
 | Animation | Off unless exporting clips | Bake Animation off unless exporting clips |
 
 ```python
-# Export the selected objects as GLB for Studio's 3D Importer.
+# Export the selected objects as GLB for Studio's Importer (File > Import).
 import bpy
 bpy.ops.export_scene.gltf(
     filepath="//export/Crate.glb", export_format='GLB',

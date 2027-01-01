@@ -13,8 +13,8 @@ Nine starter rigs you can import, animate and reskin. Each folder in this sectio
 
 | File | Use it for |
 |---|---|
-| `.fbx` | Roblox Studio's 3D Importer, or any other engine |
-| `.glb` | Roblox Studio's 3D Importer, web viewers, Three.js |
+| `.fbx` | Roblox Studio's Importer, or any other engine |
+| `.glb` | Roblox Studio's Importer, web viewers, Three.js |
 | `.blend` | Editing in Blender: the armature, the bone names and one box mesh per bone |
 
 ![[00 Skeleton Library - Overview.png]]
@@ -34,14 +34,14 @@ Nine starter rigs you can import, animate and reskin. Each folder in this sectio
 | Weapon_Flail | 8 | Flails, chains, whips: six links between Handle and Head | [[Weapon_Flail - Rig Sheet.png]] |
 
 ## How they are built
-- **Scale:** 1 Blender unit = 1 stud. In the Roblox 3D Importer set the file dimensions to studs.
+- **Scale:** 1 Blender unit = 1 stud. In the Roblox Importer set the file dimensions to studs.
 - **Facing:** characters face -Y in Blender, which is forward in Roblox after export. Left is +X.
 - **Rigid parts:** each box is 100% weighted to one bone, like Roblox's own R6 / R15 bodies. Swap a box for your own mesh, keep the bone name, and the rig still works.
 - **Roots:** characters have a `HumanoidRootPart` (R6 / R15) or `RootPart` bone with no mesh. Weapons use `Handle` as the root and grip, so the model drops straight into a Tool.
 - **Names:** the R15 rig uses the exact R15 names (UpperTorso, LeftUpperArm, RightFoot...). Renaming them breaks the importer's Humanoid setup.
 
 ## Importing into Roblox Studio
-1. File > Import 3D, pick the `.fbx` or `.glb`.
+1. File > Import, pick the `.fbx` or `.glb`.
 2. Set the file dimensions to studs. For R6 / R15, set the rig type to match. For creatures and weapons, import it as a rigged model.
 3. Check the joints in the Explorer: one Bone per bone, or Motor6Ds if you rebuild it as parts.
 4. Animate with the Animation Editor, or with Blender and export the clip (see [[Animation Start Here]]).

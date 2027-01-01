@@ -38,6 +38,3 @@ API snapshot: member of `MaterialVariant`, `TerrainDetail`.
 ### 44 Materials and Surfaces
 [[MaterialService and Custom Materials]] · [[Materials and Surfaces Start Here]] · [[Stylised vs Realistic Material Pipelines]] · [[Terrain Materials and Painting]] · [[Tiling Trim Sheets and Decal Tricks]]
 
-### Root notes
-Open Questions - Whole Vault
-

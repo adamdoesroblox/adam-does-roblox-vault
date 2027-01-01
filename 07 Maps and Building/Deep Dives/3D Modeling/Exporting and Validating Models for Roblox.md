@@ -12,7 +12,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Normals outward; no internal faces; triangles within limit.
 > - One UV map, one material; textures embedded or uploaded.
 
-The last mile from Blender to a working MeshPart is where good models go wrong: the wrong scale, a pivot floating 12 studs above a tree, a sword that faces sideways, a collider that blocks a doorway, a texture that silently did not come through, 400 meshes uploaded to the wrong owner. This note is a pre-export checklist, the export settings that matter, what the 3D Importer and upload add-ons do to pivots and axes, collision fidelity and `AssetService:CreateMeshPartAsync`, and a Studio validation script you can run on every import. Specs from the Creator Hub (checked October 2026); "measured" items are from one production game, the reference project, which imported and uploaded thousands of meshes.
+The last mile from Blender to a working MeshPart is where good models go wrong: the wrong scale, a pivot floating 12 studs above a tree, a sword that faces sideways, a collider that blocks a doorway, a texture that silently did not come through, 400 meshes uploaded to the wrong owner. This note is a pre-export checklist, the export settings that matter, what the Importer and upload add-ons do to pivots and axes, collision fidelity and `AssetService:CreateMeshPartAsync`, and a Studio validation script you can run on every import. Specs from the Creator Hub (checked October 2026); "measured" items are from one production game, the reference project, which imported and uploaded thousands of meshes.
 
 Importer options in full: [[3D Importer Settings Reference]]. Format choice: [[Exporting FBX vs GLB]]. Rigs: [[Importing Models and Rigs]].
 
@@ -196,7 +196,7 @@ rebuildCollider(workspace.Arena.Floor :: MeshPart, Enum.CollisionFidelity.Precis
 
 | Route | When | Notes |
 |---|---|---|
-| 3D Importer with Upload on | One-off assets | Creator must match the experience owner |
+| File > Import with Upload to Roblox on | One-off assets | Creator must match the experience owner |
 | Roblox's official Blender plugin | Frequent pushes from Blender | Roblox docs describe it as an open-source Open Cloud implementation that sends objects from Blender to Studio |
 | Open Cloud scripts | Batches of hundreds | See [[Asset Upload Automation with Open Cloud]] |
 | Packages | Kits installed into several places | Upload once, update everywhere ([[Packages and Asset Reuse]]) |

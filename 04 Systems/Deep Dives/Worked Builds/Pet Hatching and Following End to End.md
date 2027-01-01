@@ -80,7 +80,7 @@ StarterPlayer
 
 Pet model rules: a few parts or one MeshPart, a `PrimaryPart`, pivot at the bottom centre. Part count matters: 30 players with 3 pets is 90 models moved every frame on every client (see [[Art Budgets - Triangles Draw Calls Memory]]).
 
-Enable **Game Settings > Security > Enable Studio Access to API Services** for save tests.
+Enable **Experience Settings > Security > Enable Studio Access to API Services** for save tests.
 
 ---
 
@@ -1043,7 +1043,7 @@ UI notes: `Grid` uses a `UIGridLayout` sorted by `LayoutOrder`. Past roughly 200
 1. **First join.** Play. Coins show 500. Walk to the egg, hold the prompt. A reveal pops up, coins drop by 100, the inventory shows one pet.
 2. **Odds sanity.** Copy `rollPet` into the server command bar, call it 10,000 times on `BasicEgg` and count the results: expect roughly Dog 6,000, Cat 3,000, Bunny 900, Dragon 100. A big deviation means a bug in the loop, not bad luck.
 3. **Following.** Equip three pets. Walk, jump, climb stairs. Walking pets hug the ground, the Dragon floats. Move your character far away with the Move tool in the server view: pets snap, not streak.
-4. **Two clients.** Test > Clients and Servers, 2 players. Each must see the other's pets. Have player 2 join after player 1 equipped: player 2 must still see them.
+4. **Two clients.** Pick **Server & Clients** in the dropdown next to Play, with 2 clients. Each must see the other's pets. Have player 2 join after player 1 equipped: player 2 must still see them.
 5. **Abuse from the command bar** (client view):
    - `game.ReplicatedStorage.PetRemotes.Equip:FireServer("p999", true)` (not owned): no change.
    - `...Equip:FireServer({}, "yes")`: ignored.

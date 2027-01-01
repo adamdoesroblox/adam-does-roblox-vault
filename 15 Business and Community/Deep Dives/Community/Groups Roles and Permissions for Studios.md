@@ -186,6 +186,7 @@ Rules of thumb:
 - Remove off-platform access (Discord roles, repositories, shared drives).
 
 **Incidents:**
+
 | Incident | First hour |
 |---|---|
 | A member account is compromised | Remove its roles from the owner account; rotate keys and secrets; check audit log for publishes and payouts; roll back the place if needed ([[Release Process and Rollbacks]]) |

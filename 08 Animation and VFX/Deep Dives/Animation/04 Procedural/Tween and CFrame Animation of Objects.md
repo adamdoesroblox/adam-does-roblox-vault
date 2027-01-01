@@ -59,6 +59,7 @@ local function makeLid(base: BasePart, lid: BasePart)
 	-- the lid's pose relative to the hinge, captured closed: Lid = Hinge * Rx(angle) * rest
 	local rest = hinge.WorldCFrame:Inverse() * lid.CFrame
 	local angle = Instance.new("NumberValue")
+	angle.Parent = lid -- without a parent, Roblox can delete it before the lid has stopped
 	angle.Changed:Connect(function(deg: number)
 		lid.CFrame = hinge.WorldCFrame * CFrame.Angles(-math.rad(deg), 0, 0) * rest
 	end)
@@ -278,3 +279,5 @@ Related: [[UI and GUI Animation]], [[Procedural Animation]], [[Performance and M
 
 ## Related
 [[TweenService - Engine Reference Card]] · [[Procedural Weapon Motion]] · [[Look-At Aim and Head Tracking]] · [[Weapon Rig Player]] · [[Springs Damping and Smoothing]] · [[Multi-Bone IK - FABRIK and CCD]] · [[Rigs and Joints]] · [[Motor6D Math and CFrame Composition]] · [[Snippets - Enemy Client Animator]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: the angle value of the lid now has a parent, so the lid always finishes its move.*

@@ -41,6 +41,3 @@ API snapshot: class, inherits `Constraint`.
 ### 46 Resource Library
 [[Official Docs - Physics]]
 
-### Root notes
-Open Questions - Whole Vault
-

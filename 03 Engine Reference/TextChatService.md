@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, chat]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # TextChatService
@@ -13,6 +15,30 @@ Reference card for Roblox's in-game text chat: chat tags, system messages, bubbl
 - Custom slash commands (`/spectate`, `/help`).
 
 The old Lua chat system (the `Chat` service with `ChatVersion = LegacyChatService`) is retired. Only use TextChatService.
+
+## Big change coming: scripts will not see chat text any more
+Roblox calls this platform-integrated chat. Checked December 29, 2026.
+
+| When | What happens |
+|---|---|
+| Now | You can turn it on yourself and test. |
+| February 2027 | Turned on for every game. You can still turn it off for a while. |
+| May 2027 | Always on. No way to turn it off. |
+
+When it is on, `TextChatMessage.Text`, `.Translation` and `.PrefixText` are empty strings for scripts, and `SendAsync`, `OnIncomingMessage` and `Player.Chatted` are no longer supported. So `[VIP]` tags made with `PrefixText` (like the example below) and home-made chat windows, chat logs and word filters stop working.
+
+| You have | Move to |
+|---|---|
+| The normal Roblox chat, no chat scripts | Nothing to do. |
+| Chat commands (`/help`) | `TextChatCommand`. It keeps working. |
+| Your own chat window | `TextChannelWindow`, with `Target` set to a TextChannel. |
+| Scripts that send ready-made messages for players | Quick Words. |
+| Tags like `[VIP]` in front of names | Role badges, planned for February 2027. Nothing to switch to before that. |
+| System messages, bubble chat styling | Nothing to do. `DisplaySystemMessage` and `OnBubbleAdded` stay. |
+
+**Test your game now:** in Studio, click **TextChatService** in the Explorer, set **PlatformIntegratedChat** to **Enabled** in Properties (a script can't set it), press Play, type in chat, and read the Output for warnings. Set it back to what it was if your tags still need the old way.
+
+Sources: https://devforum.roblox.com/t/4948433 and https://create.roblox.com/docs/chat/platform-integrated-chat
 
 ## Main pieces
 
@@ -34,6 +60,8 @@ The old Lua chat system (the `Chat` service with `ChatVersion = LegacyChatServic
 `TextChatMessage` fields you'll use: `Text`, `PrefixText` (the name part), `TextSource` (has `UserId`), `TextChannel`, `Status`.
 
 ## Example: [VIP] chat tag
+Works only while platform-integrated chat is **off**. It stops working when that is turned on (automatic in February 2027, see above), so don't build something big on it.
+
 `LocalScript` in `StarterPlayerScripts`. The server sets `player:SetAttribute("IsVIP", true)` for pass owners.
 
 ```lua
@@ -61,7 +89,7 @@ local channel = TextChatService:WaitForChild("TextChannels"):WaitForChild("RBXSy
 channel:DisplaySystemMessage("<font color='#7FD1FF'>Round starting in 10 seconds!</font>")
 ```
 
-Chat command (server `Script`; create a `TextChatCommand` with `PrimaryAlias = "/help"` inside TextChatService in Studio):
+Chat command (server `Script`; create a `TextChatCommand` named `HelpCommand` with `PrimaryAlias = "/help"` inside TextChatService in Studio):
 
 ```lua
 local TextChatService = game:GetService("TextChatService")
@@ -78,7 +106,7 @@ end)
 - **`OnIncomingMessage` must return quickly** and must not yield. Read cached values (attributes), never call web APIs there.
 - **Change `PrefixText` through the returned `TextChatMessageProperties`,** not by editing `message` directly.
 - **`DisplaySystemMessage` is client only.** The server must tell clients (RemoteEvent) to show it.
-- **Chat messages are filtered automatically.** But any *other* player-written text you show to others (pet names, sign text, trade notes) must be filtered by you on the server with `TextService:FilterStringAsync`, then `GetNonChatStringForBroadcastAsync()`. Showing unfiltered text breaks Roblox rules.
+- **Chat messages are filtered automatically.** But any *other* player-written text you show to others (pet names, sign text, trade notes) must be filtered by you on the server with `TextService:FilterStringAsync`, then `GetNonChatStringForBroadcastAsync()`. Showing unfiltered text breaks Roblox rules. Also let each player change that kind of text only once per minute, and never use it as a second chat.
 - **Rich text** (`<font color>`, `<b>`) works in prefixes and system messages. Never put raw player text inside rich text tags without escaping it.
 - **Some players can't chat** (age or parent settings). Don't make chat required to play.
 - **Commands:** check permissions on the server inside `Triggered` (for example admin-only commands). Anyone can type the alias.
@@ -89,3 +117,4 @@ end)
 - [[Attributes]]
 - [[Players Service]]
 - [[Never Trust the Client]]
+- [[What Changed on Roblox - December 2026]]

@@ -29,7 +29,7 @@ Published but not restarted is a real state that lasts: old servers keep running
 
 ### Restarting servers
 
-As of October 2026 the Creator Hub flow is: the experience, then Configure, Server management, select places, **Restart Servers**, with two options: **"Restart only servers with outdated versions"** (docs recommend it) and **"Delay server restart"** by 1 to 60 minutes so players can leave on their own ("server bleed-off"). Players are teleported to the new version, and players from one old server go to the same new server. Servers being shut down get the `DataModel.ServerRestartScheduled` event, which you can use to show a warning. Menu labels change; check [[Publishing an Experience]] and the current docs.
+The Creator Hub flow is: the experience, then Monitoring, Observability, Server Management (it moved there on December 7, 2026, from Configurations), select places, **Restart Servers**, with two options: **"Restart only servers with outdated versions"** (docs recommend it) and **"Delay server restart"** by 1 to 60 minutes so players can leave on their own ("server bleed-off"). Players are teleported to the new version, and players from one old server go to the same new server. Servers being shut down get the `DataModel.ServerRestartScheduled` event, which you can use to show a warning. Menu labels change; check [[Publishing an Experience]] and the current docs.
 
 Rule of thumb: restart outdated servers with a short delay when the update changes saved data, remotes, or anything the client and server must agree on. Let servers bleed off naturally for content-only updates.
 
@@ -228,3 +228,5 @@ Rule of thumb for a small team: release small and often, with one theme per rele
 
 ## Related
 [[Build Test and Release Pipeline]] · [[Post-Mortem - Building a Melee Action Game]] · [[Disaster Recovery for a Roblox Game - Places, Code, Assets, Data and Accounts]] · [[Planning and Scoping a Roblox Game]] · [[Case Study - Instance Cleanup and Place Size]] · [[Team Roles and Workflows]] · [[Ship a Game in 30 Days - Week-by-Week Plan for a Solo Dev]] · [[Case Study - Enemy Roster Rebuild]] · [[Working with AI Assistants in Studio]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: new menu path for restarting servers.*

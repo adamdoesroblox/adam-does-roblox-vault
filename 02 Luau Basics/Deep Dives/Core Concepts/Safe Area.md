@@ -24,7 +24,7 @@ Roblox handles this through `ScreenGui.ScreenInsets`: `CoreUISafeInsets` keeps c
 2. **Thumb reach is a second safe area.** On phones the bottom corners are easiest to reach and the top centre is hardest. The jump button and the default thumbstick own the bottom corners; do not put your own buttons on top of them.
 3. **Orientation changes the shape.** A notch is on the left or right depending on which way the phone is turned. Test both landscape directions, not only one.
 4. **Text near the edge clips first.** Even inside the safe area, leave a margin of a few percent so text does not touch rounded corners.
-5. **Studio's device emulator is a start, not proof.** Test on a real notched phone before release.
+5. **Studio's Device Simulator is a start, not proof.** Test on a real notched phone before release.
 
 ## Tiny example
 

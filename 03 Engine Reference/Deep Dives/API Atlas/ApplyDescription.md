@@ -44,6 +44,3 @@ API snapshot: member of `Humanoid`; flagged deprecated.
 ### 62 Engine Reference Cards
 [[Humanoid - Engine Reference Card]]
 
-### Root notes
-Open Questions - Whole Vault
-

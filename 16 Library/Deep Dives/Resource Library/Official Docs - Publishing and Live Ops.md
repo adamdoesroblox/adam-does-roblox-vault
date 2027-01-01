@@ -65,7 +65,7 @@ Every link below goes to a first-party source: the Roblox Creator Hub, official 
 
 ## Settings and publishing
 
-### Game settings
+### Experience Settings
 - https://create.roblox.com/docs/projects/configure-experiences
 - https://create.roblox.com/docs/studio/experience-settings
 - https://create.roblox.com/docs/studio/game-settings
@@ -111,3 +111,8 @@ Every link below goes to a first-party source: the Roblox Creator Hub, official 
 ### Seasonal updates
 - https://create.roblox.com/docs/production/promotion/experience-events
 - https://create.roblox.com/docs/production/promotion/events-platform
+
+## Related
+[[Resource Library Start Here]] · [[Publishing an Experience]] · [[Update Day Checklist]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current Studio menu name.*

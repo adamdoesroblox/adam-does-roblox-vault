@@ -36,5 +36,5 @@ API snapshot: service, inherits `Instance`.
 ### 49 Roblox Platform Features
 [[API Renames and Deprecations 2025-2026]]
 
-Also mentioned in (not linked): Open Questions - Whole Vault · Replication and Ownership · Snippets - Building and Sampling Clips · Studio Tooling Architecture · Testing Animations in Studio · Testing Modes - Play Run and Multi-Client · Troubleshooting Table · Weapon Rig Player · Weapon and Combat Animation · What AI Models Get Wrong in Roblox
+Also mentioned in (not linked): Replication and Ownership · Snippets - Building and Sampling Clips · Studio Tooling Architecture · Testing Animations in Studio · Testing Modes - Play Run and Multi-Client · Troubleshooting Table · Weapon Rig Player · Weapon and Combat Animation · What AI Models Get Wrong in Roblox
 

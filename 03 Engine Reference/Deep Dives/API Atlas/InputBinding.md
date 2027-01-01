@@ -47,6 +47,3 @@ API snapshot: class, inherits `Instance`.
 ### 62 Engine Reference Cards
 [[ContextActionService - Engine Reference Card]] · [[UserInputService - Engine Reference Card]]
 
-### Root notes
-Open Questions - Whole Vault
-

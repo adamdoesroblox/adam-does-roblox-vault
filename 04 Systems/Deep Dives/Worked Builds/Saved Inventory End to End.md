@@ -14,7 +14,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 This build starts from an empty place and ends with a saved, session-locked inventory: stackable items (potions, ores) and unique items (a sword with its own level), a coin balance, equip and sell actions over a validated remote, a grid UI, and a tool that appears in the player's hand when they equip a weapon. It is also the **foundation build** for this folder: the data layer, the remote helper and the rate limiter written here are reused by [[Daily Rewards System End to End]], [[Shop with Game Passes and Developer Products End to End]], [[Codes Redemption System End to End]] and [[Global Leaderboards End to End]]. Build this one first.
 
-All code below is **reviewed, not run**. It is written in strict Luau against the APIs as documented on create.roblox.com (as of October 2026), but nobody has pressed Play on this exact text. Expect a typo-level fix or two, and test it the way the testing section describes before trusting it with real players.
+All code below is strict Luau. It was run in Studio on December 29, 2026, with a stand-in for the data store. Real saving was not part of that run, so test it the way the testing section describes before trusting it with real players.
 
 The deep reasoning behind each choice lives in other notes. This note is the assembled version: [[DataStore Fundamentals]], [[Session Locking and Profile Libraries]], [[Saving Correctly - Autosave and BindToClose]], [[Data Schema Design and Migrations]], [[Tools and Inventory Systems]], [[Server Authority and Validation]].
 
@@ -62,7 +62,7 @@ StarterPlayer
 
 The rule behind the layout (see [[Project Structure and Bootstrapping]]): one `Script` on the server (`Main`) and one `LocalScript` per client feature; everything else is a `ModuleScript` required in a known order. Item definitions live in `ReplicatedStorage` because the client needs names and icons. Tools live in `ServerStorage` because the client must never be able to clone them itself.
 
-Turn on **Game Settings, Security, Enable Studio Access to API Services** (Roblox docs) or every data store call in Studio fails with an error.
+Turn on **Experience Settings, Security, Enable Studio Access to API Services** (Roblox docs) or every data store call in Studio fails with an error.
 
 ---
 
@@ -74,7 +74,7 @@ The server creates remotes on demand; the client waits for them. No remote is pl
 
 ```lua
 --!strict
--- ReplicatedStorage/Shared/Net (ModuleScript). Reviewed, not run.
+-- ReplicatedStorage/Shared/Net (ModuleScript).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -136,7 +136,7 @@ return Net
 
 ```lua
 --!strict
--- ServerScriptService/Server/RateLimiter (ModuleScript). Reviewed, not run.
+-- ServerScriptService/Server/RateLimiter (ModuleScript).
 -- RateLimiter.new(capacity, refillPerSecond) returns allow(player): boolean.
 local Players = game:GetService("Players")
 
@@ -187,7 +187,7 @@ Every field any build in this folder needs lives here, so a profile has one shap
 
 ```lua
 --!strict
--- ServerScriptService/Server/DataTemplate (ModuleScript). Reviewed, not run.
+-- ServerScriptService/Server/DataTemplate (ModuleScript).
 local CURRENT_VERSION = 1
 
 export type UniqueItem = { ItemId: string, Level: number, CreatedAt: number }
@@ -294,7 +294,7 @@ The record stored under each key is `{ Data = ..., Session = { Token, JobId, Exp
 
 ```lua
 --!strict
--- ServerScriptService/Server/PlayerData (ModuleScript). Reviewed, not run.
+-- ServerScriptService/Server/PlayerData (ModuleScript).
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -598,7 +598,7 @@ Choices worth defending:
 
 ```lua
 --!strict
--- ServerScriptService/Server/Main (Script). Reviewed, not run.
+-- ServerScriptService/Server/Main (Script).
 local PlayerData = require(script.Parent.PlayerData)
 
 -- Remotes must exist before clients look for them, so services Start (create remotes) first.
@@ -626,7 +626,7 @@ Services that are not built yet are skipped, so this file does not change as you
 
 ```lua
 --!strict
--- ReplicatedStorage/Shared/ItemCatalog (ModuleScript). Reviewed, not run.
+-- ReplicatedStorage/Shared/ItemCatalog (ModuleScript).
 export type ItemDef = {
 	Id: string,
 	Name: string,
@@ -659,7 +659,7 @@ The catalog is shared, so exploiters can read it. That is fine: it holds nothing
 
 ```lua
 --!strict
--- ServerScriptService/Server/Services/InventoryService (ModuleScript). Reviewed, not run.
+-- ServerScriptService/Server/Services/InventoryService (ModuleScript).
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -838,6 +838,7 @@ local function giveEquippedTool(player: Player)
 		local tool = template:Clone()
 		tool:SetAttribute("InventoryUid", inv.Equipped)
 		tool:SetAttribute("Level", item.Level)
+		tool.CanBeDropped = false -- or a player drops it, respawns with a new one and leaves two in the world
 		tool.Parent = backpack
 	end
 end
@@ -963,7 +964,7 @@ The UI is built in code so the note is complete. You can design it in Studio ins
 
 ```lua
 --!strict
--- StarterPlayer/StarterPlayerScripts/Client/InventoryController (LocalScript). Reviewed, not run.
+-- StarterPlayer/StarterPlayerScripts/Client/InventoryController (LocalScript).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -1107,13 +1108,22 @@ Destroying and rebuilding every tile on each snapshot is fine at this size (a fe
 ## 7. Testing it in Studio
 
 1. **API access.** Enable Studio Access to API Services. Without it every claim fails and you are kicked with "could not load" (which is itself a useful test of the failure path).
-2. **Give yourself items.** In the command bar while playing (server view), run: `require(game.ServerScriptService.Server.Services.InventoryService).Add(game.Players:GetPlayers()[1], "IronSword", 1, 3)`. The tile appears within a frame. See [[Command Bar and Studio Scripting]].
-3. **Persistence.** Add items, Stop, Play again. They must still be there. If not, check the Output for `[PlayerData]` warnings.
+2. **Give yourself items.** Put the Script below in ServerScriptService and play. Open the Bag: there is an Iron Sword, level 3. Delete the Script after the test. Don't use `require` in the command bar for this. It gets its own copy of the module, so nothing changes in the running game ([[Command Bar and Studio Scripting]]).
+3. **Persistence.** Delete the Script, Stop, Play again. The sword must still be there. If not, check the Output for `[PlayerData]` warnings.
 4. **Fresh profile.** Set `ServerStorage` attribute `TestProfileKey` to `a`, Play: empty bag. Set it to `b`: a different empty bag. Clear it: your normal Studio save.
 5. **Load failure.** Set `SimulateLoadFailure` to true. You must be kicked and your save must be untouched afterwards.
 6. **Lock contention.** Play, Stop and immediately Play again. The release in `BindToClose` normally lands first; if Studio kills the server before it does, you will see the locked kick for up to two minutes. That is the system working. Use a fresh `TestProfileKey` to skip the wait.
-7. **Multi-client.** Test, Clients and Servers, 2 players. Sell on one, confirm the other client sees nothing of it (snapshots are per player). See [[Testing Modes - Play Run and Multi-Client]].
+7. **Multi-client.** **Server & Clients** in the dropdown next to Play, 2 clients. Sell on one, confirm the other client sees nothing of it (snapshots are per player). See [[Testing Modes - Play Run and Multi-Client]].
 8. **Spam.** In a client, fire the sell request in a tight loop (a local test script, never shipped). Most return `TooFast`, and coins rise only for items really owned. [[Testing Your Own Remotes - Fuzzing and Abuse Tests]] has a fuller harness.
+
+```lua
+-- SERVER: a Script in ServerScriptService, TEST ONLY. Gives you an Iron Sword, level 3.
+local Server = game:GetService("ServerScriptService").Server
+local InventoryService = require(Server.Services.InventoryService)
+require(Server.PlayerData).OnLoaded(function(profile)
+	print(InventoryService.Add(profile.Player, "IronSword", 1, 3))
+end)
+```
 
 ---
 
@@ -1170,3 +1180,5 @@ What it does not stop on its own: dupes through a future trading feature, and ec
 
 ## Related
 [[Systems - Data and Purchase Guarantees]] · [[Systems Library]] · [[Pet Hatching and Following End to End]] · [[Rebirth and Prestige System End to End]] · [[Round-Based Minigame Loop End to End]] · [[Quest Chain System End to End]] · [[Weekend Build - Survival Gather, Craft and Place]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: equipped tools can't be dropped, and a test Script instead of the command bar.*

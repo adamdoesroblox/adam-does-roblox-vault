@@ -46,7 +46,7 @@ Measured strikes (kendo, batting, tennis, golf) agree on one pattern: a swing is
 - The first rebuild had 42-73 deg per frame of roll and 4-7 reversals per swing.
 - After the continuity + planned-curve solver: Heavy 12.6, Parry 16, Light1 33 deg per frame.
 - Reversals were 0 on Parry but still 1-6 on the cuts: interpolating between keys with large swings re-introduced small counter-rolls.
-- **Fixed in v4** by `lihanim/twist_dp.py`. After baking, it keeps each frame's wrist position and blade direction and re-plans the elbow swivel and forearm pronation per frame. It uses a Viterbi path with one roll direction per segment, wrist deviation and flexion in closed form, and keys every frame. All five cuts now have 0 reversals in the swing and 1-2 right-arm reversals in total (previously 6-9), with a max of 11-20 deg per frame outside contact.
+- **Fixed in v4** by `lihanim/twist_dp.py` (LihFolk's own script, not in this vault). After baking, it keeps each frame's wrist position and blade direction and re-plans the elbow swivel and forearm pronation per frame. It uses a Viterbi path with one roll direction per segment, wrist deviation and flexion in closed form, and keys every frame. All five cuts now have 0 reversals in the swing and 1-2 right-arm reversals in total (previously 6-9), with a max of 11-20 deg per frame outside contact.
 
 ## Common mistakes
 
@@ -78,3 +78,5 @@ Measured strikes (kendo, batting, tennis, golf) agree on one pattern: a swing is
 
 ## Related
 [[Animation Quality Standard]] · [[Elbow Poles Swivel and Joint Limits]] · [[Animation Review Checklist]] · [[Arm QA Metrics Reference]] · [[Locomotion Readability - Lessons from Blind Panels]] · [[Posing and Silhouettes]] · [[Case Study - Fixing Hundreds of Attack Clips]] · [[Locomotion Clip Lessons - Jump, Sprint, Idle]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: a note that LihFolk's own script is not included.*

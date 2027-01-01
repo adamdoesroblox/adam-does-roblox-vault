@@ -13,7 +13,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Objective 8 words or fewer; hint adds where or how.
 > - Guidance tool chosen by target location; one pointer at a time.
 
-[[Onboarding and FTUE - Tutorials That Keep Players]] says what a good tutorial does. This note is about the unit it is built from: **the step**. How to write one, nine patterns that cover nearly every tutorial, how to choose between a beam, a Highlight, a prompt, a camera nudge and an NPC demo, and how to stop guiding at the right moment. The plugin skill **lihfolk-tutorial** implements every pattern here as step fields (`skills/lihfolk-tutorial/references/step-design-patterns.md` maps each one).
+[[Onboarding and FTUE - Tutorials That Keep Players]] says what a good tutorial does. This note is about the unit it is built from: **the step**. How to write one, nine patterns that cover nearly every tutorial, how to choose between a beam, a Highlight, a prompt, a camera nudge and an NPC demo, and how to stop guiding at the right moment. The plugin skill **lihfolk-tutorial** implements every pattern here as step fields (it comes with LihFolk's own plugin, not with this vault: https://github.com/lihfolk-cy/v2-vault).
 
 Trust labels: **Roblox docs** (class behaviour, as of October 2026), **Reference project** (see [[First-Time User Experience and Onboarding]]), **Rule of thumb**.
 

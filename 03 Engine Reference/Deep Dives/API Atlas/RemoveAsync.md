@@ -48,6 +48,3 @@ API snapshot: member of `GlobalDataStore`, `MemoryStoreHashMap`, `MemoryStoreQue
 ### 62 Engine Reference Cards
 [[DataStoreService - Engine Reference Card]] · [[MemoryStoreService - Engine Reference Card]]
 
-### Root notes
-Open Questions - Whole Vault
-

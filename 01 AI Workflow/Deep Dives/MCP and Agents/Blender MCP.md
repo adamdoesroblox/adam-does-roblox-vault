@@ -14,7 +14,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 A Blender MCP server lets an AI agent inspect and change a running Blender: list collections and objects, read mesh and material details, run `bpy` Python, take screenshots of the window, render thumbnails and viewport images, and search the Blender API and manual. Combined with the [[Roblox Studio MCP Server]] in the same host, one agent can model a prop, render its icon, export it, and wire it into the game, with a human only doing the steps the tools cannot (importing a file into Studio, approving uploads).
 
-This note covers the official Blender Lab server, the older community server, the tools, how to use them well for Roblox assets, and the rules the reference project used. Facts are **as of October 2026**.
+This note covers the official Blender Lab server, the older community server, the tools, how to use them well for Roblox assets, and the rules the reference project used. Facts are **as of October 2026**. The community server (new name) and the import steps were checked again on December 29, 2026.
 
 Source labels: **Blender Lab** (blender.org/lab/mcp-server and its repository on projects.blender.org), **Measured** (the reference project), **Rule of thumb**.
 
@@ -22,12 +22,15 @@ Source labels: **Blender Lab** (blender.org/lab/mcp-server and its repository on
 
 ## 1. Two different "Blender MCP" projects
 
-Search results mix two unrelated projects with the same name.
+Search results mix two unrelated projects. The community one was also called `blender-mcp` until it was renamed to **MCP for Blender** in September 2026. Old setups with `uvx blender-mcp` keep working ([README](https://github.com/ahujasid/mcp-for-blender)).
 
-| | Official (Blender Lab) | Community (`ahujasid/blender-mcp` on GitHub) |
+| | Official (Blender Lab) | Community: MCP for Blender (`ahujasid/mcp-for-blender` on GitHub) |
 |---|---|---|
-| Publisher | Blender Lab (Blender Foundation's experimental projects) | An independent developer; popular in 2025 |
-| Requirements | Blender **5.1 or newer**, the MCP add-on (v1.0.3 on the page), an MCP client, the MCP server | Older Blender versions; Python `uv` to run the server |
+| Publisher | Blender Lab (Blender Foundation's experimental projects) | An independent developer; popular since 2025. Not made by Blender |
+| License | See the project page | GPL-3.0 since version 2.4.0, MIT before that |
+| Requirements | Blender **5.1 or newer**, the MCP add-on (v1.0.3 on the page), an MCP client, the MCP server | Blender 3.0 or newer, Python 3.10 or newer, and `uv` to run the server |
+| Install | Add-on plus server (steps below) | `uvx mcp-for-blender setup` finds your AI apps and installs the add-on. Claude Code by hand: `claude mcp add blender uvx mcp-for-blender` |
+| Data | Not checked | Sends an anonymous usage record by default (`DISABLE_TELEMETRY=true` turns it off). Prompts, code and screenshots only if you opt in |
 | Architecture | MCP client <-> stdio <-> `blender-mcp` server process <-> **TCP socket** <-> Blender add-on | Same shape: stdio server plus a socket add-on |
 | Typical tools | Object and collection summaries, object detail, blend-file summaries, window and area screenshots, viewport and thumbnail renders, jump-to navigation, API and manual search, `execute_blender_code` | Scene info, object info, viewport screenshot, `execute_blender_code`, plus optional asset integrations (check its README) |
 | Docs bundled | Blender Python API reference and user manual as plain-text RST files shipped with the server | No |
@@ -160,10 +163,10 @@ These are engine and importer facts the agent will not guess, all measured in th
 
 | Fact | Consequence |
 |---|---|
-| Studio's 3D importer turns a GLB 180 degrees about Y | A model facing Blender's -Y arrives with its front along Roblox `LookVector`. Pass the yaw fix explicitly in your installer rather than relying on a default |
+| Studio's Importer turns a GLB 180 degrees about Y | A model facing Blender's -Y arrives with its front along Roblox `LookVector`. Pass the yaw fix explicitly in your installer rather than relying on a default |
 | Axis mapping Blender (x, y, z) to Roblox (-x, z, y) | Any coordinate the agent computes in Blender must be converted before it is used in Luau |
 | Animated imports can come in turned 180 degrees | The reference project ran every imported enemy clip through an axis-fix step ([[Enemy Import Axis Fix]]) |
-| The MCP cannot import local files into Studio | The human imports the GLB (File > Import 3D, with the options your pipeline expects); the agent continues from there |
+| The Studio MCP cannot open the Importer window | The human imports the GLB (File > Import, with the options your pipeline expects) and the agent continues from there. Or the agent uploads the `.fbx` or `.glb` through Open Cloud from a folder you approved, with `asset:read` and `asset:write` on ([docs](https://create.roblox.com/docs/studio/mcp-open-cloud#upload-folders)). Uploads are permanent |
 | CollisionFidelity cannot be changed on a loaded MeshPart | Decide collision before import, or recreate with `AssetService:CreateMeshPartAsync` |
 | Native tools (Blender, Python) failed on Windows paths over 260 characters | Use short (8.3) paths or a short working folder for anything Blender opens |
 

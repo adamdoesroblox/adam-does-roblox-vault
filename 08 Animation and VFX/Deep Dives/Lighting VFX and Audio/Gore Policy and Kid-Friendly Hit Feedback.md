@@ -100,6 +100,8 @@ Horror games often hit the "fear" descriptors before blood ones. The content mat
 
 Your icon, thumbnails and video thumbnails must match the game. Showing blood in a thumbnail for a game labelled without blood, or vice versa, is a mismatch moderators and players notice ([[Thumbnails Icons and Store Page]]).
 
+Stricter than the game itself (added December 29, 2026): icons and thumbnails must be fine for a **broad audience**, whatever your label is. Roblox's list of things not to show includes heavy bloodshed (realistic or not) and violent contact, for example a gun pointed at the viewer or at another character. Since December 11, 2026 Roblox replaces an image that breaks the rules. If you end up with the default thumbnail, the game is not eligible for Home recommendations. Show the hit effect, not the wound. Sources: https://create.roblox.com/docs/production/publishing/thumbnails and https://devforum.roblox.com/t/5027988.
+
 ## Common mistakes
 
 - **Answering the questionnaire for the default setting** instead of the maximum content the game can show.

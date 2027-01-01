@@ -15,7 +15,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 A tutorial is not there to explain the game. Its job is to get a new player to **enjoy the core loop once, completely, and want the next goal**, and to do it before they think about leaving. This note is the compact rulebook: the principles that most change first-session and Day 1 retention, the numbers to aim for with their trust labels, and how the rest of the vault fills in each part. The long-form timeline, a five-version case study and a server state machine are in [[First-Time User Experience and Onboarding]]. Building the steps is in [[Tutorial Step Design Patterns - Teach by Doing]]; genre shapes in [[Onboarding by Genre - The First Five Minutes]]; measuring in [[Measuring Onboarding - Funnels, Drop-off and A-B Tests]]; devices and accessibility in [[Onboarding Accessibility and Cross-Device Prompts]].
 
-To build one, use the plugin skill **lihfolk-tutorial** (`skills/lihfolk-tutorial/`): a data-driven step module, a 5-step simulator example, a checklist and a scoring rubric.
+To build one, use the plugin skill **lihfolk-tutorial** (from LihFolk's own plugin, not in this vault: https://github.com/lihfolk-cy/v2-vault): a data-driven step module, a 5-step simulator example, a checklist and a scoring rubric.
 
 Trust labels: **Roblox docs** (Creator Hub onboarding, retention and analytics pages, as of October 2026), **Reference project** (one production game, measured, see the FTUE note), **Rule of thumb** (starting points to tune with your own funnel), **Unverified**.
 

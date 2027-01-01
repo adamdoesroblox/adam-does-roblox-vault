@@ -30,7 +30,7 @@ During a Play session Studio runs separate data models: the **Edit** model (your
 
 ## 2. Bridge A: client to server to localhost
 
-The client cannot use `HttpService`; the server can, when **Allow HTTP Requests** (`HttpService.HttpEnabled`) is on in Game Settings (Roblox docs). So the client sends data to the server through a remote, and the server posts it to a small receiver on your machine.
+The client cannot use `HttpService`; the server can, when **Allow HTTP Requests** (`HttpService.HttpEnabled`) is on in Experience Settings (Roblox docs). So the client sends data to the server through a remote, and the server posts it to a small receiver on your machine.
 
 ```lua
 -- Server Script, Studio only.
@@ -123,3 +123,5 @@ Instead, add a **mirror script** that applies designer edits on top of the runti
 
 ## Related
 [[Studio Automation Without Freezing Studio]] · [[Running Many AI Agents on One Roblox Place]] · [[Centre-Screen Announcements That Stay Centred]] · [[Springs That Survive Long Frames - dt Clamps and NaN Guards]] · [[ipairs Stops at the First nil - Cleanup Tables That Leak]] · [[UIStroke on Text - Glyph Counters and the Stroke Ratio]] · [[Resetting One Player's Data Safely]] · [[Shift-Lock Sprint and Gamepad B for Menus]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current Studio menu name.*

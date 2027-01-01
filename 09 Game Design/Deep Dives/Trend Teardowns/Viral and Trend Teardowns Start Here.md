@@ -51,7 +51,7 @@ Snapshot (numbers with labels) → Core loop diagram → First 60 seconds → Pr
 
 ## Suggested reading paths
 
-- **Making a steal-a-X or brainrot-style game:** [[Case Study - Steal a Brainrot]], then [[Teardown - Steal An Egg]], [[Teardown - Escape Tsunami for Brainrots]] and [[Teardown - Plants vs Brainrots]]. Pair with the trend-game skill (`/lihfolk:trend-game`) and [[Discovery and Monetization Changes 2025-2026]].
+- **Making a steal-a-X or brainrot-style game:** [[Case Study - Steal a Brainrot]], then [[Teardown - Steal An Egg]], [[Teardown - Escape Tsunami for Brainrots]] and [[Teardown - Plants vs Brainrots]]. Pair with [[Discovery and Monetization Changes 2025-2026]].
 - **Making a +1, clicker or incremental game:** [[Teardown - +1 Speed Keyboard Escape]], [[Teardown - Tap Simulator REBORN]], [[Teardown - Sol's RNG]]. Pair with [[Rebirth and Prestige System End to End]] and [[Big Numbers Precision and Formatting]].
 - **Making a collection or luck game:** [[Teardown - Fish It]], [[Teardown - Sol's RNG]], [[Teardown - Ride A Pet]], [[Teardown - Bee Swarm Simulator]]. Pair with [[Paid Random Items and Odds Disclosure in Practice]] and [[Drop Tables Rarity and Pity Systems]].
 - **Making a round-based or party game:** [[Teardown - Ink Game]], [[Teardown - Natural Disaster Survival]], [[Teardown - Tower of Hell]]. Pair with [[Round-Based Minigame Loop End to End]].

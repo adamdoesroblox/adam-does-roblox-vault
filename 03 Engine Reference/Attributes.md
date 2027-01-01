@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, attributes]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # Attributes
@@ -25,9 +27,11 @@ Reference card for attributes: custom named values you store on any Instance. Us
 - `string`, `number`, `boolean`
 - `Vector2`, `Vector3`, `CFrame`, `Color3`, `BrickColor`
 - `UDim`, `UDim2`, `Rect`, `NumberRange`, `NumberSequence`, `ColorSequence`
-- **Not allowed:** tables, Instances, functions. (Store an Instance by putting an `ObjectValue` inside it, or store a table as a JSON string with [[HttpService and JSON]].)
+- **Not allowed:** tables, Instances, functions. (Store an Instance by putting an `ObjectValue` inside it, or store a table as a JSON string with [[HttpService and JSON]].) `buffer` values were still "pending" in Roblox's release notes on December 29, 2026, so don't count on them yet.
 
 ## Example: a door with a Locked attribute
+The door is an anchored Part named `VaultDoor` in Workspace.
+
 Server (`Script` in `ServerScriptService`):
 
 ```lua

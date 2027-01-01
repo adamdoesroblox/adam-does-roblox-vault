@@ -253,7 +253,7 @@ Only the local character's tracks are sent. Operations are small arrays, batched
 |---|---|---|
 | 1 Play | id, clip key, fade, weight, speed, rank, looped, start time, server time, attrs | every Play |
 | 2 Stop | id, fade | every Stop |
-| 3 Speed | id, speed, time position, server time | at once when the change exceeds 6% of `max(|last|, 0.2)` or crosses zero; otherwise at most every 0.25 s |
+| 3 Speed | id, speed, time position, server time | at once when the change exceeds 6% of `max(abs(last), 0.2)` or crosses zero; otherwise at most every 0.25 s |
 | 4 Weight | id, weight, fade | changes under 0.001 dropped; reaching 0 or 1 sent at once; small changes (under 0.15) at most every 0.25 s; fade at least 0.1 except at the ends |
 | 5 Time | id, time position, server time | when time is set |
 | 6 Props | id, looped, rank | when Looped / Priority change |

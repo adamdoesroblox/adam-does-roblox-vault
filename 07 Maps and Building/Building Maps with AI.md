@@ -1,13 +1,15 @@
 ---
 tags: [roblox, vip-locked]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # Building Maps with AI
 
-> [!important] 🔒 VIP note
+> [!important] VIP note
 > A step-by-step way to build a map with Claude connected to Studio: plan it in words, block it out with grey parts, playtest the size, then add detail, lighting and performance passes.
 >
 > The full note is in **Adam Does Roblox VIP**, along with every system with full code, the AI workflow, the prompts and the playbooks.
-> Get it here: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vip/
+> Get it here: https://adamroblox.com/vip
 
 ## What's in the full note
 - Why blockout first

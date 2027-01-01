@@ -44,6 +44,3 @@ Weighted Normal makes custom normals weighted by face area (or angle), so big fl
 ### 55 Modelling Nuance and Readability
 [[Bevels Chamfers and Edge Highlights Without Textures]] · [[Modelling Nuance Start Here]] · [[Style Bibles for Consistent Models]]
 
-### Root notes
-Open Questions - Whole Vault
-

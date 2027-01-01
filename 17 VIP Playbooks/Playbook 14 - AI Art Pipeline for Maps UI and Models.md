@@ -1,13 +1,15 @@
 ---
 tags: [roblox, vip-locked]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # Playbook 14 - AI Art Pipeline for Maps UI and Models
 
-> [!important] 🔒 VIP note
+> [!important] VIP note
 > How to get maps, UI and models out of Claude that look like a real front-page game instead of "AI slop". One style file, one reference board, and a screenshot loop that makes Claude prove it matched.
 >
 > The full note is in **Adam Does Roblox VIP**, along with every system with full code, the AI workflow, the prompts and the playbooks.
-> Get it here: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vip/
+> Get it here: https://adamroblox.com/vip
 
 ## What's in the full note
 - Why AI art looks cheap

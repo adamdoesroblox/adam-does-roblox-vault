@@ -32,7 +32,7 @@ A Frame with built-in scrolling: a clipped window over a larger canvas, driven b
 | VerticalScrollBarInset / HorizontalScrollBarInset | prop | `Enum.ScrollBarInset` | `None` | `ScrollBar` or `Always` narrows the canvas so the bar never covers content | no |
 | VerticalScrollBarPosition | prop | `Enum.VerticalScrollBarPosition` | `Right` | `Left` for right-to-left layouts | no |
 | ElasticBehavior | prop | `Enum.ElasticBehavior` | `WhenScrollable` | Touch overscroll bounce: `Always`, `Never`, `WhenScrollable` | no |
-| GetScrollVelocity | method | `() -> Vector2` | - | Inertia after the finger lifts; meaningful on devices or the Device Emulator | no |
+| GetScrollVelocity | method | `() -> Vector2` | - | Inertia after the finger lifts; meaningful on devices or in the Device Simulator | no |
 | ResetScrollVelocity | method | `()` | - | Stops inertial scrolling on both axes | no |
 | ClipsDescendants | prop (GuiObject) | boolean | - | Keep true so content outside the window stays hidden | no |
 | Selectable / SelectionGroup | prop (GuiObject / GuiBase2d) | boolean | - | Gamepad users scroll by moving selection through children | no |

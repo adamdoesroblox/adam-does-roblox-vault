@@ -1,5 +1,7 @@
 ---
 tags: [roblox, faq, modeling, blender]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # FAQ - Can Claude Make 3D Models for Roblox
 
@@ -22,7 +24,7 @@ Yes, with the right tools. Here are the ways, from easiest to most control.
 - Use a Blender skill so Claude knows Blender's tools properly (see [[Community GitHub Skills and Repos]]).
 
 ## Getting it into Roblox
-Export as `.fbx` or `.obj`, then import with Studio's 3D Importer. Watch the scale and the triangle count. Full steps: [[Importing Models]] and [[Importing Assets into Roblox]].
+Export as `.fbx` or `.obj`, then use **File > Import** in Studio. Watch the scale and the triangle count. Full steps: [[Importing Models]] and [[Importing Assets into Roblox]].
 
 ## Rules
 - Only use models you made or that have a license that allows games (CC0 is safest).

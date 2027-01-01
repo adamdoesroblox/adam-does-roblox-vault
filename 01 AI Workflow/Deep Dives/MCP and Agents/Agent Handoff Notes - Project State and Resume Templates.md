@@ -28,7 +28,7 @@ This note gives the templates and the rules that keep them honest. Labels: **Rul
 
 Claude Code loads `CLAUDE.md` (and can read `AGENTS.md`) from the working directory and every parent at session start; subdirectory files load when the agent touches files there; the docs recommend keeping each under about 200 lines, and `@path` imports load together with the importing file, so they organise but do not save context (Claude Code docs). So **do not import PROJECT_STATE.md into CLAUDE.md** if it grows; instead put one rule in CLAUDE.md: "Read PROJECT_STATE.md before starting work."
 
-LihFolk's own [AGENTS.md](../../AGENTS.md) is an example of the stable layer: one search command first, TL;DR before sections, quality bar.
+LihFolk's own [AGENTS.md](https://github.com/lihfolk-cy/v2-vault/blob/main/AGENTS.md) is an example of the stable layer: one search command first, TL;DR before sections, quality bar.
 
 ---
 

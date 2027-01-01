@@ -132,7 +132,7 @@ Physics is not simply "on the server". Roblox uses **distributed physics**: each
 
 This is why "validate everything" is not only about remotes. Character position, owned parts and Touched events are all client-authored data that arrive through the engine, not through your code. See [[Network Ownership]].
 
-A newer option, the **server authority model** (`Workspace.AuthorityMode = Server`, with client prediction and rollback), moves character and physics simulation to the server while clients predict. The Roblox docs describe it as in beta and "will be released soon" (as of October 2026); check its status before relying on it. Everything in this section assumes the classic model unless it says otherwise.
+A newer option, the **server authority model** (`Workspace.AuthorityMode = Server`, with client prediction and rollback), moves character and physics simulation to the server while clients predict. It is fully released since July 9, 2026 and stays opt-in (Roblox docs, https://devforum.roblox.com/t/4727993; updated December 29, 2026). Plain-words version: [[Input Actions and Server Authority in Plain Words]]. Everything in this section assumes the classic model unless it says otherwise.
 
 ## Where should this code live? (decision table)
 
@@ -236,7 +236,7 @@ What makes it correct: the client sends no data the server uses, the cooldown an
 - **"LocalScripts can't hurt the server."** A LocalScript can do anything to the server that the server lets a remote, an owned part, a prompt or a Touched event do. The risk is in the server's handlers, not in the LocalScript.
 - **"Put it in ReplicatedStorage so both sides can use it."** Fine for code that must exist on both sides. Wrong for server logic: decompilation exposes your rules and makes exploits easier to find (Roblox docs warn against mixed server/client modules).
 - **"The server is fast, so do everything there."** Server CPU is shared by every player in the instance. Animation for 200 NPCs, per-frame raycasts for every projectile, or per-frame UI state on the server will drop the server's frame rate for everyone, and every server-side visual change costs bandwidth. Do decisions on the server and presentation on clients.
-- **"Studio Play Solo proves it works."** Play Solo runs client and server in one process with no latency and a tiny world. Teleports do not work in Studio at all ([[Teleporting and Multi-Place Games]]), and some behaviours (like ids registered for Studio only) look like replication bugs only in live servers ([[Case Study - Abilities That Only Worked in Studio]]).
+- **"Studio Play Solo proves it works."** Play Solo runs client and server in one process with no latency and a tiny world. `TeleportAsync` can be tested in Studio since November 5, 2026, but server ids behave differently there ([[Teleporting and Multi-Place Games]]), and some behaviours (like ids registered for Studio only) look like replication bugs only in live servers ([[Case Study - Abilities That Only Worked in Studio]]).
 
 ## Common mistakes
 

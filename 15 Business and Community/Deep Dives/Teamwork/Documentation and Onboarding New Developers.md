@@ -55,7 +55,7 @@ rojo serve             # then connect from the Rojo plugin in Studio
 
 Write exactly these lines in the README, test them on a clean machine every few months, and ask each new hire to report any step that failed. A setup guide nobody has run since the founder wrote it is the most common onboarding blocker on code-first teams.
 
-Studio-only teams skip the toolchain but still need a written list: which Studio beta features the team uses (for example Script Sync, which is a beta as of October 2026), which plugins are approved ([[Plugin Security and Permissions]]), and which settings matter.
+Studio-only teams skip the toolchain but still need a written list: which Studio beta features the team uses, whether it uses Script Sync ([fully released on June 17, 2026](https://devforum.roblox.com/t/4688454)), which plugins are approved ([[Plugin Security and Permissions]]), and which settings matter.
 
 ---
 
@@ -331,3 +331,5 @@ Onboarding documents rot fastest because the people who maintain them already kn
 
 ## Related
 [[Scoping and Roles for Small Teams]] · [[Packages and Shared Assets Across Places]] · [[Team Roles and Workflows]] · [[Commissions Pricing and Contracts]] · [[Running a Small Studio as a Business]] · [[AI-Ready Project Boilerplate - Repo Layout Agents Navigate Well]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: Script Sync is no longer a beta.*

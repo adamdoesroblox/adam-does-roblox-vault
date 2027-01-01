@@ -193,7 +193,7 @@ Every link below goes to a first-party source: the Roblox Creator Hub, official 
 
 ## Importing into Studio
 
-### 3D Importer
+### Importer (File > Import)
 - https://create.roblox.com/docs/studio/importer
 - https://create.roblox.com/docs/art/modeling/3d-importer
 - https://create.roblox.com/docs/art/modeling/reimport
@@ -344,3 +344,8 @@ Every link below goes to a first-party source: the Roblox Creator Hub, official 
 
 ### Atlas textures
 - https://create.roblox.com/docs/art/modeling/texture-specifications
+
+## Related
+[[Resource Library Start Here]] · [[Importing Models]] · [[Exporting and Validating Models for Roblox]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: current Studio menu name.*

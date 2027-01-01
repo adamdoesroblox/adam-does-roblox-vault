@@ -694,7 +694,7 @@ Mitigations in this build, in order of cost:
 1. **Dummy.** Play, equip the sword, click the dummy three times quickly. Expect numbers 10, 10, 18, a stronger push on the third hit, then a short lockout. The dummy heals 3 seconds after the last hit.
 2. **Combo window.** Click, wait one second, click: both hits show 10 (combo restarted).
 3. **Walls.** Stand the dummy behind a thin wall and swing into the wall: no damage.
-4. **Two players.** Clients and Servers, 2 players. Hit each other, block (F or the touch button) facing the attacker: damage drops to 3, 3, 5.4 (shown floored). Turn your back while blocking: full damage.
+4. **Two players.** Server & Clients, 2 clients. Hit each other, block (F or the touch button) facing the attacker: damage drops to 3, 3, 5.4 (shown floored). Turn your back while blocking: full damage.
 5. **Latency.** Studio settings > Network > Incoming Replication Lag, set to 0.2 s (the exact setting name has moved between Studio versions; it is under Studio Settings > Network as of this writing, unverified). Repeat step 4 while strafing. Note how often hits miss, then tune box size.
 6. **Abuse** (client command bar, sword equipped):
    - `for i = 1, 100 do game.ReplicatedStorage.CombatRemotes.Attack:FireServer() end` deals at most one or two hits, not a hundred.
@@ -764,4 +764,4 @@ Profile with many players swinging using [[MicroProfiler Guide]]; `GetPartBounds
 
 
 ## Related
-[[Weekend Build - Arena Shooter with Server-Checked Hits]] · [[Pet Hatching and Following End to End]] · [[Saved Inventory End to End]] · [[Codes Redemption System End to End]] · [[Daily Rewards System End to End]] · [[Weekend Build - Roleplay Town with Jobs and Paychecks]] · [[Global Leaderboards End to End]]
+[[Combat Hitboxes]] · [[Weekend Build - Arena Shooter with Server-Checked Hits]] · [[Pet Hatching and Following End to End]] · [[Saved Inventory End to End]] · [[Codes Redemption System End to End]] · [[Daily Rewards System End to End]] · [[Weekend Build - Roleplay Town with Jobs and Paychecks]] · [[Global Leaderboards End to End]]

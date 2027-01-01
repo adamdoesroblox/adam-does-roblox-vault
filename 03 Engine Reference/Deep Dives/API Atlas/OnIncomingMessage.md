@@ -39,6 +39,3 @@ API snapshot: member of `TextChannel`, `TextChatService`.
 ### 62 Engine Reference Cards
 [[TextChatService - Engine Reference Card]]
 
-### Root notes
-Open Questions - Whole Vault
-

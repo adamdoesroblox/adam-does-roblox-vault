@@ -14,7 +14,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 One agent working in Studio is a power tool. Several agents working in the same Studio at once (one rebuilding zones, one baking animations, one restyling UI, one fixing combat) is a small team that never sleeps, never talks unless you make it, and shares one main thread, one undo stack and one request budget. The reference project ran this way for weeks: a lead session orchestrating a dozen specialist agents, plus several independent long-running sessions, all connected to one Studio window on one place, with the human play-testing in between. This note is what made that work and what broke when it did not.
 
-Read [[Safety Rules for AI Agents in Studio]] first; this note assumes those rules. **Measured** marks the reference project; **Rule of thumb** marks experience.
+Read [[Safety Rules for AI Agents in Studio]] first; this note assumes those rules. **Measured** marks the reference project; **Rule of thumb** marks experience. The play test rules and section 8 were checked again on December 29, 2026.
 
 ---
 
@@ -25,7 +25,7 @@ When several MCP clients connect to one Studio, these are shared:
 | Shared thing | Consequence | Rule |
 |---|---|---|
 | Studio's main thread | One agent's 20 s call freezes everyone, including the human | Calls under about 1.5 s, one at a time per agent |
-| Play state | One agent starting Play blocks all Edit calls; stopping Play ends the human's test | No agent touches Play |
+| Play state | While a play test runs, nobody can save; stopping Play ends the human's test. Edits to the place do work during Play since December 16, 2026 ([post](https://devforum.roblox.com/t/5035671)) | No agent touches Play |
 | The undo stack | An undo can revert another agent's work | Never undo |
 | The data model | Two agents can edit the same script or folder | Area ownership |
 | HttpService request budget (about 500 per minute for the place; Roblox docs, Measured) | Agents' dumps compete; one chatty tool starves the others | Batch requests |
@@ -120,7 +120,7 @@ Why per-agent test spots: two agents spawning test dummies at the origin will ca
 
 Agents block each other in predictable ways. Handle them without breaking rules:
 
-- **Studio in Play** (the human is testing): do offline work; check `get_studio_state` every few minutes. Measured: about 12 minutes of a 50-minute weapon build was spent waiting for another session's play-test.
+- **Studio in Play** (the human is testing): you may edit the place, but don't change the systems they are testing right now, and wait with saving until the test is over. Check `get_studio_state` every few minutes. Measured before December 2026, when Play still blocked every edit: about 12 minutes of a 50-minute weapon build was spent waiting for another session's play-test.
 - **Studio slow**: someone is running a long call or heavy offline jobs. Reduce your own load; do not add more.
 - **Request budget exhausted**: wait 60 s, then resume from your last index.
 - **Your target changed**: re-read, re-plan, retry. Never force.
@@ -136,7 +136,7 @@ A good agent also notices the human: the user may play in the same session while
 | Shared undo | An undo went about 40 waypoints back and reverted other sessions' changes | Never undo; snapshot instead |
 | Moved work | Another workflow moved one session's zone dressing into a "removed by other AI" folder | Ownership table; announce cross-area changes |
 | Restored settings | A tool restored blade effect timing that a later pass changed again | Record "authored by X, respect it" in notes |
-| Play cycling | A long Play-mode verification blocked all Edit work | No agent starts Play |
+| Play cycling (before December 2026) | A long Play-mode verification blocked all Edit work | No agent starts Play. Today it still blocks saving |
 | CPU starvation | Many parallel solver processes plus in-Studio simulations froze Studio about 25 minutes | Per-agent process cap |
 | Name collision | A new clip named like a kit's remote broke that kit | Reserved names list |
 
@@ -165,6 +165,7 @@ When a lead spawns agents, the brief is the agent's whole world. A good brief na
 | One agent per Studio, each on a copy of the place | No interference | Merging work back is manual and error-prone |
 | Code in files (Rojo + Git), agents work on branches | Real merges, reviews, CI | Only covers code; world content still lives in the place |
 | Team Create with separate Studio clients per agent | Separate main threads and undo stacks per client | Script editing collaboration rules apply; more machines or instances |
+| Headless Studio: one Studio without a window per agent (**early access since December 18, 2026, you have to apply**) | Its own process and place for each agent; uses less memory and processor power; your own Studio stays free | No undo at all, so work on copies and save often; strict program rules, not for a live game ([post](https://devforum.roblox.com/t/5038555), [[Headless Studio with Claude]]) |
 
 For code-heavy projects, the strongest setup is files and Git for scripts ([[Git and Source Control for Roblox]]) with agents in Studio only for world content and verification. The reference project kept most code in the place and leaned on the rules in this note instead.
 

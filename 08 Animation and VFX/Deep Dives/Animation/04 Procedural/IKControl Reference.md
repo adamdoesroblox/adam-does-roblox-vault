@@ -154,7 +154,7 @@ The API reference and the IK guide say nothing about solve cost or replication. 
 ## Known issues and unknowns
 
 - A community bug report on the DevForum describes IKControl jitter on spawn when the default Animate script or its animation ids are replaced, worse with constraints. It was marked a duplicate. Treat as a known risk with custom animators; test your spawn.
-- Compatibility with `AnimationConstraint` joints (Avatar Joint Upgrade rigs) is not addressed in the IKControl docs. The `EndEffector` description mentions Motor6D and Bone. Test on your actual avatar type before committing.
+- On upgraded R15 avatars (`AnimationConstraint` joints), IKControl works but respects the human-like limits of each joint's `BallSocketConstraint`, so its range is smaller. Change those limits, or set `LimitsEnabled = false` on the joints IK needs (Roblox FAQ, https://devforum.roblox.com/t/5011479, updated December 29, 2026).
 - Whether IKControl solves in Edit mode, and so whether it can be baked with `Animator:StepAnimations`, is undocumented.
 
 ## When to write your own solver instead

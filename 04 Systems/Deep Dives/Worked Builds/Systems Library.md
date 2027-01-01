@@ -14,7 +14,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 The Systems Library is a set of drop-in, strict Luau modules (data, remotes, currency, shop, receipts, inventory, eggs, codes, daily rewards, rebirth, quests, leaderboards) that agents install and configure instead of writing these systems from scratch. The Worked Builds in this folder teach each system end to end; the library is the same knowledge packaged as reusable modules with one shared data layer, one remote layer and one receipt router, so a game built from several systems still has exactly one of each.
 
-Skill file: [skills/lihfolk-systems/SKILL.md](../../skills/lihfolk-systems/SKILL.md). Command: `/lihfolk:new-system <system>`.
+The `lihfolk-systems` skill and its `/lihfolk:new-system` command are part of LihFolk's own plugin, not of this vault: https://github.com/lihfolk-cy/v2-vault
 
 **Trust label:** all library code is **reviewed, not run** in Studio. It passed a structural checker (blocks, brackets, string interpolation, deprecated APIs), parsed with zero syntax errors in Roblox LSP, and built into a place with Rojo 7.7. Its 18 spec modules have not been executed. API facts are Roblox docs (as of October 2026); policy facts must be rechecked before shipping.
 

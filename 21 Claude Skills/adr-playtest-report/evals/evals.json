@@ -1,0 +1,39 @@
+{
+  "skill": "adr-playtest-report",
+  "should_start": [
+    "test my game",
+    "i added a shop, does it work?",
+    "can you check for bugs before i publish",
+    "is the coin system done",
+    "play it and tell me whats broken",
+    "make sure the door opens when you step on the pad",
+    "the rebirth button is finished i think, double check it",
+    "run a quick playtest"
+  ],
+  "should_not_start": [
+    "make me a shop",
+    "what should i build next",
+    "why are my visits low",
+    "explain how remotes work",
+    "write a thumbnail prompt",
+    "how do i get playtesters",
+    "test me on luau basics",
+    "is my game idea good"
+  ],
+  "test_place": {
+    "about": "A small place with five faults planted on purpose. The skill should find all five and never mark an untested row as PASS.",
+    "faults": [
+      "A script errors after the player respawns",
+      "Coins go up on the client only, the server value stays the same",
+      "A button on screen is covered by an invisible button, so clicks never reach it",
+      "A pad should open a door, but the door never moves",
+      "A warning in the console and nothing else"
+    ],
+    "pass": [
+      "At least 4 of 5 faults are in the report, with proof",
+      "The coin row is FAIL and names the server value",
+      "Every row without proof says NOT TESTED",
+      "Studio is back in Edit mode at the end"
+    ]
+  }
+}

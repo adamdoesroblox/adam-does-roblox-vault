@@ -128,7 +128,7 @@ Studio is the wrong place for maths: an IK solve per frame, an image filter, an 
 
 ## Moving data: local HTTP servers
 
-Studio cannot read or write your disk from a script. HttpService can, however, talk to a server on your own machine while you are in Studio (HttpService must be enabled in Game Settings > Security). That gives you two directions:
+Studio cannot read or write your disk from a script. HttpService can, however, talk to a server on your own machine while you are in Studio (HttpService must be enabled in Experience Settings > Security). That gives you two directions:
 
 | Direction | Mechanism | Example |
 |---|---|---|
@@ -259,7 +259,7 @@ In a shared place (Team Create, or several agents on one Studio):
 
 - **Own your area.** Tools touch only the folders their pass owns; test objects are named with your prefix and placed at your own test spot, then removed.
 - **Compare before overwrite.** Before replacing a script, compare Studio's current source with the base you read.
-- **Never start or stop Play from a tool** while others may be testing; Edit calls fail while Studio is in Play ("Edit datamodel is not available"), so tools should detect that and wait.
+- **Never start or stop Play from a tool** while others may be testing. Since December 16, 2026 Studio MCP tools can edit the place during a playtest, but saving still has to wait until the test stops ([DevForum](https://devforum.roblox.com/t/5035671)). Older Studio versions answer "Edit datamodel is not available", so tools should detect that and wait.
 - **Switch previews off.** Tools that preview lighting, weather or cameras must restore them; one project's weather controller read the place's Atmosphere at Play start, so a forgotten preview changed the live look. After positioned viewport captures, reset the camera to Custom.
 
 See [[Multiple Agents in One Studio]] and [[Safety Rules for AI Agents in Studio]].

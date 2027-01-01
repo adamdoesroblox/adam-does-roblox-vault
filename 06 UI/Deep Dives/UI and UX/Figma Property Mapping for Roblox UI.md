@@ -12,7 +12,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - Constraints converted to `AnchorPoint`, Position and Size per the table.
 > - Auto layout mapped to `UIListLayout`, `UIPadding`, `UIFlexItem` and `AutomaticSize`.
 
-This is the readable version of the mapping that the `lihfolk-figma` converter applies, and that a hand build from the Figma MCP should follow. Each Figma property has a Roblox counterpart, an approximation, or a clear "do this instead". The contract file it mirrors is `skills/lihfolk-figma/references/property-mapping.md`; when one changes, change both.
+This is the readable version of the mapping that the `lihfolk-figma` converter applies, and that a hand build from the Figma MCP should follow. Each Figma property has a Roblox counterpart, an approximation, or a clear "do this instead". The converter is part of LihFolk's own plugin, not of this vault: https://github.com/lihfolk-cy/v2-vault
 
 Pipeline and handoff are in [[Figma to Roblox UI - Pipeline and Handoff]]. How to draw frames that need few approximations is in [[Designing Roblox UI in Figma - Frames, Safe Areas and Tokens]]. Engine detail behind the Roblox side is in:
 - [[Layout - Scale Offset and Constraints]];

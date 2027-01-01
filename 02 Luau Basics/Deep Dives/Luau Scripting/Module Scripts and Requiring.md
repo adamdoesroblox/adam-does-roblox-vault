@@ -98,6 +98,31 @@ Require-by-string rules (Docs): `./` starts at `script.Parent`, `../` at `script
 
 String paths read like file systems and work well with Rojo-style projects ([[External Tooling - Rojo Wally Selene StyLua]]). They break silently on renames just like instance paths; the type checker resolves them, so strict mode catches many path typos.
 
+### Your own aliases (added December 29, 2026)
+
+Since December 7, 2026 you can define short names such as `@Shared` (Roblox docs, https://devforum.roblox.com/t/5022154). Put a ModuleScript named exactly `.config` in a folder. Its aliases work for every script inside that folder, and the paths start from where the `.config` sits:
+
+```lua
+-- ReplicatedStorage/Game/.config (ModuleScript)
+return {
+	luau = {
+		aliases = {
+			Shared = "./Shared",
+			Packages = "./Packages",
+		},
+	},
+}
+```
+
+```lua
+-- any script inside ReplicatedStorage/Game
+local MathUtil = require("@Shared/MathUtil")
+```
+
+- If two `.config` modules define the same alias, the one closest to the requiring script wins.
+- `.luaurc` files do not work inside a place. Use the `.config` module.
+- Nothing changes for existing `require` calls. Some community tools that scan for `require(script...)` may not understand aliases yet, so check yours first.
+
 Asset-ID require (`require(1234567)`) loads a public `MainModule` asset, **server only** (Docs). It runs third-party code with full server access; treat it like any untrusted dependency ([[Creator Store and Toolbox Safety]]).
 
 ---

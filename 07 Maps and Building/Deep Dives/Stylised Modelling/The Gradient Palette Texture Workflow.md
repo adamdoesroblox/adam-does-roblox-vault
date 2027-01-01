@@ -78,7 +78,7 @@ So the strip must stay at least a couple of texels wide at the mip level a dista
 
 - Distant scenery uses 16 px or wider strips, or flat swatches.
 - Keep neighbouring strips **similar in value** where you can (order strips by family: greens next to greens), so a bleed is a slight shift, not a visible seam colour.
-- Test by viewing a prop at its furthest realistic distance in Studio and on a phone emulator, not only up close.
+- Test by viewing a prop at its furthest realistic distance in Studio and with a phone in the Device Simulator, not only up close.
 
 **[[ResampleMode]].** Roblox docs (as of October 2026) list a `ResampleMode` property on `SurfaceAppearance` using `Enum.ResamplerMode` with two items, `Default` and `Pixelated`. The reference page does not describe the behaviour. Pixelated presumably means nearest-neighbour magnification, which removes bilinear bleed up close and suits pixel-art palettes. Whether it changes mip selection at distance is unverified; test before relying on it. Plain `MeshPart.TextureID` has no such property.
 
@@ -230,7 +230,7 @@ A gradient atlas is a contract between the image and every mesh. Treat it like a
 - [ ] Layout table written and versioned; palettes named by layout and variant.
 - [ ] UVs 2 px inside strips; script or manual method applied consistently.
 - [ ] Uploaded as PNG; id stored in one place.
-- [ ] Test chart checked under the game's lighting, up close and at maximum distance, on a phone emulator.
+- [ ] Test chart checked under the game's lighting, up close and at maximum distance, with a phone in the Device Simulator.
 
 ## Related
 

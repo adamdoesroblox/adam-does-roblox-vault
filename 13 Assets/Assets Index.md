@@ -1,5 +1,7 @@
 ---
 tags: [roblox, assets, index]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # Assets Index
 
@@ -12,7 +14,7 @@ Everything free you can drop into a game, what's in this vault, and where to get
 | `13 Assets/Poly Haven/Hdris` | 30 skies as 2k `.hdr` files | CC0 |
 | `13 Assets/Poly Haven/Models` | 32 props as glTF (`.gltf` + `.bin` + textures) | CC0 |
 | `13 Assets/Kenney` | 7 low-poly kits: Platformer, Nature, Blocky Characters, Mini Dungeon, City (Commercial, Suburban, Roads). `.fbx` + `.glb` models with previews | CC0 (Kenney) |
-| `13 Assets/Kenney/UI Pack` + `Game Icons` | buttons, panels, sliders, a font, 400+ game icons (PNG + SVG) | CC0 (Kenney) |
+| `13 Assets/Kenney/UI Pack` + `Game Icons` | buttons, panels, sliders, a font, 105 game icons in black and white, two sizes (PNG + SVG) | CC0 (Kenney) |
 | `13 Assets/Kenney/Interface Sounds` + `Impact Sounds` | 230 `.ogg` sound effects: clicks, pops, confirms, hits, footsteps | CC0 (Kenney) |
 | `13 Assets/Icons/Ranks` | rank badges, PNG + SVG | CC0 (RhosGFX) |
 | `13 Assets/Icons/Keyboard Keys` | keyboard key prompts, PNG + SVG, light and black | CC0 (RhosGFX) |

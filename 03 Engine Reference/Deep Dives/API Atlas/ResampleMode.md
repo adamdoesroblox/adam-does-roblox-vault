@@ -45,6 +45,3 @@ API snapshot: member of `Decal`, `ImageButton`, `ImageLabel`, `SurfaceAppearance
 ### 54 Untextured Stylised Modelling
 [[The Gradient Palette Texture Workflow]]
 
-### Root notes
-Open Questions - Whole Vault
-

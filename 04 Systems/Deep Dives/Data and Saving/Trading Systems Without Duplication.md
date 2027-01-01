@@ -337,4 +337,4 @@ Scams are not duplication, but they generate more support tickets than dupes do.
 
 
 ## Related
-[[Economy Exploits - Dupes Races and Purchase Abuse]] · [[Serial-Numbered Limited Items - Atomic Counters]] · [[Purchase Data and Receipts]] · [[Dupe Hunting Test Script - Trades, Gifts, Drops and Rejoins]] · [[Data Loss Prevention and Recovery]] · [[Global State and Live Config]] · [[OrderedDataStores and Leaderboards]]
+[[Trading System]] · [[Economy Exploits - Dupes Races and Purchase Abuse]] · [[Serial-Numbered Limited Items - Atomic Counters]] · [[Purchase Data and Receipts]] · [[Dupe Hunting Test Script - Trades, Gifts, Drops and Rejoins]] · [[Data Loss Prevention and Recovery]] · [[Global State and Live Config]] · [[OrderedDataStores and Leaderboards]]

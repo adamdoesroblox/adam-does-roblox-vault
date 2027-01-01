@@ -53,6 +53,7 @@ Roblox does not publish a per-device client budget. What Docs do give:
 - High usage alone is not a bug; investigate when crash rates exceed 2 to 3%, especially after an update.
 
 Working targets that have held up for mid-sized games (rule of thumb):
+
 | Target device | Total client memory goal |
 |---|---|
 | Low-end phone | stay well under 1 GB in heavy areas |
@@ -75,7 +76,7 @@ Docs facts worth memorising:
 - **Texture memory depends on pixel count, not file size.** A 1024x1024 texture uses four times the memory of a 512x512. Changing format or dropping alpha does not reduce it.
 - Keep most images at 512x512 or smaller, minor images under 256x256.
 - **Uploading the same image twice makes two asset ids and loads it twice.** Upload once, reuse the id. Tint with `SurfaceAppearance.Color` instead of uploading coloured variants. Use sprite sheets with `ImageRectOffset`/`ImageRectSize` for UI.
-- The 3D importer does not deduplicate meshes; importing a whole scene can give identical meshes different ids. Import pieces individually and duplicate in Studio.
+- The Importer (File > Import) does not deduplicate meshes; importing a whole scene can give identical meshes different ids. Import pieces individually and duplicate in Studio.
 - Audio can use a lot of memory if everything loads at once.
 
 Asset memory shows in PlaceMemory as `GraphicsTexture`, `GraphicsMeshParts` and `Sounds`. See [[Textures Decals and Texture Memory]] and [[Art Budgets - Triangles Draw Calls Memory]].

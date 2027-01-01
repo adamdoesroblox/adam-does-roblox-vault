@@ -36,10 +36,19 @@ Design consequence: the first session must hook (bounce rate) and the game must 
 | **A custom thumbnail is required** for Home recommendation eligibility (default placeholder does not count; 16:9, ideally 1920x1080; up to 5) | October 19, 2026 | Roblox docs, https://devforum.roblox.com/t/homepage-recommendation-eligibility-now-requires-a-custom-thumbnail/4945086/1 |
 | Impressions, clicks and plays from Home, Search and Charts recorded differently; RFY ranking unchanged | October 12, 2026 | Roblox docs, https://devforum.roblox.com/t/improved-discovery-measurement-in-creator-analytics/4930122 |
 | A game's Sponsored ad and its RFY tile may both appear on Home | Oct 2026 tests | Roblox docs, https://devforum.roblox.com/t/upcoming-tests-sponsored-experiences-to-appear-within-recommended-for-you-on-home/3938575 |
-| Experiments: Early Harm Detection, near-real-time playtime, payer conversion and ARPU for the first 24 h, refreshed every 5 min | Sept 2026 | Roblox docs, https://devforum.roblox.com/t/experiments-catch-experiment-regressions-faster-with-early-harm-detection/4907734 |
+| Experiments: Early Harm Detection, near-real-time playtime, payer conversion and ARPU for the first **72 h** (was 24 h), refreshed every 5 min. It only flags harm with at least 10,000 enrolled players | Sept 2026, 72 h since December 2026 | Roblox docs, https://devforum.roblox.com/t/experiments-catch-experiment-regressions-faster-with-early-harm-detection/4907734 |
 | Ads Manager "Earnings" objective open to nearly 30,000 games | Sept 2026 | Roblox docs, weekly recap Sept 28-Oct 2, 2026 |
 
 Analytics comparisons across October 12, 2026 are not like-for-like.
+
+Added December 29, 2026:
+
+| Change | Date | Source |
+|---|---|---|
+| Icons and thumbnails that break the guidelines are replaced. A game left with the default thumbnail is not eligible for Home recommendations | from December 11, 2026 | https://devforum.roblox.com/t/5027988 and https://create.roblox.com/docs/production/publishing/experience-icons |
+| Entry bar for Roblox Kids and Select starts going down from 250 to **100 highly engaged players**. Compare your number in Creator Hub > your game > Publish Settings > Manage Audience. The separate bar to stay in is 25 | from November 19, 2026 | https://devforum.roblox.com/t/4930524 and https://devforum.roblox.com/t/4820164 |
+| Ads Manager goal names changed: "Plays" is now **All plays**, and **Only longer plays** is a new beta goal for players who stay longer, at a higher cost per play | December 16, 2026 | https://devforum.roblox.com/t/5035700 |
+| Experiments show results per player segment (age bracket, new or returning and more) | December 2026 | https://devforum.roblox.com/t/5033807 |
 
 ## 3. DevEx rates
 
@@ -95,6 +104,16 @@ Impact: a pass's price differs by player. Display the price from `GetProductInfo
 ## 7. Creator Store sells for USD
 
 **Roblox docs** (DevForum "Buy and Sell Models on the Creator Store": https://devforum.roblox.com/t/buy-and-sell-models-on-the-creator-store/4142112): eligible ID-verified creators can sell Models (and plugins) for **USD only**, keeping 100% minus sales tax and payment processing, with no DevEx fee. Paid models are Restricted assets; collaborators may need explicit permission. Paid models are used for AI training only if the seller opts in. **Unverified:** exact launch dates.
+
+## 8. New ways to earn (added December 29, 2026)
+
+| Change | Date | Source |
+|---|---|---|
+| **Pass free trials:** a player tries a pass for one game session. Off until you turn it on per pass. Checks that treat "owns the pass" as permanent need a fix, see [[MarketplaceService]] | December 2, 2026 | https://devforum.roblox.com/t/4995943 |
+| `MarketplaceService:PromptVIPServerPurchase()` offers a private server inside the game. Private servers must be turned on first | December 3, 2026 | https://devforum.roblox.com/t/5014427 |
+| **Pre-roll ads:** a short video while the player joins, skippable after 5 seconds, 70% revenue share. Not in Paid Access games and not for Roblox Plus members. Games that need join changes get them from February 15, 2027, see [[Pre-Roll Ads - Fix Your Join Flow]] | from December 15, 2026 | https://devforum.roblox.com/t/5032249 |
+| **Demo Mode** for Paid Access games: players try part of the game before buying | December 2026 | https://devforum.roblox.com/t/5016804 |
+| Revenue share on brand deals (Advertising Integrations). The Viewability Tracking API is required by then | March 1, 2027 (moved from January 1) | https://devforum.roblox.com/t/4527365 |
 
 ## Common mistakes
 

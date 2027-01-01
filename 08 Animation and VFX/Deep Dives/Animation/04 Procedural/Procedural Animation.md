@@ -47,7 +47,7 @@ Do not reach for procedural motion when an authored clip would read better. A pr
 
 Two facts from the official `AnimationConstraint` reference matter here:
 
-- On experiences with the Avatar Joint Upgrade (the default for new experiences), R15 player characters spawn with `AnimationConstraint` joints instead of `Motor6D`. `IsA("Motor6D")` is false for them, so code that looks for `Motor6D` silently finds nothing.
+- On experiences with the Avatar Joint Upgrade (the default now, and forced on for every R15 experience from February 18, 2027: [[Avatar Joint Upgrade - Fix Your Game Before February 18]]), R15 player characters spawn with `AnimationConstraint` joints instead of `Motor6D`. `IsA("Motor6D")` is false for them, so code that looks for `Motor6D` silently finds nothing.
 - The docs recommend multiplying into `Transform` during `PreSimulation` instead of writing `C0`/`C1`, because it stacks with animation tracks and keeps retargeting intact.
 
 The reference project measured this in practice: its live character rigs used `AnimationConstraint`, and "all procedural posing code must accept both joint types". Its tools read joint frames like this:

@@ -43,7 +43,7 @@ Spec points from the character body docs (as of October 2026; the cached version
 | Each arm and leg | Up to 1,248 |
 | Whole body (auto-setup page) | 10,742 triangles total |
 | Geometry | Watertight (outer cages exempt), no n-gons, transforms frozen with pivots at 0, 0, 0 |
-| Body scale | Slender via Rig Type "Rthro Narrow", Classic via "Default" in the 3D Importer |
+| Body scale | Slender via Rig Type "Rthro Narrow", Classic via "Default" in the Importer |
 | Cages | Bodies must include an outer cage to be compatible with layered accessories (layered spec page) |
 | Face accessories | Eyebrows and eyelashes cannot be sold alone; they ship bundled with a body (or makeup) |
 

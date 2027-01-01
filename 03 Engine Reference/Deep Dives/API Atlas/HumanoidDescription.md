@@ -49,5 +49,5 @@ API snapshot: class, inherits `Instance`.
 [[Players - Engine Reference Card]]
 
 ### Root notes
-[[Vault Map]] · Open Questions - Whole Vault
+[[Vault Map]]
 

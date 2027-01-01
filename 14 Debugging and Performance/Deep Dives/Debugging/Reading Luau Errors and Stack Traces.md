@@ -165,8 +165,8 @@ You tried to re-parent an instance that was destroyed (`Destroy()` locks `Parent
 |---|---|
 | "can only be called by the backend server" / "can only be called from the server" | client called a server-only API, for example `DataStoreService` |
 | "lacking capability" or "The current thread cannot access" | security context or sandboxed script capability (plugins, Actors with capabilities, CoreGui) |
-| "HTTP requests are not enabled" | HttpService disabled in Game Settings |
-| "Studio access to API services is not enabled" (error 403 for DataStores) | Game Settings, Security, enable Studio access ([[Debugging DataStore Problems]]) |
+| "HTTP requests are not enabled" | HttpService disabled in Experience Settings |
+| "Studio access to API services is not enabled" (error 403 for DataStores) | Experience Settings, Security, enable Studio access ([[Debugging DataStore Problems]]) |
 
 Exact wording varies with engine versions; match on the meaning.
 

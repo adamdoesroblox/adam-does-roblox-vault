@@ -38,6 +38,3 @@ API snapshot: member of `BasePart`.
 ### 62 Engine Reference Cards
 [[BasePart - Engine Reference Card]]
 
-### Root notes
-Open Questions - Whole Vault
-

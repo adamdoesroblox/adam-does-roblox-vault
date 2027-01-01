@@ -33,6 +33,3 @@ API snapshot: member of `Lighting`.
 ### 54 Untextured Stylised Modelling
 [[Lighting Untextured Art in Roblox]]
 
-### Root notes
-Open Questions - Whole Vault
-

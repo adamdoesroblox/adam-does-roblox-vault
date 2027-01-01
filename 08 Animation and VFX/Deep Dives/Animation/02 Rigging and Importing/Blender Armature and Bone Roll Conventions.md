@@ -36,9 +36,9 @@ Three consequences matter for Roblox:
 |---|---|---|---|
 | Blender (convention used here) | character right = **-X** | +Z | **-Y** (faces you in Front view) |
 | glTF file (exported with "+Y Up") | -X | +Y | **+Z** (the glTF convention for "front") |
-| Roblox after the 3D Importer | +X | +Y | **-Z** (`LookVector`) |
+| Roblox after the Importer | +X | +Y | **-Z** (`LookVector`) |
 
-The Blender glTF exporter with "+Y Up" maps Blender `(x, y, z)` to glTF `(x, z, -y)`. The reference project then **measured** that Studio's 3D Importer turns each GLB 180 degrees about Y: glTF x and z land on Roblox -x and -z. Composed:
+The Blender glTF exporter with "+Y Up" maps Blender `(x, y, z)` to glTF `(x, z, -y)`. The reference project then **measured** that Studio's Importer turns each GLB 180 degrees about Y: glTF x and z land on Roblox -x and -z. Composed:
 
 ```
 Blender (x, y, z)  ->  Roblox (-x, z, y)

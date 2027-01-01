@@ -1,5 +1,7 @@
 ---
 tags: [roblox, faq, ui]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # FAQ - How Do I Make UI That Does Not Look AI-Made
 
@@ -14,9 +16,9 @@ Why AI-made UI looks "vibecoded" and how to get a clean, game-quality result.
 
 ## The fix: design first, code second
 1. **Pick references.** Screenshot the shop, inventory and HUD of 3-5 top games in your genre. Sites like Interface In Game collect real game UI (see [[Free Asset and Audio Sites]]).
-2. **Make a mini style guide** before any code: 1 font (bold, like Fredoka One or Luckiest Guy), 3-4 colours, one button style, one frame style, one icon pack.
+2. **Make a mini style guide** before any code: 1 font (bold, like Fredoka One or Luckiest Guy), 3-4 colours, one button style, one frame style, one icon pack. Fill-in version: [[UI Style Guide and Art Brief Templates]].
 3. **Use real art.** Buttons and frames as images (9-slice so they stretch cleanly), icons from ONE pack. Free CC0 packs are in `13 Assets` (Kenney UI Pack, game icons).
-4. **Or start from a kit.** The Stud UI Clean skill gives Claude a tested chunky simulator-style kit (MIT): https://github.com/TemporaryLooker22/Stud-UI-Clean-Roblox . More in [[Community GitHub Skills and Repos]] and [[LihFolk Stud Packs]].
+4. **Or start from a kit, and don't let Claude copy it by hand.** A homemade copy misses the layers that make a button look 3D. Stud UI Clean is a chunky simulator-style kit with icons (MIT): https://github.com/TemporaryLooker22/Stud-UI-Clean-Roblox . Check two things in your own game: when we tested it on December 29, 2026, 12 of its pictures were private and stayed empty, and the windows were small on phones. The VIP skill `adr-stud-ui-kit` has the kit with both fixed, plus seven finished screens ([[Claude Skills Start Here]]). More kits: [[Community GitHub Skills and Repos]] and [[LihFolk Stud Packs]].
 5. **Then let Claude build it**, giving it the style guide and a screenshot of the target.
 6. **Screenshot and compare** on phone, tablet and PC sizes, fix what's off ([[Phone and Tablet UI]]).
 

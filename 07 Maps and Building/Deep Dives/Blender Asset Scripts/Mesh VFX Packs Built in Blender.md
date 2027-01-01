@@ -34,7 +34,7 @@ A first VFX preview built in Studio from Parts and ParticleEmitters was called "
 - **Crossed ribbons for bolts.** Two perpendicular flat strips read as a glowing line from any angle without the tube look.
 - **Nested shells for fire.** Three or four flame shells of decreasing radius and height, each with its own tongue count, give depth for very few triangles.
 - **Uploading textures.** A local HTTP server in the texture folder plus Studio's image upload returns asset ids for every texture in one call.
-- **Importing meshes is manual.** File > Import 3D with Merge Meshes off; then apply the uploaded textures and animate with TweenService.
+- **Importing meshes is manual.** File > Import with Merge Meshes off; then apply the uploaded textures and animate with TweenService.
 
 ## Look and render rules
 

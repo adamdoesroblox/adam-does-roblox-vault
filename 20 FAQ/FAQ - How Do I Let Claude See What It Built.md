@@ -1,5 +1,7 @@
 ---
 tags: [roblox, faq, ai-workflow, testing]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # FAQ - How Do I Let Claude See What It Built
 
@@ -36,7 +38,7 @@ Browser testing skills (like Playwright skills) control a **web browser**. They'
 ## Make it a habit
 - Ask for one piece at a time, with a screenshot after each.
 - Make Claude list the differences before it says "done".
-- Playtest on phone size too (Studio's device emulator).
+- Playtest on phone size too (Studio's Device Simulator).
 - More testing steps: [[The Test Loop]].
 
 ## Related

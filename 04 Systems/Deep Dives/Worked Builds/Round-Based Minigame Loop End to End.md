@@ -94,7 +94,7 @@ Map building rules (rule of thumb):
 - `Spawns` holds anchored, `CanCollide = false`, `Transparency = 1` parts. Have at least as many spawns as your max server size, or players stack on top of each other.
 - `Lava` is an anchored part with `CanCollide = false` at the bottom of the map. The minigame moves it up.
 
-Enable **Game Settings > Security > Enable Studio Access to API Services** so `PlayerStore` can save in Studio (Roblox docs).
+Enable **Experience Settings > Security > Enable Studio Access to API Services** so `PlayerStore` can save in Studio (Roblox docs).
 
 ---
 
@@ -885,9 +885,9 @@ UI build notes (rule of thumb): anchor `Status` and `Timer` to the top centre in
 ## 8. Testing in Studio
 
 1. **Solo smoke test.** Play (F5). With `MinPlayers = 1` in Studio, intermission starts within a second. Vote, get placed on the map, let the lava kill you. Expect "Nobody survived!", no win (a solo round never counts), and a respawn in the lobby.
-2. **Real round.** Test tab > Clients and Servers, 3 players. Kill one by walking into lava, have another reset, keep the third alive. Expect the round to end immediately when one remains, the survivor's Wins to go up by one, and everyone back in the lobby.
+2. **Real round.** Pick **Server & Clients** in the dropdown next to Play, with 3 clients. Kill one by walking into lava, have another reset, keep the third alive. Expect the round to end immediately when one remains, the survivor's Wins to go up by one, and everyone back in the lobby.
 3. **Leave mid-round.** Close a client window during Playing. The server output must show no errors and the round must still end normally.
-4. **Late joiner.** Start a 2-player test, wait until Playing, then add a third client (Clients and Servers lets you add players). The new player should see "Climb! The lava is rising." in the status bar and the timer, and stay in the lobby.
+4. **Late joiner.** Start a 2-player test, wait until Playing, then add a third client (Server & Clients lets you add players). The new player should see "Climb! The lava is rising." in the status bar and the timer, and stay in the lobby.
 5. **Vote abuse.** In a client view, run in the command bar: `game.ReplicatedStorage.RoundRemotes.Vote:FireServer({})` then `:FireServer(string.rep("x", 1e5))` then `:FireServer("Volcano")` in a loop of 1,000. Expect no errors and the tally to change at most twice a second.
 6. **Save check.** Win a round, stop the test, play again. Wins should persist. If they do not, check API access and the output for `PlayerStore` warnings (see [[Debugging DataStore Problems]]).
 7. **Broken minigame.** Temporarily add `error("boom")` at the top of `start` in LavaRise. The server should warn, end the round, and keep looping.

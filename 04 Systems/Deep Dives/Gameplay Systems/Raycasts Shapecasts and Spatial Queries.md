@@ -64,7 +64,7 @@ The old methods (`FindPartOnRay*`, `FindPartsInRegion3*`, `IsRegion3Empty*`) are
 | `Tolerance` | | yes | Slightly enlarge the query volume, 0 to 0.05 studs |
 | `FilterDescendantsInstances`, `FilterType`, `AddToFilter` | yes | yes | Older filter API, documented as superseded by Exclude/Include |
 
-Exclusion beats inclusion when an instance appears in both. Existing code using `FilterDescendantsInstances` with `Enum.RaycastFilterType.Exclude/Include` still works; new code should use the clearer pair. If you ship to an older Studio version or rely on plugins that read the old properties, check both exist before switching.
+Exclusion beats inclusion when an instance appears in both. Existing code using `FilterDescendantsInstances` with `Enum.RaycastFilterType.Exclude/Include` still works; new code should use the clearer pair. Roblox plans to mark the old pair as deprecated later, which would only show a script warning ([Roblox, April 7, 2026](https://devforum.roblox.com/t/4563575)). If you ship to an older Studio version or rely on plugins that read the old properties, check both exist before switching.
 
 ### Inclusion rules
 A part is a candidate only if:

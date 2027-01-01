@@ -110,7 +110,7 @@ Other systems can read `Lifecycle.closing` to stop starting new work (no new mat
 When you publish a new place version, existing servers keep running the old version. From the Roblox docs ("Release game updates", as of October 2026):
 
 - If you do nothing, players move to the new version as old servers **eventually empty and shut down**.
-- In the Creator Dashboard (**Configurations > Server management**) you can **Restart servers**; the recommended option is **Restart only servers with outdated versions**, which leaves servers already on the latest version alone.
+- In the Creator Hub (**Monitoring > Observability > Server Management**, until December 7, 2026 under Configurations) you can **Restart servers**; the recommended option is **Restart only servers with outdated versions**, which leaves servers already on the latest version alone.
 - A **delay** (server bleed-off) of **1 to 60 minutes** lets players leave on their own first.
 - On restart Roblox **stops matchmaking** into affected servers (invites, teleports and joins via friends still work), waits out the delay, then **automatically moves players to the updated version**; players from the same old server go to the same replacement server.
 - Affected servers receive `DataModel.ServerRestartScheduled(restartTime, source, attributes)`. `restartTime` is a `DateTime` (the restart may be slightly later, never earlier); `source` is `DeveloperUpdate` for your updates and `RobloxMaintenance` for maintenance; `attributes` carries developer-supplied metadata (restarts can also be launched through Open Cloud).
@@ -156,7 +156,7 @@ Today, restarting through Server management already moves players to an updated 
 Caveats:
 
 - Teleports are **disabled during moderation shutdowns** (Roblox docs). A soft shutdown must not be the only thing protecting saves; save first, teleport second.
-- `TeleportService` does not work in Studio, so test on a live private experience.
+- Test this flow on a live private experience. `TeleportAsync` works in Studio's Test and Team Test since November 5, 2026, but the code below skips Studio, and `game.PrivateServerId` is always empty in Test mode, so the holding-server check would never pass there. (Updated December 29, 2026.)
 - A DevForum report says teleports from `BindToClose` misbehave during dashboard restarts; a Roblox staff reply says they work when you trigger the shutdown yourself (unverified; test it).
 - Keep it short: everything must finish inside the 30 seconds, including your final saves.
 
@@ -259,3 +259,5 @@ Log a heartbeat every few minutes with uptime, player count, memory and key coun
 
 ## Related
 [[Places Universes and Experience Settings]] · [[Cookbook - Data and Saving]] · [[Cross-Server Messaging]] · [[Live Incident Response and Post-Mortems]] · [[RemoteEvents RemoteFunctions and Unreliable Remotes]] · [[Client-Server Model]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: new menu path for restarting servers.*

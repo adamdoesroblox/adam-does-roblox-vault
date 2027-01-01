@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, badges]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # BadgeService
@@ -16,8 +18,10 @@ Reference card for awarding badges (achievements that show on a player's Roblox 
 |---|---|
 | `BadgeService:AwardBadgeAsync(userId, badgeId)` | Gives the badge. Returns `true` if it was awarded. Yields, can error. Server only. |
 | `BadgeService:UserHasBadgeAsync(userId, badgeId)` | `true` if they already own it. Yields, can error. |
-| `BadgeService:CheckUserBadgesAsync(userId, badgeIds)` | Checks several badges for one user in a single call (fewer requests than many `UserHasBadgeAsync` calls). Yields. |
-| `BadgeService:GetBadgeInfoAsync(badgeId)` | Table with `Name`, `Description`, `IconImageId`, `IsEnabled`. |
+| `BadgeService:GetUserBadgesAsync(userId, badgeIds)` | Checks up to 100 badges for one user in a single call. Returns a list with one entry per badge they own: `BadgeId` and `AwardedDate` (a `DateTime`). Yields, can error. |
+| `BadgeService:GetBadgeInfoAsync(badgeId)` | Table with `Name`, `Description`, `IconImageId`, `IsEnabled`, `AwardCount`, `PastDayAwardCount` and `Rarity` (0 to 1, the share of players who earned it in the past day). |
+
+`GetUserBadgesAsync` and the last three `GetBadgeInfoAsync` fields were announced on December 10, 2026: https://devforum.roblox.com/t/5026424
 
 ## Example: award a badge safely
 `Script` in `ServerScriptService`.
@@ -75,10 +79,14 @@ end
 - **The badge must be enabled** and belong to this experience. Disabled or wrong-experience badges fail.
 - **Badge IDs are numbers.** Keep them in one config ModuleScript so you don't paste wrong IDs around.
 - **Don't spam awards** inside `Touched` handlers. A touch fires many times a second. Debounce per player.
-- **Deprecated:** `AwardBadge`, `UserHasBadge`, `IsDisabled`, `IsLegal`. Use the `Async` versions above.
+- **On the client you can only check yourself.** `UserHasBadgeAsync` and `GetUserBadgesAsync` from a LocalScript work for the local player only.
+- **Deprecated:** `AwardBadge`, `UserHasBadge`, `IsDisabled`, `IsLegal`. Use the `Async` versions above. `CheckUserBadgesAsync` still works but is deprecated since December 10, 2026: use `GetUserBadgesAsync`.
 
 ## Limits
-- Creating badges (free per day vs paid), request rates, and how many IDs `CheckUserBadgesAsync` accepts: check the Creator Docs for current limits.
+- `AwardBadgeAsync`: 50 + 35 x players, per minute.
+- `GetUserBadgesAsync`: 10 + 5 x players, per minute in each server, up to 100 badge IDs per call.
+- Creating badges: 5 free per game per day, then 100 Robux each. Check the Creator Docs for current limits: https://create.roblox.com/docs/production/publishing/badges
+- To see how your badges are doing, open the Creator Hub, pick your game, then **Monitoring > Badges**.
 
 ## Related
 - [[Retention]]

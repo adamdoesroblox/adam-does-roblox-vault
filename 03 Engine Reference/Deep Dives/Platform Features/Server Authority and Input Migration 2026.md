@@ -13,7 +13,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 > - `BindToSimulation` code sits in a ModuleScript both sides run; uses `time()`; no Destroy, reparent or UserInputService.
 > - Predicted state lives in at most 64 attributes with short names and short strings.
 
-In 2026 Roblox shipped three linked changes: **Server Authority** (server-authoritative simulation with client prediction and rollback), a **rewrite of physics replication**, and the **Input Action System** (IAS), which now drives the default player scripts. Each one changes code that every pre-2026 model writes by reflex. Labels follow [[Roblox Changes 2025-2026]].
+In 2026 Roblox shipped three linked changes: **Server Authority** (server-authoritative simulation with client prediction and rollback), a **rewrite of physics replication**, and the **Input Action System** (IAS), which now drives the default player scripts. Each one changes code that every pre-2026 model writes by reflex. Labels follow [[Roblox Changes 2025-2026]]. New to this? Start with [[Input Actions and Server Authority in Plain Words]].
 
 ## 1. Server Authority (full release July 9, 2026)
 
@@ -77,6 +77,16 @@ RunService:BindToSimulation(function(_dt: number)
 end)
 return true
 ```
+
+### December 2026 improvements (added December 29, 2026)
+
+Roblox docs, December 16, 2026: https://devforum.roblox.com/t/5035614
+
+- Resimulation is faster and input buffering is better, so less extra input latency on slow devices and connections.
+- The **Server Authority Visualizer** now also works in the Roblox client: press **Ctrl+Shift+F6**. Input Latency should be 0. Resim Steps at or above Max Resim Steps means the device cannot keep up.
+- Studio Assistant has a Server Authority skill that can build, audit, debug or convert a game.
+- Fixes: camera rotation above 60 Hz, ladders, the Getting Up state, slightly rotated geometry, artifacts around the world origin.
+- `RunService:BindToAnimation(fn, frequency, priority)` is a hook that runs just before Animators update when `UseFixedSimulation` is on.
 
 ## 2. Next Generation Replication: property ordering is gone
 
@@ -142,7 +152,7 @@ for _, key in { Enum.KeyCode.Q, Enum.KeyCode.ButtonX } do
 	b.KeyCode = key
 	b.Parent = dash
 end
--- touch: bind to an on-screen button (InputBinding.UIButton; check the reference)
+-- touch: add one more InputBinding and set its UIButton to an on-screen GuiButton
 Players.PlayerAdded:Connect(function(p) template:Clone().Parent = p end)
 ```
 

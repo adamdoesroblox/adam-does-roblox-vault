@@ -49,6 +49,8 @@ What each motion does to a held blade (hammer-type grip):
 
 ## 4. The solve (lihanim/sword.py)
 
+`lihanim/sword.py` is LihFolk's own script and is not in this vault. The steps below are the method.
+
 Keys are written as `Clip.skey(frame, ease, lt_p, lt_r, ut, head, rh or rhl, blade, edge, lh or lhl, ...)`: torso pose, wrist target, blade direction and (optionally) edge direction. For each key the solver:
 1. Searches the **elbow swivel** (24 positions around the shoulder-wrist line) and small **wrist-target nudges** (up to 0.45 studs).
 2. For each candidate, solves the **wrist** (twist, deviation, flexion) inside the limits above. The cost puts blade direction first, edge second, a neutral wrist third.
@@ -103,3 +105,5 @@ The blade must sit **25 to 75 degrees off the shoulder-to-hand line, on the thum
 
 ## Related
 [[Human Swing Biomechanics]] · [[Arm Twist and Grip Roll - Lessons from Baked Sword Clips]] · [[Animation Quality Standard]] · [[Elbow Poles Swivel and Joint Limits]] · [[Posing and Silhouettes]] · [[Locomotion Readability - Lessons from Blind Panels]] · [[Spec-Driven Move Authoring]] · [[Case Study - Fixing Hundreds of Attack Clips]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: a note that LihFolk's own script is not included.*

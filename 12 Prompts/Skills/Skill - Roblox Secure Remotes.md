@@ -4,7 +4,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 ---
 # Skill - Roblox Secure Remotes
 
-**Skill file:** [skills/roblox-secure-remotes/SKILL.md](../skills/roblox-secure-remotes/SKILL.md) (folder name `roblox-secure-remotes`)
+**Skill file:** not included in this vault. Make your own from this note with the steps in [[Skills Start Here]] (folder name `roblox-secure-remotes`), or use a ready skill from [[Claude Skills Start Here]].
 
 ## What it does
 
@@ -23,7 +23,7 @@ For a review, it lists every remote, checks each handler against that order, gre
 ## Key numbers it uses
 
 - About 500 client-to-server requests per second per client, shared by remotes of the same type (Roblox docs).
-- Unreliable payloads over 1,000 bytes are dropped silently (Roblox docs).
+- Unreliable payloads over 1,000 bytes are dropped. Only Studio's Output tells you (Roblox docs).
 - Rate limits at 1.5x to 2x the fastest legitimate use (rule of thumb).
 
 ## When to use it
@@ -39,4 +39,6 @@ Adding or changing any remote, Touched handler, ProximityPrompt or ClickDetector
 - [[Skills Start Here]]
 - [[Skill - Roblox Anti-Exploit Review]] for the whole-game view
 - [[Skill - Roblox System Builder]], which calls this skill for every handler
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: replaced the link to a skill file that is not included.*
 

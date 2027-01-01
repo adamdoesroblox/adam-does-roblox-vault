@@ -105,7 +105,7 @@ A curve mesh costs `profile points x rings x 2` triangles, plus caps. Every savi
 
 ## 6. The LihFolk helper module
 
-`skills/roblox-blender-modeling/scripts/lihfolk_curves.py` sits next to `lihfolk_bpy.py` and imports its class budgets. Every builder returns a single watertight mesh object with quads and triangle-fan caps, one UV map inside 0 to 1, and normals facing out. It estimates triangles before building; with `auto_fit=True` it coarsens the ring spacing until the estimate fits the class ceiling, otherwise it raises `BudgetError`.
+[`lihfolk_curves.py`](https://github.com/lihfolk-cy/v2-vault/blob/main/skills/roblox-blender-modeling/scripts/lihfolk_curves.py) (in LihFolk's repo, not in this vault) sits next to `lihfolk_bpy.py` and imports its class budgets. Every builder returns a single watertight mesh object with quads and triangle-fan caps, one UV map inside 0 to 1, and normals facing out. It estimates triangles before building; with `auto_fit=True` it coarsens the ring spacing until the estimate fits the class ceiling, otherwise it raises `BudgetError`.
 
 | Function | Does |
 |---|---|

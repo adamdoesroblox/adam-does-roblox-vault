@@ -38,7 +38,11 @@ Developer impact:
 | Roblox Select | 9-15 | Up to Moderate **and** passes selection |
 | Standard | 16+ | Unchanged |
 
-Selection: developer verification, real-time evaluation (how users 16+ engage with the game, user reports), maturity rating and default exclusions. Social hangouts, sensitive issues and free-form drawing games are excluded by default. Creator requirements: **ID verification, two-step verification, and either a Roblox Plus or Premium subscription at least 2 months old or a one-time refundable per-game fee** (Docs, Kids and Select publishing page; the April 2026 announcement listed Plus only). Roblox plans to move to the IARC rating framework later in 2026 (status **Unverified** as of 2026-10-28). In Roblox Kids all communication is off by default.
+Selection: developer verification, real-time evaluation (how users 16+ engage with the game, user reports), maturity rating and default exclusions. Social hangouts, sensitive issues and free-form drawing games are excluded by default. Creator requirements: **ID verification, two-step verification, and either a Roblox Plus or Premium subscription at least 2 months old or a one-time refundable per-game fee** (Docs, Kids and Select publishing page; the April 2026 announcement listed Plus only). In Roblox Kids all communication is off by default.
+
+Updated December 29, 2026:
+- **Entry bar:** Roblox began lowering it from 250 to **100 highly engaged players** on November 19, 2026. Your live number is in Creator Hub > your game > Publish Settings > Manage Audience (https://devforum.roblox.com/t/4930524). A game that got in needs 25 to stay in (https://devforum.roblox.com/t/4820164).
+- **IARC ratings start in Australia on February 2, 2027.** Games in Kids and Select need an accepted IARC questionnaire to stay playable there. Roblox pre-fills it. You review it, edit it if needed and accept it. Other games do nothing (https://devforum.roblox.com/t/4985897).
 
 Impact: a game for young players needs a Minimal or Mild label, a verified owner with Plus/Premium or the per-game fee, and nothing that classifies it as a hangout or free-form creation game.
 
@@ -54,7 +58,7 @@ Impact: a game for young players needs a Minimal or Mild label, a verified owner
 | Restricted | Age-verified (ID) 18+ |
 | Social hangout, no private spaces | Age-checked 16+ |
 | Social hangout with private spaces (bedrooms, stalls, tents) | Age-verified 18+ |
-| Free-form user creation | 16+ |
+| Free-form user creation: drawing, painting, writing or spraying that other players can see, also when it is timed or per round, and games that use `AssetService:PromptCreatePlatformContentAsync()` (Roblox recap, December 11, 2026: https://devforum.roblox.com/t/5027988) | 16+, and you must disclose it |
 | Sensitive issues as primary theme | 16+, not recommended or discoverable unless age-verified |
 | Romantic themes, alcohol, strong language, strong violence, heavy realistic blood | Age-verified 18+ |
 
@@ -121,6 +125,10 @@ end)
 | Updated Terms of Use and Privacy Policy take effect | November 1, 2026 | Roblox docs, https://devforum.roblox.com/t/updates-to-the-roblox-terms-of-use-november-2026/4907620/1 |
 | Usernames of accounts deleted under RTBF are retired permanently | late Sept 2026 | Roblox docs, https://create.roblox.com/docs/production/publishing/RTBF-and-creators |
 | Community Standards apply at Roblox events | Sept 2026 | Roblox docs, weekly recap Sept 28-Oct 2, 2026 |
+| Icons and thumbnails that break the guidelines are replaced (added December 29, 2026) | December 11, 2026 | https://devforum.roblox.com/t/5027988 |
+| Reminder: apps, launchers and browser extensions that change the client, automate play or get around protections are not allowed. Use official login (OAuth) and Open Cloud | December 11, 2026 | same recap |
+| IARC questionnaire needed for Kids and Select games in Australia | February 2, 2027 | https://devforum.roblox.com/t/4985897 |
+| Platform-integrated chat on by default, then required | February 2027, May 2027 | https://devforum.roblox.com/t/4948433 |
 
 ## Common mistakes
 

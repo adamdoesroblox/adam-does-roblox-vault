@@ -49,7 +49,7 @@ Everything a tool can do is a tool; the human does the import (Studio cannot imp
 
 ## Step 0: the import
 
-- **File > Import 3D**, the `.glb`, **Merge Meshes OFF** (each mesh stays its own part, so hinges have something to move), **Rig: none** (the weapon is not a skinned rig; hinges are built afterwards), insert into Workspace.
+- **File > Import**, the `.glb`, **Merge Meshes OFF** (each mesh stays its own part, so hinges have something to move), **Rig: none** (the weapon is not a skinned rig; hinges are built afterwards), insert into Workspace.
 - The setup script embeds **three reference parts** (`RbxRefA/B/C`) at known design-space positions. They are how the installer recovers the import's exact rotation and scale later (see [[Weapon Design Rig Builder]]). Their presence is also the "this is our import" fingerprint.
 - **Find the import by name, never by Selection.** Several imports can sit in Workspace at once, and whatever happens to be selected is not a contract. The installer looks for a top-level Model with the expected name that contains `RbxRefA`.
 - **Search top-level children only.** The setup's original search walked every Workspace descendant, which took seconds in a large place.

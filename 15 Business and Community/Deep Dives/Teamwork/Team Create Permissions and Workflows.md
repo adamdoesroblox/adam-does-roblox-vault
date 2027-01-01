@@ -272,7 +272,7 @@ Many teams use files on disk for code and Team Create for the world. That works 
 | UI layouts | Either; pick one per screen | If designers edit in Studio, keep UI out of Rojo trees |
 | Packages | Roblox package versions | Keep out of Rojo trees ([[Packages and Asset Reuse]]) |
 
-Two facts to plan around. Script Sync is a Studio beta that the docs describe as working with Roblox's collaboration tools, which third-party tools often do not (Roblox docs, as of October 2026). Rojo offers a Team Create sync lock in recent versions so that only one person syncs at a time ([[Team Create and Collaboration]] cites Rojo 7.3 and later). In both cases **only one person should sync a given tree at a time**; two people syncing the same files into one session reproduces the last-write-wins problem with extra steps.
+Two facts to plan around. Script Sync ([fully released on June 17, 2026](https://devforum.roblox.com/t/4688454)) works with Team Create, and the Explorer shows an icon on whatever a teammate is syncing ([Roblox docs](https://create.roblox.com/docs/scripting/sync)). Third-party tools often do not work with it. Rojo offers a Team Create sync lock in recent versions so that only one person syncs at a time ([[Team Create and Collaboration]] cites Rojo 7.3 and later). In both cases **only one person should sync a given tree at a time**; two people syncing the same files into one session reproduces the last-write-wins problem with extra steps.
 
 ---
 
@@ -337,3 +337,5 @@ Remember the blocked-collaborator rule from section 1: removing someone from the
 
 ## Related
 [[Animation Asset Permissions and Groups]] · [[Scoping and Roles for Small Teams]] · [[Version History and Backups]] · [[Creator Account Security and Takeover Recovery]] · [[Multiple Agents in One Studio]] · [[Roadmaps Milestones and Scope Control]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: Script Sync is no longer a beta.*

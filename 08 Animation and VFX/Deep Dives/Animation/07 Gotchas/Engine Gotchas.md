@@ -232,7 +232,7 @@ Notes:
 
 ## 8. Importing
 
-**Measured in one production game, 3D Importer from GLB:**
+**Measured in one production game, Importer from GLB:**
 - Each GLB is turned 180 degrees about Y. glTF x/z land on Roblox -x/-z. A model authored in Blender facing -Y lands facing the Roblox LookVector, so a "yaw fix" of 180 is wrong; 0 is right.
 - Imported clips can play with the whole body turned 180 degrees from the HumanoidRootPart, because the importer wrote the root correction onto the top-level root pose, which is never applied (3.8). Enemies "attacked from behind". The data fix is in [[Enemy Import Axis Fix]].
 - One boss's root forward travel came in mirrored.

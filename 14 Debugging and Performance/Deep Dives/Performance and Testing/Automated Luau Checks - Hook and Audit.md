@@ -59,7 +59,7 @@ If the finding is wrong, prove it (for example, the argument is validated inside
 
 ## 5. The audit command
 
-`/lihfolk:audit [path]` runs the checker over every Luau file (vendored Packages and _Index folders skipped), maps remotes, data, money and per-frame code, reviews them with the secure-remotes, datastore-safety, anti-exploit and performance-audit skills, marks the system rubric hard gates, and returns a ranked fix list from P0 (data, money, exploits) to P3 (hygiene). Run it before a release and after merging a large AI-written change.
+(This command and its checker come with LihFolk's own plugin, not with this vault: https://github.com/lihfolk-cy/v2-vault) `/lihfolk:audit [path]` runs the checker over every Luau file (vendored Packages and _Index folders skipped), maps remotes, data, money and per-frame code, reviews them with the secure-remotes, datastore-safety, anti-exploit and performance-audit skills, marks the system rubric hard gates, and returns a ranked fix list from P0 (data, money, exploits) to P3 (hygiene). Run it before a release and after merging a large AI-written change.
 
 ## 6. Limits
 

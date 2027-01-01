@@ -7,13 +7,16 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 
 > [!tldr] TL;DR
 > - Avoid: Treating "deprecated" as "removed". Most 2026 deprecations (Async renames, `Enum.Font`) still run.
-> - Avoid: Treating a beta as shipped. As of 2026-10-28, Script Sync, StyleQuery and Styling Transitions were still Studio betas, and...
+> - Avoid: Treating a beta as shipped. As of 2026-10-28, StyleQuery and Styling Transitions were still Studio betas, and...
 > - Avoid: Trusting a planned date. Several rollouts slipped or were reverted (the first physics replication rollout was rolled back in...
 > - New code uses the `Async` names from the rename list.
 > - Game has completed the maturity questionnaire (unrated games are unplayable).
 > - Any paid random item shows numerical odds for every outcome before purchase.
 
-This hub lists what changed on Roblox between January 2025 and late October 2026 that a capable developer or a strong AI model trained before mid-2025 is likely to miss. It is a delta, not a tutorial: each child note says what changed, when, what code or behaviour must change, and gives a short migration snippet. The numbers are also in machine-readable form in `_data/roblox_facts_2026.json`.
+> [!note] Newer changes (added December 29, 2026)
+> November and December 2026, plus every dated change from January to May 2027, are in [[What Changed on Roblox - December 2026]]. The biggest one for older games: on February 18, 2027 all R15 avatars get new joints with no opt-out ([[Avatar Joint Upgrade - Fix Your Game Before February 18]]).
+
+This hub lists what changed on Roblox between January 2025 and late October 2026 that a capable developer or a strong AI model trained before mid-2025 is likely to miss. It is a delta, not a tutorial: each child note says what changed, when, what code or behaviour must change, and gives a short migration snippet. The numbers are also in machine-readable form in [`roblox_facts_2026.json`](https://github.com/lihfolk-cy/v2-vault/blob/main/LihFolk%20Vault%20V2/_data/roblox_facts_2026.json) (in LihFolk's repo, not in this vault).
 
 ## Trust labels used in this set
 
@@ -51,14 +54,14 @@ All dates are post dates or stated effective dates. "As of 2026-10-28" means the
 
 ## How to use this set
 
-- Before writing Roblox code from memory, check the deprecated-to-replacement map in `_data/roblox_facts_2026.json` (`deprecated_api_map`).
+- Before writing Roblox code from memory, check the deprecated-to-replacement map in [`roblox_facts_2026.json`](https://github.com/lihfolk-cy/v2-vault/blob/main/LihFolk%20Vault%20V2/_data/roblox_facts_2026.json) (in LihFolk's repo, not in this vault) (`deprecated_api_map`).
 - Before quoting a limit (DataStore budgets, texture size, attribute counts), take the number from the JSON, not from training data.
 - For the mistakes models make even with current APIs, see [[What AI Models Get Wrong in Roblox]].
 
 ## Common mistakes
 
 - Treating "deprecated" as "removed". Most 2026 deprecations (Async renames, `Enum.Font`) still run. Write the new name in new code; do not mass-rewrite working code under time pressure.
-- Treating a beta as shipped. As of 2026-10-28, Script Sync, StyleQuery and Styling Transitions were still Studio betas, and Next Generation Replication on its own was not generally released.
+- Treating a beta as shipped. As of 2026-10-28, StyleQuery and Styling Transitions were still Studio betas, and Next Generation Replication on its own was not generally released. (Corrected December 29, 2026: Script Sync is not a beta any more. It was fully released on June 17, 2026, https://devforum.roblox.com/t/4688454.)
 - Trusting a planned date. Several rollouts slipped or were reverted (the first physics replication rollout was rolled back in May 2026; the mesh streaming default was planned for about July 2026 and its status was unconfirmed in October).
 - Quoting old money rules: Premium Payouts, the $0.0035 DevEx rate, the "10% Premium Robux bonus".
 

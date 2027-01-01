@@ -9,7 +9,7 @@ The rest of this vault explains systems one concept at a time: how session locki
 
 ## How to read these notes
 
-- **All code is marked "reviewed, not run".** It is strict Luau (`--!strict`), written against the documented APIs as of October 2026 and checked by reading, but not executed in that exact form. Treat it as a strong starting point: paste it, press Play, fix the odd typo, and run the test steps in each note before trusting it with players.
+- **Most code is marked "reviewed, not run".** It is strict Luau (`--!strict`), written against the documented APIs as of October 2026 and checked by reading, but not executed in that exact form. The inventory, shop, codes and leaderboard builds were run in Studio on December 29, 2026, with stand-ins for saving and purchases. Treat all of it as a strong starting point: paste it, press Play, fix the odd typo, and run the test steps in each note before trusting it with players.
 - **Server-authoritative throughout.** Clients ask; the server decides. Every remote payload is type-checked, length-capped and rate-limited. No client ever reports a score, a price or a purchase.
 - **Safe saving throughout.** Player data goes through one session-locked module. Grants and the records that make them happen-once are written together.
 - **The UI is built in code** so each note is complete; you can design it in Studio instead.
@@ -52,3 +52,4 @@ They are complete systems, not complete games: no art, sound, onboarding or bala
 ## Two save modules, one idea
 The first five builds share the `PlayerData` profile module from [[Saved Inventory End to End]]. The last five each include their own copy of a smaller `PlayerStore` module so every note stands alone. Both do the same job (session lock, autosave, `BindToClose`, kick when loading fails). In a real game, keep one: start from `PlayerData` and port the other builds to it.
 
+*Edited for this vault by Adam Does Roblox on December 29, 2026: which builds were run in Studio.*

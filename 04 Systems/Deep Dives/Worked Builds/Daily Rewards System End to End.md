@@ -478,7 +478,15 @@ The last row is a pattern worth generalising: anything that requires a web call 
 2. Click Claim again quickly or fire the remote from a test script: `AlreadyClaimed` and `TooFast`, no extra coins.
 3. **Time travel.** With the game running, set `ServerStorage` attribute `DailyDayOffset` to `1` (server view). Within 15 seconds the state flips to claimable, day 2. Claim. Set it to `2`: day 3, claim it. Now set it to `4`, skipping offset 3: the gap since the last claim is two days, so the track resets to day 1 (or continues, if `GraceDays = 1`).
 4. **Backwards clock.** Claim at offset 5, then set the offset to 3. The state must show claimed, never claimable. This simulates a server whose clock is behind the server that saved your claim.
-5. **Full bag.** Use the command bar to fill `Apple` to 999, move to the Apple day and claim: "Bag full", day not marked, coins unchanged.
+5. **Full bag.** Put the Script below in ServerScriptService and play, so your bag holds 999 apples. Move to the Apple day and claim: "Bag full", day not marked, coins unchanged. Delete the Script after the test. Don't use `require` in the command bar for this: it gets its own copy of the module, so nothing changes in the running game.
+   ```lua
+   -- SERVER: a Script in ServerScriptService, TEST ONLY. Fills your bag with apples.
+   local Server = game:GetService("ServerScriptService").Server
+   local InventoryService = require(Server.Services.InventoryService)
+   require(Server.PlayerData).OnLoaded(function(profile)
+   	print(InventoryService.Add(profile.Player, "Apple", 999))
+   end)
+   ```
 6. **Persistence.** Claim, Stop, Play: still claimed today. Remember Studio saves are on `STUDIO_` keys ([[Saved Inventory End to End]]).
 7. **Unit tests.** Call `DailyRewardService.Evaluate(-1, 0, 100)` and friends from a test runner and assert the table above.
 
@@ -531,3 +539,5 @@ Clear `DailyDayOffset` when done. It is read only in Studio, so a forgotten valu
 
 ## Related
 [[Testing Time-Based Features with a Controllable Clock]] · [[Global Leaderboards End to End]] · [[Systems Library]] · [[Rebirth and Prestige System End to End]] · [[Quest Chain System End to End]] · [[Round-Based Minigame Loop End to End]] · [[Pet Hatching and Following End to End]] · [[Systems - Data and Purchase Guarantees]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: test step 5 uses a test Script instead of the command bar.*

@@ -20,7 +20,7 @@ Most of the patterns were hardened in the reference project, a large place edite
 
 ## 1. The bar
 
-Open it from the **Script** tab or **Window > Script**; `Ctrl 9` focuses it at any time (Docs). With the beta **Multi-line Command Bar** (File > Beta Features), you get (Docs):
+Open it from the **Script** tab or **Window > Script**; `Ctrl 9` focuses it at any time (Docs). The **Multi-line Command Bar** is on for everyone since March 12, 2026 (https://devforum.roblox.com/t/4514144). You get (Docs):
 - Multi-line input: `Enter` inserts a line, the bar grows from 2 to 10 lines, **Run** or `Ctrl Enter` executes.
 - **History**: the last 10 executed commands, also scrubbed with `Ctrl ↑/↓`.
 - **Saved** commands: `Ctrl B` saves the current command for reuse.

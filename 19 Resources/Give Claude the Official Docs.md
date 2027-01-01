@@ -1,12 +1,14 @@
 ---
 tags: [roblox, resources, docs, ai-workflow]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # Give Claude the Official Docs
 
 How to download Roblox's own Creator Docs onto your computer so Claude reads the real, current docs instead of guessing from memory.
 
 ## Why
-- AI models learned Roblox from old internet posts. They still suggest deprecated stuff like `wait()`, `PhysicsService` collision groups or `GetProductInfo` without `Async`.
+- AI models learned Roblox from old internet posts. They still suggest deprecated stuff like `wait()`, `PhysicsService:SetPartCollisionGroup` or `GetProductInfo` without `Async`.
 - Roblox publishes its Creator Docs as an open-source repo: https://github.com/Roblox/creator-docs (license CC BY 4.0).
 - With a local copy, Claude can search the exact page for any API before writing code.
 

@@ -79,7 +79,7 @@ gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 Then:
 
-1. View on a real phone, not just the desktop emulator; pixel density changes perception.
+1. View on a real phone, not just in Studio's Device Simulator; pixel density changes perception.
 2. Put the candidates in a mock row next to screenshots of the current top games in your genre at the same size.
 3. Ask someone who has not seen the game: "What do you think this game is about?" If they cannot answer in two seconds, iterate.
 4. Check against both light and dark app themes.

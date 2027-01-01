@@ -58,5 +58,5 @@ API snapshot: service, inherits `Instance`.
 [[Keeping a Mixed Asset Library Consistent]]
 
 ### Root notes
-[[Vault Map]] · Open Questions - Whole Vault
+[[Vault Map]]
 

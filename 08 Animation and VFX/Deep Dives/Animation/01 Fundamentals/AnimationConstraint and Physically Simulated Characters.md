@@ -50,9 +50,11 @@ From the beta announcement and the Phase 2 post:
 | Nov 2024 | Studio beta; opt in with `StarterPlayer.AvatarJointUpgrade = Enabled` |
 | Jan 26, 2026 | Graduated from beta, live |
 | May 27, 2026 | Phase 2: experiences with the setting at `Default` get AnimationConstraints automatically. `Disabled` is a temporary opt-out (republish needed). |
-| End of 2026 (target) | Phase 3: forced migration for all experiences; Motor6D stays supported for non-avatar rigs |
+| **February 18, 2027** | Phase 3: on for all R15 experiences, `StarterPlayer.AvatarJointUpgrade` is removed and nobody can opt out (https://devforum.roblox.com/t/5011479, announced December 1, 2026; row updated December 29, 2026). Motor6Ds in your own models are not touched, but Roblox says Motor6D gets no more updates |
 
-The class pages already say the upgrade is the default for new experiences. One production game discovered mid-project that its live characters used AnimationConstraints while its tools assumed Motor6Ds; every procedural system had to learn both.
+Short action list for this date: [[Avatar Joint Upgrade - Fix Your Game Before February 18]].
+
+The class pages say the upgrade is the default for new experiences. One production game discovered mid-project that its live characters used AnimationConstraints while its tools assumed Motor6Ds; every procedural system had to learn both.
 
 ## What breaks in old code
 
@@ -103,7 +105,9 @@ end)
 Pre- versus post-multiplying is a real choice; see [[Motor6D Math and CFrame Composition]].
 
 ### A known issue to plan around
-Bug reports on the forum (acknowledged by Roblox staff) say that with `Workspace.UseFixedSimulation` enabled (required for Server Authority), setting `Transform` on Motor6Ds and AnimationConstraints does not take effect while an animation is playing; a fix needs a new API and client updates. If you adopt server authority, test every procedural layer under it. Status as of October 2026: unverified whether fixed.
+Bug reports on the forum (acknowledged by Roblox staff) say that with `Workspace.UseFixedSimulation` enabled (required for Server Authority), setting `Transform` on Motor6Ds and AnimationConstraints does not take effect while an animation is playing; a fix needs a new API and client updates. If you adopt server authority, test every procedural layer under it.
+
+Update, December 29, 2026: Roblox's December 1, 2026 guidance writes `Transform` inside `RunService:BindToSimulation(fn, Enum.StepFrequency.Hz60)`, and that method only works with `UseFixedSimulation` on. `RunService:BindToAnimation` is a newer hook that runs just before Animators. We did not test whether the old bug is gone, so check it in your own game.
 
 ## Using simulation on purpose
 
@@ -145,14 +149,14 @@ Full recipes in [[Ragdolls and Physics-Based Animation]] and [[Snippets - Ragdol
 - [ ] No server-side pose writes; inputs replicate, clients compute.
 - [ ] Ragdoll code toggles `IsKinematic` (or disables AnimationConstraints) rather than deleting Motor6Ds.
 - [ ] Studio test dummies built the same way as live characters.
-- [ ] `StarterPlayer.AvatarJointUpgrade` set deliberately, not left to drift with rollouts.
+- [ ] Until February 18, 2027: `StarterPlayer.AvatarJointUpgrade` is not left on `Disabled`. After that the setting is gone.
 
 ## See also
 [[Rigs and Joints]] · [[Motor6D Math and CFrame Composition]] · [[Animator Deep Dive]] · [[Ragdolls and Physics-Based Animation]] · [[IKControl Reference]] · [[Frame Order and RunService Timing]] · [[Humanoid States and Animation]]
 
 ## Nuances and edge cases
 
-1. **Phase 3 timing matters now.** With the forced migration targeted for the end of 2026 (as published; check the latest DevForum post before planning around a date), a `Disabled` opt-out is a short-term crutch. Any experience still relying on it in late 2026 should treat migration as scheduled work, not a someday item.
+1. **Phase 3 has a date: February 18, 2027.** A `Disabled` opt-out stops working then (https://devforum.roblox.com/t/5011479). Any experience still relying on it should migrate in a test copy now. Updated December 29, 2026.
 2. **Kinematic is cheap; simulated is not.** In kinematic mode the upgrade is close to free (Roblox describes it as slightly faster than Motor6D with about 2 percent more avatar memory). Turning characters non-kinematic adds them to the physics solver: 15 or so constrained parts per character. One or two simulated characters are fine; a 50-player server where every character is physics-blended all the time is a physics budget problem on both server and clients. Reserve simulation for moments (hits, knockdowns, death) and return to kinematic quickly.
 3. **Ownership decides who sees the "real" motion.** The owner simulates; everyone else sees a replicated, smoothed result up to a round trip late. A physics-blended flinch that looks crisp to the victim may look mushy to the attacker, who is the person the flinch is for. For combat readability, play an authored flinch clip in kinematic mode for onlookers' benefit and keep simulation for the owner's own view only if it adds something.
 4. **NPC ownership.** Server-owned simulated NPCs are simulated on the server, which costs server CPU and replicates at physics replication rates. For many NPCs, keep them kinematic and fake physical reactions with clips.

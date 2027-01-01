@@ -24,7 +24,7 @@ This note covers the four bridge patterns (loader, receiver, polling plugin, fil
 |---|---|
 | `HttpService` can request `127.0.0.1` / `localhost` from Studio (command bar, plugins, Edit-mode tool code) | Measured; Rojo depends on it |
 | Live game servers cannot reach your machine's localhost; they run in Roblox's data centres | Roblox docs (HttpService guidance) |
-| Scripts and the command bar need **Allow HTTP Requests** enabled for the place (Game Settings > Security), which sets `HttpService.HttpEnabled` | Roblox docs |
+| Scripts and the command bar need **Allow HTTP Requests** enabled for the place (Experience Settings > Security), which sets `HttpService.HttpEnabled` | Roblox docs |
 | Plugins ask the user for permission per domain the first time they make a request | Roblox docs (plugin HTTP permissions) |
 | Requests are rate-limited: Roblox docs give 500 requests per minute per game server; Measured: the same budget applied in Studio, errors read "Number of requests exceeded limit" | Roblox docs, Measured |
 | `loadstring` works in the command bar and plugins; in game scripts it requires `ServerScriptService.LoadStringEnabled` and never works on the client | Roblox docs |

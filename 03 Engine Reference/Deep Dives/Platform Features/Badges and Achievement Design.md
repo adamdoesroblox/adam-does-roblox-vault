@@ -39,12 +39,14 @@ Checking ownership:
 | Method | Batch size | Rate limit (per minute) | Notes |
 |---|---|---|---|
 | `UserHasBadgeAsync(userId, badgeId)` | 1 | 50 + 35 x players | Server: any user. Client: local user only |
-| `CheckUserBadgesAsync(userId, badgeIds)` | up to 10 | 10 + 5 x players, per server | Returns the owned subset, order not guaranteed |
+| `CheckUserBadgesAsync(userId, badgeIds)` | up to 10 | 10 + 5 x players, per server | Returns the owned subset, order not guaranteed. **Deprecated since December 10, 2026** (still works): use `GetUserBadgesAsync` |
 | `GetUserBadgesAsync(userId, badgeIds)` | up to 100 | 10 + 5 x players, per server | Returns `BadgeId` and `AwardedDate` (a `DateTime`) for each owned badge |
 
 All Roblox docs (as of October 2026). One more rule hides in the descriptions: on the server you can check **any** badge (including other games' badges) only for users who have **recently been in the server**; for anyone else, badges from other experiences are silently treated as not owned. Cross-promotion gates ("own the badge from our other game") therefore only work for players currently in your server, which is the normal case, but not for offline lookups.
 
 `GetBadgeInfoAsync(badgeId)` returns `Name`, `Description`, `IconImageId`, `IsEnabled`, `AwardCount`, `PastDayAwardCount` and `Rarity`, where `Rarity` is a 0.0 to 1.0 fraction of players who earned the badge **in the past day** (Roblox docs). Results are cached briefly.
+
+New since December 10, 2026 (https://devforum.roblox.com/t/5026424): badge insights in Creator Hub, and you can create a badge without uploading an icon first.
 
 The old synchronous names (`AwardBadge`, `UserHasBadge`, `IsDisabled`, `IsLegal`) are deprecated. Recent reference pages type the user parameter as the new `User` datatype (a domain-scoped identity, available as `Player.User`), while the Badges guide samples still pass `player.UserId`. The samples in this note follow the guide; if your project adopts `Player.User`, check the reference for each call you migrate. This type change is recent and its interaction with older numeric ids was not fully documented when this note was written.
 

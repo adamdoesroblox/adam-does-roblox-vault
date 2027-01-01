@@ -74,7 +74,7 @@ Stages and measured time on the first weapon built with it:
 
 | # | Stage | Where | Time |
 |---|---|---|---|
-| 0 | GLB import (human) | Studio, File > Import 3D | 1 min |
+| 0 | GLB import (human) | Studio, File > Import | 1 min |
 | 1 | Parse the setup; generate rig, effects, item, lore, voice and sheath data | Offline Python | 0.1 s |
 | 2 | Build the rig and effects in Studio (probe, rig, fx, icon parts) | Studio, short staged calls | about 1 min |
 | 3 | Render the icon; upload it | Headless Blender, then `upload_image` from localhost | about 3 min |

@@ -20,6 +20,8 @@ API snapshot: member of `BadgeService`.
 - The backfill uses `#ids <= 100` because `GetUserBadgesAsync` takes at most 100 ids. ([[Badges and Achievement Design]])
 - `CheckUserBadgesAsync` and `GetUserBadgesAsync`: 10 + 5 x players per minute in each server; batches of 10 and 100 ids respectively. ([[BadgeService - Engine Reference Card]])
 
+- `CheckUserBadgesAsync` is deprecated since December 10, 2026 and still works. Write `GetUserBadgesAsync` in new code (https://devforum.roblox.com/t/5026424, added December 29, 2026).
+
 ## Mentioned in
 
 4 notes in 2 sections. The 4 most relevant are linked:
@@ -30,3 +32,5 @@ API snapshot: member of `BadgeService`.
 ### 62 Engine Reference Cards
 [[BadgeService - Engine Reference Card]]
 
+## Related
+[[Badges and Achievement Design]] · [[BadgeService - Engine Reference Card]]

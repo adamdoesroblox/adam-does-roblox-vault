@@ -45,6 +45,9 @@ local Products = require(script.Parent.Products) -- productId -> { name, grant(p
 local receiptRemote = ReplicatedStorage.Remotes.PurchaseReceipt :: RemoteEvent
 local HISTORY_MAX = 50
 
+-- Granted, but the player has not seen the receipt yet (the save has to work first).
+local waitingToShow: { [string]: any } = {}
+
 MarketplaceService.ProcessReceipt = function(info)
 	local player = Players:GetPlayerByUserId(info.PlayerId)
 	if player == nil then return Enum.ProductPurchaseDecision.NotProcessedYet end
@@ -54,24 +57,35 @@ MarketplaceService.ProcessReceipt = function(info)
 	if data.receipts[info.PurchaseId] == nil then
 		local product = Products[info.ProductId]
 		if product == nil then return Enum.ProductPurchaseDecision.NotProcessedYet end
-		local summary = product.grant(player, data) -- e.g. "500 Gems"
+		local summary = product.grant(player, data) -- e.g. "500 Gems"; must not yield (no task.wait, no web or data store calls)
 		data.receipts[info.PurchaseId] = true
-		table.insert(data.history, 1, {
+		local entry = {
 			id = info.PurchaseId, product = info.ProductId, name = product.name,
 			summary = summary, robux = info.CurrencySpent, t = os.time(),
-		})
+		}
+		table.insert(data.history, 1, entry)
 		while #data.history > HISTORY_MAX do table.remove(data.history) end
-		local saved = PlayerData.saveNow(player) -- must persist before acknowledging
-		if not saved then return Enum.ProductPurchaseDecision.NotProcessedYet end
-		receiptRemote:FireClient(player, data.history[1])
+		waitingToShow[info.PurchaseId] = entry
+	end
+
+	-- Runs on every call, also when the item was granted earlier.
+	-- The first try may have granted it in memory and then failed to save.
+	local saved = PlayerData.saveNow(player)
+	if not saved then return Enum.ProductPurchaseDecision.NotProcessedYet end
+
+	local entry = waitingToShow[info.PurchaseId]
+	if entry then
+		waitingToShow[info.PurchaseId] = nil -- show each receipt once
+		receiptRemote:FireClient(player, entry)
 	end
 	return Enum.ProductPurchaseDecision.PurchaseGranted
 end
 ```
 
 Notes:
+- What the excerpt needs: `receipts = {}` and `history = {}` in your saved profile, and a RemoteEvent `PurchaseReceipt` in `ReplicatedStorage/Remotes`. `PlayerData.get` returns the loaded profile or nil. `saveNow` saves it right away.
 - The `receipts` set (purchase id → true) is the idempotency guard. It grows forever if never pruned; keep a capped set of recent ids plus a high-water timestamp, as [[Purchase Data and Receipts]] describes, rather than storing every id ever.
-- **Save before acknowledging.** Returning `PurchaseGranted` before the grant is persisted risks losing a paid item on a crash ([[Systems - Data and Purchase Guarantees]]).
+- **Save before acknowledging.** Returning `PurchaseGranted` before the grant is persisted risks losing a paid item on a crash ([[Systems - Data and Purchase Guarantees]]). That is why the save sits outside the `if`: a purchase id in memory only proves the item was granted in this server, not that it was saved. `saveNow` must return `true` only when the data really reached the data store.
 - `history` is separate from `receipts`: one is for the player to read, the other for correctness.
 
 ## 3. The receipt panel
@@ -128,3 +142,5 @@ Under Settings or Shop → "Purchase history":
 
 ## Related
 [[Idempotency]] · [[AI Pitfalls - Data and Monetization]] · [[QoL Audit Checklist]] · [[Top 25 QoL Wins by Effort]] · [[AFK Detection Idle Kicks and AFK Reward Rules]] · [[Joining Friends Parties and Private Servers]] · [[Skippable Tutorials and Replayable Tips]] · [[Loading Screen Skip and First-Session Goals]] · [[Inventory QoL - Sort Filter Search Stack and Lock]] · [[Block and Mute Respecting Platform Rules]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: the receipt code now saves before every PurchaseGranted, also on a second try.*

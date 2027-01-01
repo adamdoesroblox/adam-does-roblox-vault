@@ -32,5 +32,5 @@ Blockbench builds models from boxes, each with six UV-mapped faces, and paints a
 [[MagicaVoxel Goxel and Blockbench Workflows Compared]] · [[Voxel Modelling Start Here]] · [[Voxel Palettes - Ramps Hue Shifting and Limits]] · [[Voxel Scale Grids and Stud Alignment]]
 
 ### Root notes
-[[Vault Map]] · Open Questions - Whole Vault
+[[Vault Map]]
 

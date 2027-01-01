@@ -4,7 +4,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 ---
 # Skill - Roblox Debugging
 
-**Skill file:** [skills/roblox-debugging/SKILL.md](../skills/roblox-debugging/SKILL.md) (folder name `roblox-debugging`)
+**Skill file:** not included in this vault. Make your own from this note with the steps in [[Skills Start Here]] (folder name `roblox-debugging`), or use a ready skill from [[Claude Skills Start Here]].
 
 ## What it does
 
@@ -36,4 +36,6 @@ Any bug report, error in Output, "works in Studio but not live", rubber-banding,
 - [[Skills Start Here]]
 - [[MCP Workflows for Scripting and Debugging]] for running the method through a Studio connection
 - [[Agent Review Loops and Guardrails in Practice]]
+
+*Edited for this vault by Adam Does Roblox on December 29, 2026: replaced the link to a skill file that is not included.*
 

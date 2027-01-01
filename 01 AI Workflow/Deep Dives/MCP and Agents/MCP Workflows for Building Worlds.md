@@ -46,7 +46,7 @@ Placement tables for a whole zone get large. Pasting thousands of lines through 
 
 ```lua
 -- Edit mode, via execute_luau or the command bar. Requires HTTP requests allowed for this place
--- (Game Settings > Security), and a local server such as: py -m http.server 8765 --bind 127.0.0.1
+-- (Experience Settings > Security), and a local server such as: py -m http.server 8765 --bind 127.0.0.1
 local HttpService = game:GetService("HttpService")
 local url = "http://127.0.0.1:8765/zone04_props.json?x=" .. os.clock() -- query string busts caches
 local rows = HttpService:JSONDecode(HttpService:GetAsync(url, true))

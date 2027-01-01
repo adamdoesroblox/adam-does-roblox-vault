@@ -128,6 +128,7 @@ Disable states on the side that owns the Humanoid's physics (rule of thumb: the 
 Unanchored assemblies are simulated by an **owner**: the server or one client. The engine assigns ownership automatically (usually to the nearest player), and changing owners has a cost (`Distributed Physics Ownership` in the profiler, Docs).
 
 Problems and fixes:
+
 | Problem | Fix |
 |---|---|
 | NPCs or vehicles flicker between owners as players move near them | `part:SetNetworkOwner(nil)` on the server for server-driven assemblies |

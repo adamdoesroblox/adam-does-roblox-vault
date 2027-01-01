@@ -1,13 +1,15 @@
 ---
 tags: [roblox, vip-locked]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # Roadmap - Idea to Published Game
 
-> [!important] 🔒 VIP note
-> The whole path from "i have an idea" to "it's live and making Robux", in order. Each step links to the notes that teach it. Tick the boxes as you go.
+> [!important] VIP note
+> The whole path from "i have an idea" to "it's live and people can buy things in it", in order. Each step links to the notes that teach it. Tick the boxes as you go.
 >
 > The full note is in **Adam Does Roblox VIP**, along with every system with full code, the AI workflow, the prompts and the playbooks.
-> Get it here: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vip/
+> Get it here: https://adamroblox.com/vip
 
 ## What's in the full note
 - Step 0 - Set up once

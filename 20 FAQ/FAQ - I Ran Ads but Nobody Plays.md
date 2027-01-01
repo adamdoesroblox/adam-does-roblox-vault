@@ -1,9 +1,18 @@
 ---
 tags: [roblox, faq, launch, ads, retention]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 # FAQ - I Ran Ads but Nobody Plays
 
 What to check when your game gets few players, in the order that usually matters.
+
+## First: who can play it?
+A new public game starts with players who are 16 or older (and Trusted Friends). If your game is made for younger kids, most of them can't join yet, and a better thumbnail won't change that.
+
+See who can play in **Creator Hub > your game > Publish Settings > Manage Audience**. To open it for players under 16 you need 100 plays from different highly engaged players in 60 days, plus the other steps on [Roblox's page](https://create.roblox.com/docs/production/publishing/kids-and-select). Step by step, with what it costs: [[Free Guide - Publish Your Roblox Game]].
+
+Your ads have the same limit. While the game is 16+ only, an ad can't bring you 10-year-olds. The ad goal called **Roblox Kids and Select** looks for players who count toward the 100. It costs more per play than normal ads, you don't have to use it, and the campaign stops by itself once your game qualifies. ([Roblox docs](https://create.roblox.com/docs/production/promotion/ads-manager))
 
 ## Check in this order
 | Step | Question | Where to look | Note |

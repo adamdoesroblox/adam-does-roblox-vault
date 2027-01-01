@@ -21,7 +21,7 @@ source: "LihFolk Vault V2 (CC BY 4.0), adapted"
 | **AnimationTrack** | One loaded clip on one Animator | [[AnimationTrack Reference]] |
 | **Animator** | Plays tracks on a rig, mixes them and writes joint transforms | [[Animator Deep Dive]] |
 | **Anticipation** | The wind-up before an action; sells weight and telegraphs attacks | [[Principles of Animation for Games]] |
-| **Avatar Joint Upgrade (AJU)** | Roblox's move of character joints from Motor6D to AnimationConstraint | [[AnimationConstraint and Physically Simulated Characters]] |
+| **Avatar Joint Upgrade (AJU)** | Roblox's move of R15 character joints from Motor6D to AnimationConstraint; forced on for all R15 games February 18, 2027 | [[AnimationConstraint and Physically Simulated Characters]] |
 | **Bake** | Sample motion (IK, physics, procedural) into keys, usually then thinned | [[Authoring Clips in Code]] |
 | **Bone** | A joint inside a skinned mesh, animated through `Bone.Transform` | [[Bones and Skinned Meshes]] |
 | **Bone roll** | Rotation of a Blender bone about its own axis; decides which way "pitch" bends a limb | [[Blender Armature and Bone Roll Conventions]] |

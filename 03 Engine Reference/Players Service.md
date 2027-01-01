@@ -1,5 +1,7 @@
 ---
 tags: [roblox, engine-reference, players]
+author: "Adam Does Roblox (adamroblox.com)"
+license: "CC BY-NC 4.0: credit Adam Does Roblox, don't sell it (LICENSE.md)"
 ---
 
 # Players Service
@@ -26,7 +28,7 @@ Reference card for the `Players` service and `Player` objects: who is in the ser
 | `Players:BanAsync(config)` / `UnbanAsync(config)` | Official ban system. Server only. |
 | `Players.CharacterAutoLoads` | Turn off to control spawning yourself. |
 | `Players.RespawnTime` | Seconds before respawn. |
-| `Players.MaxPlayers` | Server size (read only, set in Game Settings). |
+| `Players.MaxPlayers` | Server size (read only for scripts). You set it on the Creator Dashboard: your game > Configurations > Places > your place > Access > Maximum Visitor Count. |
 
 ## Key API: Player
 
@@ -42,6 +44,7 @@ Reference card for the `Players` service and `Player` objects: who is in the ser
 | `player:IsInGroupAsync(groupId)` | `true` if in the group. Yields, can error. |
 | `player:GetJoinData()` | Server only. Info about how they arrived (teleport data and more). |
 | `player.Team` | Their `Team`, if you use teams. |
+| `player.Presence` | `Enum.PlayerPresence.Loading` or `Connected`. It stays `Loading` while the player watches an ad before your game starts, then changes to `Connected` once. Read only. |
 
 ## Example: safe join handling
 `Script` in `ServerScriptService`.
@@ -92,6 +95,9 @@ local character = player.Character or player.CharacterAdded:Wait()
 - **`LocalPlayer` is client only.** On the server, you get the player from events (`PlayerAdded`, `OnServerEvent`, `Touched` + `GetPlayerFromCharacter`).
 - **PlayerRemoving + shutdown:** when the last player leaves, the server may close quickly. Also save in `game:BindToClose`. See [[DataStoreService]].
 - **Kicking from the client** only works on yourself. Kick other players from the server.
+- **Read what you need first in `PlayerRemoving`.** Since November 11, 2026 Roblox destroys the Player object 5 seconds after your `PlayerRemoving` handlers run, and the character right after `CharacterRemoving`. Copy `UserId`, attributes and leaderstats into variables before the first line that waits (a save, a `task.wait`). Source: https://devforum.roblox.com/t/4975616
+- **A LocalScript can't delete a character, or a part of one, for everyone.** From January 12, 2027 this is blocked in every game (`Workspace.RejectCharacterDeletions`). If your reset button destroys the character on the client, fire a RemoteEvent and set `Humanoid.Health = 0` on the server instead. Test it now by setting that Workspace property to Enabled. Source: https://devforum.roblox.com/t/2196175
+- **Start timers when the player can really play.** With an ad before the game, `PlayerAdded` fires while they still can't see or move. Wait for `player.Presence` to be `Connected` before intros, spawn protection or round joins. How: [[Pre-Roll Ads - Fix Your Join Flow]].
 - **Deprecated:** `LoadCharacter` (use `LoadCharacterAsync`), `IsInGroup` (use `IsInGroupAsync`), `GetRankInGroup`, `NumPlayers`.
 
 ## Related

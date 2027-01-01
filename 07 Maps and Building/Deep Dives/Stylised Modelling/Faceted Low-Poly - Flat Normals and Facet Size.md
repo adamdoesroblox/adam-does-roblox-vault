@@ -155,7 +155,7 @@ Characters especially: faceted avatars or pets look good in renders but animate 
 - [ ] No triangles over about 8:1 aspect.
 - [ ] Per-face colour variation via gradient atlas jitter or deliberate per-face colours.
 - [ ] Faceted vs smooth rule written in the style sheet.
-- [ ] Checked in Studio under the game's lighting, at the usual distance, on a phone emulator.
+- [ ] Checked in Studio under the game's lighting, at the usual distance, with a phone in the Device Simulator.
 
 ## Related
 

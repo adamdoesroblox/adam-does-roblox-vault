@@ -159,7 +159,7 @@ Skirts and dresses: body-transferred weights split the skirt down the middle bet
 ## 6. Export and import
 
 - **FBX** from Blender with the template's recommended export settings (see [[Exporting and Validating Models for Roblox]] and [[3D Importer Settings Reference]]). Include armature, garment, both cages, and the `_Att` marker. Exclude the mannequin body.
-- In Studio, import with the 3D Importer and pick the matching rig scale (Rthro = Normal, Rthro Narrow = Slender, Default = Classic, as documented in the older note).
+- In Studio, import with the Importer and pick the matching rig scale (Rthro = Normal, Rthro Narrow = Slender, Default = Classic, as documented in the older note).
 - The Importer sets `ReferenceMeshId`, `ReferenceOrigin` and `CageMeshId` on the `WrapLayer` automatically (docs). If those are empty, the cages were not recognised: check names and that both cages were exported.
 - Convert to an Accessory with the **Accessory Fitting Tool** (Avatar tab), which also generates the correct attachments (docs).
 

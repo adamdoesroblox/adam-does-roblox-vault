@@ -40,7 +40,7 @@ The mesh's UVs are snapped into swatches or gradient strips of one small shared 
 
 ### Vertex colour
 
-Colour is stored per face corner in the mesh file. Roblox docs (as of October 2026) confirm the 3D Importer reads vertex colours from FBX and glTF and offers a per-child **Ignore Vertex Colors** option. A widely used DevForum tutorial ("Vertex Colored Meshes using Blender and Studio") states the vertex colour is multiplied against the MeshPart's `Color`, and that new meshes default to Medium Stone Grey (163, 162, 165), which darkens them; set `Color` to pure white (255, 255, 255) to see the authored colours. The same tutorial reports vertex colours working with built-in materials (a Fabric example coloured entirely by vertex colour), and that in a SurfaceAppearance `Overlay` setup the vertex colours modulate the masked pixels.
+Colour is stored per face corner in the mesh file. Roblox docs (as of October 2026) confirm the Importer (File > Import) reads vertex colours from FBX and glTF and offers a per-child **Ignore Vertex Colors** option. A widely used DevForum tutorial ("Vertex Colored Meshes using Blender and Studio") states the vertex colour is multiplied against the MeshPart's `Color`, and that new meshes default to Medium Stone Grey (163, 162, 165), which darkens them; set `Color` to pure white (255, 255, 255) to see the authored colours. The same tutorial reports vertex colours working with built-in materials (a Fabric example coloured entirely by vertex colour), and that in a SurfaceAppearance `Overlay` setup the vertex colours modulate the masked pixels.
 
 - Memory: a few bytes per vertex, no texture.
 - Cost: one instance per mesh.
@@ -125,7 +125,7 @@ A generic forest zone needs 24 props: 6 trees, 6 rocks, 4 bushes, 3 stumps, 2 fe
 4. **Ask about gradients.** Leaves look better darker at the bottom and lighter at the top. Atlas or vertex colour can do that; flat colour cannot.
 5. **Decide.** Gradient atlas (one 128 x 128 image, 16 strips of 8 x 128 px) for trees, bushes, rocks, stumps, fences and signpost. Flat colour Neon parts for the campfire glow. A separate autumn atlas with the same layout, swapped in by changing one asset id per template.
 6. **Write the rule down** in the style sheet: "Forest kit: atlas `forest_v1`, swatch layout fixed; glows are Neon parts; no vertex colours except grey AO." See [[Keeping a Mixed Asset Library Consistent]].
-7. **Test one asset end to end** (Blender, export, import, Studio lighting, phone emulator) before building the other 23.
+7. **Test one asset end to end** (Blender, export, import, Studio lighting, Device Simulator) before building the other 23.
 
 ## A small Luau helper: report how each MeshPart is coloured
 
