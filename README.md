@@ -12,7 +12,7 @@ Made by [Adam Does Roblox](https://adamroblox.com). 1,650+ Markdown notes, 4 fre
 
 **Get the full vault (notes + all assets) free on Whop: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vault/** Download the `.zip`, unzip it somewhere permanent (like `Documents`), then open the folder in [Obsidian](https://obsidian.md) with "open folder as vault".
 
-This repo has the notes, the 4 free skills, the rigs and the Blender scripts, so you can read everything right here on GitHub. The game assets (3D kits, textures, skies, sounds and icons, about 460 MB) are only in the full download on Whop.
+This repo has the notes, the 4 free skills, the rigs and the Blender scripts, so you can read everything right here on GitHub. The game assets (3D kits, textures, skies, sounds and icons, about 460 MB unzipped) are only in the full download on Whop.
 
 ## quick start: make Roblox games with Claude Code
 
@@ -112,7 +112,7 @@ Its notes (`.md`), images, fonts, 3D files, sounds, a few Blender Python scripts
 
 ## free vs vip
 
-This is the free version. VIP ($10/month on Whop) has the full versions of the 117 preview notes and 14 more Claude skills (one of them comes with a stud UI kit: shop, inventory, daily rewards, settings, HUD, popup and admin panel): my AI workflow, every system with full code, all the prompts, 14 playbooks (monetization, AI build system, thumbnails, game ideas, launch and ads, porting games to Roblox, AI playtesting, my AI setup, retention fixes, updates and events, TikTok and Shorts, simulator and tycoon blueprint, AI art pipeline for maps, UI and models), a new trends drop every month, private Discord channels and personal feedback on your game: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vip/
+This is the free version. VIP ($10 every 30 days, or $25 once for 90 days, on Whop) has the full versions of the 117 preview notes and 14 more Claude skills (one of them comes with a stud UI kit: shop, inventory, daily rewards, settings, HUD, popup and admin panel): my AI workflow, every system with full code, all the prompts, 14 playbooks (monetization, AI build system, thumbnails, game ideas, launch and ads, porting games to Roblox, AI playtesting, my AI setup, retention fixes, updates and events, TikTok and Shorts, simulator and tycoon blueprint, AI art pipeline for maps, UI and models), a new trends drop every month, private Discord channels and personal feedback on your game: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vip/
 
 | | |
 |---|---|

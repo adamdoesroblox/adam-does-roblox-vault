@@ -254,7 +254,7 @@ CHECK: Press every button in a playtest and show me a screenshot at
 phone size.
 ```
 
-**You're done when:** you can read everything on a phone, and every button does its job. Click **Phone** in the **Device Simulator**, the toolbar above your game view in Studio. (Not there? Turn on **File > Beta Features > New Device Simulator** and restart Studio.) Then buy each thing once. In Lava Bakery, 50 coins are gone and you can bake from 8 studs away. Don't want to earn the coins first? Ask the AI to give you 200 coins for this playtest only.
+**You're done when:** you can read everything on a phone, and every button does its job. Click **Phone** in the **Device Simulator**, the toolbar above your game view in Studio. (Not there? Open **Test > Device Simulator**. Still missing? Update Studio.) Then buy each thing once. In Lava Bakery, 50 coins are gone and you can bake from 8 studs away. Don't want to earn the coins first? Ask the AI to give you 200 coins for this playtest only.
 
 **In the free vault:** [[HUD Design]] shows what goes where on the screen. Looks boring? [[FAQ - How Do I Make UI That Does Not Look AI-Made]].
 
